@@ -1,0 +1,45 @@
+<?php
+/**
+ * ONE-TIME PASSWORD RESET SCRIPT
+ * Upload this file to your Hostinger server (inside public_html/api/)
+ * Visit: https://plumsnpearls.com/api/reset_admin.php
+ * After running it successfully, DELETE this file immediately for security!
+ */
+
+require_once __DIR__ . '/db.php';
+
+try {
+    $db = getDB();
+    
+    // Hardcoded default credentials
+    $username = 'admin';
+    $new_password = 'Admin@1234';
+    
+    // Hash the password exactly as PHP 8 expects it
+    $hash = password_hash($new_password, PASSWORD_DEFAULT);
+    
+    // Check if user exists
+    $stmt = $db->prepare('SELECT id FROM admin_users WHERE username = ?');
+    $stmt->execute([$username]);
+    $user = $stmt->fetch();
+    
+    if ($user) {
+        // Update existing admin
+        $stmt = $db->prepare('UPDATE admin_users SET password_hash = ? WHERE username = ?');
+        $stmt->execute([$hash, $username]);
+        echo "<h2>SUCCESS: Admin password has been forcefully reset to: Admin@1234</h2>";
+    } else {
+        // Create new admin if it doesn't exist
+        $stmt = $db->prepare('INSERT INTO admin_users (username, password_hash) VALUES (?, ?)');
+        $stmt->execute([$username, $hash]);
+        echo "<h2>SUCCESS: New admin user created! Password is: Admin@1234</h2>";
+    }
+    
+    echo "<p style='color:red; font-weight:bold;'>CRITICAL: You must delete this 'reset_admin.php' file from your server immediately after logging in!</p>";
+    echo "<a href='/admin/login.php'>Go to Login Page</a>";
+    
+} catch (Exception $e) {
+    echo "<h2>ERROR: Could not connect to the database.</h2>";
+    echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
+}
+?>

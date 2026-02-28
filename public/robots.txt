@@ -1,0 +1,22 @@
+# Robots.txt for Plums and Pearls FZE LLC
+# This file helps search engines understand how to crawl and index the website
+
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /*.php$
+Disallow: /admin/
+Disallow: /tmp/
+
+# Slow down aggressive crawlers
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+# Sitemap location
+Sitemap: https://plumsnpearls.com/sitemap.xml
+
+# Cache settings
+Request-rate: 1 second

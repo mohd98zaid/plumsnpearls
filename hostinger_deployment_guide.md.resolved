@@ -1,0 +1,83 @@
+# Step-by-Step Guide: Deploying to Hostinger (Shared Hosting)
+
+Your project is a hybrid application featuring a modern **Vite frontend** (HTML/CSS/JS) and a **PHP + MySQL backend** for dynamic content (APIs and an Admin portal).
+
+Here is the straightforward guide to getting your entire project live on Hostinger.
+
+---
+
+## Step 1: Prepare the Frontend for Production
+Since you are using Vite, you cannot upload the raw HTML/JS files directly. You must "build" them so Vite optimizes your assets.
+
+1. Open a terminal in your project directory (`C:\Users\mohd9\OneDrive\Desktop\migrate`).
+2. Run the build command:
+   ```bash
+   npm run build
+   ```
+3. A new folder named `dist` will be created inside your project. This folder contains the highly optimized files that will be served to the public.
+
+---
+
+## Step 2: Set Up Your Database on Hostinger
+Your application uses MySQL to store dynamic product and brand data.
+
+1. Log in to your **Hostinger hPanel**.
+2. Navigate to **Databases > Management**.
+3. Create a new MySQL database:
+   - Provide a **Database Name** (e.g., `plumsnpearls_db`).
+   - Provide a **Database Username** (e.g., `plumsnpearls_user`).
+   - Generate and safely copy a strong **Password**.
+   - Click **Create**.
+4. Once created, click on **Enter phpMyAdmin** next to your new database.
+5. In phpMyAdmin, click the **Import** tab at the top.
+6. Choose the `db/schema.sql` file from your computer and click **Import/Go** at the bottom. This will create all the necessary tables.
+
+---
+
+## Step 3: Configure Database Credentials
+You need to tell your PHP backend how to connect to the new Hostinger database.
+
+1. Go back to your code editor and open the `api/config.php` file.
+2. Update the credentials using the details you copied in Step 2:
+   ```php
+   define('DB_HOST',   'localhost');            // Keep this as 'localhost'
+   define('DB_NAME',   'u123456_plumsnpearls_db'); // Exact Name from hPanel
+   define('DB_USER',   'u123456_plumsnpearls_user'); // Exact Username from hPanel
+   define('DB_PASS',   'YourStrongPasswordHere'); // Your DB Password
+   ```
+   > [!IMPORTANT]
+   > Hostinger automatically prefixes your database and username with a unique string (like `u123456_`). Make sure to copy the full name/username from hPanel.
+
+---
+
+## Step 4: Upload Your Files via File Manager
+Now it's time to upload your files to the public directory on Hostinger.
+
+1. Go to your **Hostinger hPanel**.
+2. Navigate to **Files > File Manager**.
+3. Open the `public_html` directory (this is the root of your website). **Make sure `public_html` is empty** (delete any default `default.php` or parking pages if present).
+4. Upload the following items into `public_html`:
+   - **All the contents INSIDE your `dist` folder** (Wait! Do not upload the `dist` folder itself, upload what's *inside* it: `index.html`, `assets/`, etc.).
+   - The **`api/`** folder (Contains your PHP API files).
+   - The **`admin/`** folder (Contains your Admin dashboard files).
+   - The **`bnd/`** folder (Stores uploaded brand images).
+   - The **`prd/`** folder (Stores uploaded product images).
+
+> [!TIP]
+> To make uploading faster, you can select the contents inside `dist`, plus the `api`, `admin`, `bnd`, and `prd` folders, right-click, and compress them into a single `.zip` file. Upload the `.zip` file via File Manager and use the "Extract" button built into Hostinger to unzip them directly inside `public_html`.
+
+---
+
+## Step 5: Secure the Admin Portal
+Since the admin portal allows file uploads and database edits, it is crucial to protect it.
+You currently have `admin/login.php`, so make sure you navigate to `yourdomain.com/admin/login.php` to access your portal. 
+
+---
+
+## Step 6: Verify Your Deployment
+After completing the above steps, open a new browser tab and check your live site:
+1. Go to **`https://yourdomain.com`**. Your Vite-built frontend should load.
+2. Check dynamic areas (like the brand carousel and products grid) to ensure they are talking correctly to your database.
+3. Access the admin panel at **`https://yourdomain.com/admin`** or **`https://yourdomain.com/admin/dashboard.php`** to make sure you can log in and update content.
+
+If images aren't loading properly when you upload them via the admin panel, ensure that the `prd/` and `bnd/` folders have sufficient permissions in File Manager (usually standard `755` permissions work fine for directories on Hostinger).

@@ -1,0 +1,13 @@
+# Security headers for Admin panel
+
+# Prevent directory listing
+Options -Indexes
+
+# Prevent caching of sensitive admin pages
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

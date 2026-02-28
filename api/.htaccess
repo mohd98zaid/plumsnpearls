@@ -1,0 +1,11 @@
+# Protect api directory - deny direct PHP execution from browser
+# API endpoints are accessed programmatically only
+
+# Prevent directory listing
+Options -Indexes
+
+# Only allow PHP files and deny access to config
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
