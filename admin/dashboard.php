@@ -9,6 +9,8 @@ if (empty($_SESSION['admin_logged_in'])) {
 }
 
 require_once __DIR__ . '/../api/db.php';
+define('PNP_ADMIN_CONTEXT', true);
+require_once __DIR__ . '/seo_panel.php';
 
 // ── CSRF Token helper ────────────────────────────────────────
 function generateCsrfToken(): string {
@@ -57,23 +59,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
 
     // ─── Delete product
     if ($action === 'delete_product' && $id) {
-        $row = $db->prepare('SELECT image_path FROM products WHERE id = ?');
+        $selCols = CatalogService::tableHasColumn($db, 'products', 'static_id')
+            ? 'image_path, static_id'
+            : 'image_path';
+        $row = $db->prepare("SELECT {$selCols} FROM products WHERE id = ?");
         $row->execute([$id]);
         $r = $row->fetch();
         if ($r) {
             $db->prepare('DELETE FROM products WHERE id = ?')->execute([$id]);
             deleteAssetFile(UPLOAD_DIR_PRODUCTS, $r['image_path']);
+            SeoSyncService::onProductDeleted($db, $id, $r['static_id'] ?? null);
         }
     }
 
     // ─── Delete brand
     if ($action === 'delete_brand' && $id) {
-        $row = $db->prepare('SELECT logo_path FROM brands WHERE id = ?');
+        $row = $db->prepare('SELECT name, logo_path FROM brands WHERE id = ?');
         $row->execute([$id]);
         $r = $row->fetch();
         if ($r) {
             $db->prepare('DELETE FROM brands WHERE id = ?')->execute([$id]);
             deleteAssetFile(UPLOAD_DIR_BRANDS, $r['logo_path']);
+            SeoSyncService::onBrandDeleted($db, $id, $r['name'] ?? null);
         }
     }
 
@@ -90,7 +97,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
             $db->prepare(
                 'INSERT INTO products (name, category, description, image_path) VALUES (?,?,?,?)'
             )->execute([$name, $category, $description, $img]);
-            $successMsg = 'Product added successfully.';
+            $newPid = (int)$db->lastInsertId();
+            SeoSyncService::onProductSaved($db, $newPid, [
+                'name'        => $name,
+                'category'    => $category,
+                'description' => $description,
+                'image_path'  => $img,
+            ]);
+            $successMsg = 'Product added & SEO synced successfully.';
         } else {
             $errorMsg = 'Name, category, and image are required.';
         }
@@ -103,6 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
         $description = trim($_POST['description'] ?? '');
 
         if ($name && $category) {
+            $newImg = null;
             // Upload new image and commit DB first before deleting old file
             if (!empty($_FILES['image']['tmp_name'])) {
                 require_once __DIR__ . '/../api/upload.php';
@@ -112,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
                 $old_img = $stmt->fetchColumn();
 
                 $img = handleUpload($_FILES['image'], UPLOAD_DIR_PRODUCTS);
+                $newImg = $img;
                 $db->prepare(
                     'UPDATE products SET name = ?, category = ?, description = ?, image_path = ? WHERE id = ?'
                 )->execute([$name, $category, $description, $img, $id]);
@@ -124,7 +140,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
                     'UPDATE products SET name = ?, category = ?, description = ? WHERE id = ?'
                 )->execute([$name, $category, $description, $id]);
             }
-            $successMsg = 'Product updated successfully.';
+
+            if (CatalogService::tableHasColumn($db, 'products', 'seo_title')) {
+                $seoTitle = trim((string)($_POST['seo_title'] ?? ''));
+                $seoDesc  = trim((string)($_POST['seo_description'] ?? ''));
+                $mpn      = trim((string)($_POST['manufacturer_part_number'] ?? ''));
+                $resetSeo = !empty($_POST['reset_seo_auto']);
+                $db->prepare(
+                    'UPDATE products SET seo_title = ?, seo_description = ?, manufacturer_part_number = ? WHERE id = ?'
+                )->execute([
+                    $resetSeo ? null : ($seoTitle !== '' ? $seoTitle : null),
+                    $resetSeo ? null : ($seoDesc !== '' ? $seoDesc : null),
+                    $mpn !== '' ? $mpn : null,
+                    $id,
+                ]);
+            }
+
+            SeoSyncService::onProductSaved($db, $id, [
+                'name'        => $name,
+                'category'    => $category,
+                'description' => $description,
+                'image_path'  => $newImg ?? '',
+            ]);
+            $successMsg = 'Product updated & SEO synced successfully.';
         } else {
             $errorMsg = 'Name and category are required to edit.';
         }
@@ -140,9 +178,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
             $db->prepare(
                 'INSERT INTO brands (name, logo_path) VALUES (?,?)'
             )->execute([$name, $logo]);
-            $successMsg = 'Brand added successfully.';
+            $newBid = (int)$db->lastInsertId();
+            SeoSyncService::onBrandSaved($db, $newBid, ['name' => $name, 'logo_path' => $logo]);
+            $successMsg = 'Brand added & SEO synced successfully.';
         } else {
             $errorMsg = 'Brand name and logo are required.';
+        }
+    }
+
+    // ─── SEO Admin Actions
+    if (str_starts_with($action, 'seo_')) {
+        $seoRes = handleSeoAdminAction($db, $action);
+        if ($seoRes['ok']) {
+            $successMsg = $seoRes['msg'];
+        } else {
+            $errorMsg = $seoRes['msg'] ?: 'SEO action failed.';
         }
     }
 
@@ -447,6 +497,7 @@ if (!$successMsg && !empty($_GET['msg'])) {
     <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('products', this)">📦 Products</button>
         <button class="tab-btn" onclick="switchTab('brands', this)">🏷️ Brands</button>
+        <button class="tab-btn" onclick="switchTab('seo', this)">🔍 SEO Engine</button>
         <button class="tab-btn" onclick="switchTab('security', this)">🔐 Security</button>
     </div>
 
@@ -521,6 +572,9 @@ if (!$successMsg && !empty($_GET['msg'])) {
                                 data-name="<?= htmlspecialchars((string)$p['name'], ENT_QUOTES, 'UTF-8') ?>"
                                 data-category="<?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?>"
                                 data-description="<?= htmlspecialchars((string)$p['description'], ENT_QUOTES, 'UTF-8') ?>"
+                                data-seo-title="<?= htmlspecialchars((string)($p['seo_title'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                                data-seo-description="<?= htmlspecialchars((string)($p['seo_description'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                                data-mpn="<?= htmlspecialchars((string)($p['manufacturer_part_number'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
                                 onclick="openEditModal(this)"
                             >Edit</button>
                             <form method="POST" onsubmit="return confirm('Delete this product?')">
@@ -583,6 +637,11 @@ if (!$successMsg && !empty($_GET['msg'])) {
             <?php endforeach; ?>
         </div>
         <?php endif; ?>
+    </div>
+
+    <!-- ── SEO Engine Tab ── -->
+    <div class="tab-panel" id="tab-seo">
+        <?php renderSeoDashboardPanel($db, $csrf, $products); ?>
     </div>
 
     <!-- ── Security Tab ── -->
@@ -649,6 +708,24 @@ if (!$successMsg && !empty($_GET['msg'])) {
                     <label>New Image (Leave blank to keep current image)</label>
                     <input type="file" name="image" accept="image/*">
                 </div>
+                <div class="form-group">
+                    <label>Verified Manufacturer Part Number (MPN, optional)</label>
+                    <input type="text" name="manufacturer_part_number" id="edit_mpn" placeholder="Exact OEM MPN">
+                </div>
+                <div class="form-group">
+                    <label>SEO Title Override (optional, auto if blank)</label>
+                    <input type="text" name="seo_title" id="edit_seo_title" placeholder="Auto-generated by default">
+                </div>
+                <div class="form-group full">
+                    <label>SEO Meta Description Override (optional)</label>
+                    <textarea name="seo_description" id="edit_seo_description" placeholder="Auto-generated if left blank..."></textarea>
+                </div>
+                <div class="form-group full">
+                    <label style="display:flex;align-items:center;gap:0.5rem;">
+                        <input type="checkbox" name="reset_seo_auto" value="1" style="width:auto;">
+                        Reset SEO overrides back to automatic generation
+                    </label>
+                </div>
             </div>
             <div style="display: flex; gap: 1rem; margin-top: 1rem;">
                 <button type="submit" class="btn-submit" style="flex: 1;">Save Changes</button>
@@ -674,6 +751,9 @@ if (!$successMsg && !empty($_GET['msg'])) {
         document.getElementById('edit_name').value = d.name || '';
         document.getElementById('edit_category').value = d.category || '';
         document.getElementById('edit_description').value = d.description || '';
+        document.getElementById('edit_mpn').value = d.mpn || '';
+        document.getElementById('edit_seo_title').value = d.seoTitle || '';
+        document.getElementById('edit_seo_description').value = d.seoDescription || '';
         document.getElementById('editModal').style.display = 'flex';
     }
 

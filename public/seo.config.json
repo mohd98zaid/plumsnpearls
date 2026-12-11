@@ -1,0 +1,2369 @@
+{
+  "version": 1,
+  "site": {
+    "siteUrl": "https://plumsnpearls.com",
+    "brandName": "Plums & Pearls",
+    "legalName": "Plums and Pearls FZE LLC",
+    "tagline": "B2B Industrial Automation, Building Automation, Switchgear & IT Sourcing in Dubai, UAE",
+    "businessModel": "Wholesale Engineering Hardware Supplier & Procurement Desk (RFQ / BOQ)",
+    "email": "sales@plumsnpearls.com",
+    "phonePrimary": "+971 55 865 2898",
+    "phonePrimaryHref": "+971558652898",
+    "phoneSecondary": "+971 55 566 0189",
+    "phoneSecondaryHref": "+971555660189",
+    "whatsappNumber": "971558652898",
+    "defaultImage": "/img/hero_automation.jpg",
+    "logoImage": "/img/logo.png",
+    "address": {
+      "streetAddress": "Eternity Hub, Business Centre, Deira",
+      "addressLocality": "Dubai",
+      "addressRegion": "Dubai",
+      "addressCountry": "AE",
+      "countryName": "United Arab Emirates",
+      "mapsUrl": "https://maps.google.com/?q=Eternity+Hub+Business+Centre+Deira+Dubai",
+      "geo": {
+        "latitude": 25.2733,
+        "longitude": 55.3078
+      }
+    },
+    "openingHours": [
+      {
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "dayOfWeek": [
+          "Saturday"
+        ],
+        "opens": "09:30",
+        "closes": "14:00"
+      }
+    ],
+    "markets": {
+      "primary": [
+        {
+          "code": "AE-DU",
+          "name": "Dubai",
+          "countryCode": "AE",
+          "label": "Dubai, UAE"
+        },
+        {
+          "code": "AE-AZ",
+          "name": "Abu Dhabi",
+          "countryCode": "AE",
+          "label": "Abu Dhabi, UAE"
+        },
+        {
+          "code": "AE-SH",
+          "name": "Sharjah",
+          "countryCode": "AE",
+          "label": "Sharjah, UAE"
+        }
+      ],
+      "secondary": [
+        {
+          "code": "SA",
+          "name": "Saudi Arabia",
+          "arName": "المملكة العربية السعودية"
+        },
+        {
+          "code": "QA",
+          "name": "Qatar",
+          "arName": "قطر"
+        },
+        {
+          "code": "OM",
+          "name": "Oman",
+          "arName": "عمان"
+        },
+        {
+          "code": "BH",
+          "name": "Bahrain",
+          "arName": "البحرين"
+        },
+        {
+          "code": "KW",
+          "name": "Kuwait",
+          "arName": "الكويت"
+        },
+        {
+          "code": "JO",
+          "name": "Jordan",
+          "arName": "الأردن"
+        }
+      ],
+      "countryCodes": [
+        "AE",
+        "SA",
+        "QA",
+        "OM",
+        "BH",
+        "KW",
+        "JO"
+      ]
+    },
+    "crawlerPolicy": {
+      "disallowPaths": [
+        "/admin/",
+        "/api/",
+        "/private/",
+        "/tmp/",
+        "/seo/",
+        "/storage/"
+      ],
+      "searchBots": [
+        "Googlebot",
+        "Bingbot",
+        "OAI-SearchBot",
+        "ChatGPT-User",
+        "Claude-SearchBot",
+        "Claude-User",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Applebot"
+      ],
+      "trainingBots": [
+        "GPTBot",
+        "ClaudeBot",
+        "Google-Extended",
+        "CCBot"
+      ],
+      "allowTrainingByDefault": true
+    }
+  },
+  "languages": {
+    "defaultLang": "en",
+    "indexableLangs": [
+      "en",
+      "ar"
+    ],
+    "uiOnlyLangs": [
+      "fr",
+      "de",
+      "es",
+      "hi"
+    ],
+    "allLangs": [
+      {
+        "code": "en",
+        "label": "EN",
+        "name": "English",
+        "hreflang": "en",
+        "ogLocale": "en_AE",
+        "prefix": "",
+        "dir": "ltr",
+        "indexable": true
+      },
+      {
+        "code": "ar",
+        "label": "AR",
+        "name": "العربية",
+        "hreflang": "ar",
+        "ogLocale": "ar_AE",
+        "prefix": "/ar",
+        "dir": "ltr",
+        "indexable": true
+      },
+      {
+        "code": "fr",
+        "label": "FR",
+        "name": "Français",
+        "hreflang": "fr",
+        "ogLocale": "fr_FR",
+        "prefix": "",
+        "dir": "ltr",
+        "indexable": false
+      },
+      {
+        "code": "de",
+        "label": "DE",
+        "name": "Deutsch",
+        "hreflang": "de",
+        "ogLocale": "de_DE",
+        "prefix": "",
+        "dir": "ltr",
+        "indexable": false
+      },
+      {
+        "code": "es",
+        "label": "ES",
+        "name": "Español",
+        "hreflang": "es",
+        "ogLocale": "es_ES",
+        "prefix": "",
+        "dir": "ltr",
+        "indexable": false
+      },
+      {
+        "code": "hi",
+        "label": "HI",
+        "name": "हिन्दी",
+        "hreflang": "hi",
+        "ogLocale": "hi_IN",
+        "prefix": "",
+        "dir": "ltr",
+        "indexable": false
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "knx-automation",
+      "strictKeywordMatch": true,
+      "name": "KNX Building Automation",
+      "arName": "أنظمة أتمتة المباني KNX",
+      "dbCategories": [
+        "Automation",
+        "Control",
+        "Motion",
+        "Lighting"
+      ],
+      "matchKeywords": [
+        "knx",
+        "i-bus",
+        "instabus",
+        "baos",
+        "spacelogic",
+        "ets"
+      ],
+      "protocols": [
+        "KNX",
+        "KNX Secure",
+        "KNX IP",
+        "ETS"
+      ],
+      "image": "/prd/knx_din_modules.jpg",
+      "title": "KNX Building Automation Supplier in Dubai & UAE | Plums & Pearls",
+      "arTitle": "مورد أنظمة أتمتة المباني KNX في دبي والإمارات | Plums & Pearls",
+      "description": "Source genuine KNX actuators, IP routers, glass keypads, sensors, and bus power supplies from Dubai for UAE and GCC smart villas, towers, and hospitality projects.",
+      "arDescription": "توريد أجهزة KNX الأصلية من دبي للفلل والأبراج والفنادق في الإمارات والخليج: مشغلات، واجهات، مستشعرات، ومزودات طاقة.",
+      "overview": "KNX (ISO/IEC 14543-3) is the open global standard for interoperable smart home and commercial building control. Plums and Pearls FZE LLC supplies component-level KNX hardware across keypads, touch panels, actuators, sensors, interfaces, and choked bus power supplies from Dubai.",
+      "arOverview": "تُعد تقنية KNX المعيار العالمي المفتوح لأتمتة المباني والمنازل الذكية. توفر شركة Plums and Pearls من دبي مكونات KNX الأصلية للمقاولين ومكاملِي الأنظمة.",
+      "guidance": [
+        "Verify bus current draw (typically 10mA–12mA per standard device) when sizing 320mA, 640mA, or 1280mA KNX choked power supplies.",
+        "Choose KNX IP Secure routers or interfaces when backbone traffic bridges commercial floors over building LAN VLANs.",
+        "Confirm UK BS, Euro 60mm, or deep flush cavity boxes (such as KAISER deep boxes) before finalizing wall keypad orders."
+      ],
+      "faqs": [
+        {
+          "q": "Does Plums and Pearls configure or install KNX hardware?",
+          "a": "No. Plums and Pearls operates as an engineering hardware supplier and sourcing desk in Dubai, supplying genuine OEM components to qualified MEP contractors and system integrators."
+        },
+        {
+          "q": "Are products from multiple KNX brands compatible on one bus?",
+          "a": "Yes. KNX-certified hardware programmed via ETS shares common group addressing across brands like ABB, JUNG, Zennio, Gira, MDT, Weinzierl, Theben, and Siemens."
+        }
+      ],
+      "matchedProductIds": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s10",
+        "s12",
+        "s13",
+        "s15",
+        "s16",
+        "s18",
+        "s19",
+        "s21",
+        "s22",
+        "s23",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s44",
+        "s45",
+        "s46",
+        "s47",
+        "s48",
+        "s49",
+        "s50",
+        "s57",
+        "s59",
+        "s60",
+        "s61",
+        "s62",
+        "s63",
+        "s64",
+        "s65",
+        "s66",
+        "s67",
+        "s68",
+        "s69",
+        "s70",
+        "s71",
+        "s72",
+        "s73",
+        "s75",
+        "s76",
+        "s81",
+        "s83",
+        "s86",
+        "s87",
+        "s88",
+        "s92",
+        "s93",
+        "s94",
+        "s95",
+        "s106",
+        "s109",
+        "s113",
+        "s115",
+        "s117"
+      ]
+    },
+    {
+      "slug": "industrial-plc",
+      "strictKeywordMatch": true,
+      "name": "Industrial PLCs & Remote I/O",
+      "arName": "وحدات التحكم المنطقي PLC الصناعية",
+      "dbCategories": [
+        "Control"
+      ],
+      "matchKeywords": [
+        "plc",
+        "s7-",
+        "pfc",
+        "twincat",
+        "ethercat",
+        "profinet",
+        "plcnext",
+        "cp2e",
+        "logo!",
+        "ac500"
+      ],
+      "protocols": [
+        "PROFINET",
+        "EtherCAT",
+        "Modbus TCP",
+        "CODESYS",
+        "IEC 61131-3"
+      ],
+      "image": "/prd/plc_knx_bus.jpg",
+      "title": "Industrial PLC & Remote I/O Supplier UAE | Plums & Pearls Dubai",
+      "arTitle": "مورد وحدات التحكم الصناعية PLC في الإمارات | Plums & Pearls",
+      "description": "Industrial programmable logic controllers, EtherCAT bus couplers, and remote I/O modules from Siemens, WAGO, Beckhoff, Phoenix Contact, ABB, and Omron supplied in UAE.",
+      "arDescription": "توريد وحدات PLC الصناعية ومحطات الإدخال والإخراج من سيمنز وواغو وبيكهوف وفينيكس وأومرون من دبي.",
+      "overview": "Industrial PLCs and distributed I/O systems control pump skids, chillers, wastewater plants, HVAC plant rooms, and manufacturing lines. Our Dubai desk quotes standard CPUs, I/O slices, communication cards, and replacement automation modules.",
+      "arOverview": "تُستخدم وحدات PLC الصناعية في التحكم بمحطات المضخات والتبريد وخطوط الإنتاج والمصانع مع توفر طلبات عروض الأسعار السريعة.",
+      "guidance": [
+        "Confirm exact manufacturer part numbers, supply voltage (24V DC vs 230V AC), and digital/analog I/O counts.",
+        "Check fieldbus protocol compatibility (PROFINET, Modbus TCP/RTU, EtherCAT, or BACnet/IP) against existing SCADA systems."
+      ],
+      "faqs": [
+        {
+          "q": "Can unlisted Siemens, Beckhoff, or Omron PLC part numbers be quoted?",
+          "a": "Yes. Submit any OEM order code through our Products on Request or BOQ form for sourcing availability and lead time."
+        }
+      ],
+      "matchedProductIds": [
+        "s11",
+        "s51",
+        "s52",
+        "s53",
+        "s54",
+        "s55",
+        "s56",
+        "s58",
+        "s74",
+        "s102",
+        "s107"
+      ]
+    },
+    {
+      "slug": "building-automation",
+      "strictKeywordMatch": true,
+      "name": "Building Automation & BMS Gateways",
+      "arName": "أتمتة المباني وبوابات BMS",
+      "dbCategories": [
+        "Control",
+        "Automation"
+      ],
+      "matchKeywords": [
+        "gateway",
+        "router",
+        "bacnet",
+        "modbus",
+        "m-bus",
+        "thermostat",
+        "weather",
+        "loxone"
+      ],
+      "protocols": [
+        "BACnet/IP",
+        "KNX IP",
+        "Modbus RTU",
+        "M-Bus",
+        "MQTT"
+      ],
+      "image": "/prd/controllers.jpg",
+      "title": "Building Automation & BMS Components Dubai | Plums & Pearls",
+      "arTitle": "مكونات أتمتة المباني وبوابات BMS في دبي | Plums & Pearls",
+      "description": "Protocol gateways, KNX IP interfaces, M-Bus metering bridges, room thermostats, and weather stations supplied in Dubai and GCC for commercial BMS integration.",
+      "arDescription": "بوابات الربط الصناعية وأجهزة استشعار المناخ ومحطات الطقس لأتمتة المباني التجارية في دبي والخليج.",
+      "overview": "Modern commercial developments link HVAC plant controllers, sub-metering, lighting panels, and shading subsystems into supervisory BMS platforms via BACnet, KNX, Modbus, and M-Bus.",
+      "arOverview": "ربط أنظمة التكييف والإنارة والعدادات عبر بوابات BACnet وKNX وModbus لمشاريع المباني التجارية.",
+      "guidance": [
+        "Size datapoint licenses accurately (e.g., 250 to 2,000 objects) before ordering KNX-to-BACnet or M-Bus gateways.",
+        "Include surge arresters on rooftop weather stations or external RS485 bus runs."
+      ],
+      "faqs": [
+        {
+          "q": "Do BMS gateways work with district cooling and VRF fan-coil units?",
+          "a": "Yes, protocol bridges supporting Modbus RTU/TCP, BACnet, and 0-10V outputs enable integration with common HVAC and FCU controllers."
+        }
+      ],
+      "matchedProductIds": [
+        "s2",
+        "s8",
+        "s11",
+        "s12",
+        "s16",
+        "s26",
+        "s37",
+        "s39",
+        "s43",
+        "s45",
+        "s47",
+        "s48",
+        "s49",
+        "s50",
+        "s51",
+        "s53",
+        "s56",
+        "s57",
+        "s58",
+        "s63",
+        "s78",
+        "s79",
+        "s80",
+        "s87",
+        "s92",
+        "s93",
+        "s94",
+        "s96",
+        "s106"
+      ]
+    },
+    {
+      "slug": "switchgear",
+      "name": "Modular Switchgear & Circuit Protection",
+      "arName": "القواطع الكهربائية ولوحات الحماية",
+      "dbCategories": [
+        "Switchgear"
+      ],
+      "matchKeywords": [
+        "mcb",
+        "rcbo",
+        "rccb",
+        "contactor",
+        "surge",
+        "spd",
+        "relay",
+        "timer",
+        "breaker"
+      ],
+      "protocols": [
+        "IEC 60898",
+        "IEC 60947",
+        "Type 1+2 SPD",
+        "6kA-15kA"
+      ],
+      "image": "/prd/industrial_switchgear.jpg",
+      "title": "Modular Switchgear & Protection Supplier Dubai, UAE | Plums & Pearls",
+      "arTitle": "مورد القواطع الكهربائية وأجهزة الحماية من الصواعق في دبي",
+      "description": "MCBs, RCBOs, RCCBs, contactors, DIN-rail surge protection devices, interface relays, and astronomical time switches supplied from Dubai for UAE panel builders.",
+      "arDescription": "قواطع MCB وRCBO وSPD والكونتاكتورات والمرحلات الصناعية لمصنعي اللوحات والمشاريع في الإمارات.",
+      "overview": "Reliable LV circuit protection safeguards commercial SMDBs, villa distribution boards, and PLC control cabinets. We supply modular DIN-rail protection, contactors, and surge suppression lines from European industrial OEMs.",
+      "arOverview": "حماية الدوائر الكهربائية ولوحات التوزيع باستخدام قواطع وحماية من الارتفاع المفاجئ في الجهد وفق المعايير الدولية.",
+      "guidance": [
+        "Specify tripping curve (B, C, or D), breaking capacity (6kA, 10kA, 15kA), pole configuration, and residual sensitivity (30mA/100mA Type-A/B).",
+        "Deploy Type 1+2 SPD at main incoming distribution boards and dedicated Type 2 / data-line SPDs near sensitive KNX/IT loads."
+      ],
+      "faqs": [
+        {
+          "q": "Do you handle project tender BOQs for panel builders?",
+          "a": "Yes. Share your schedule or Excel/PDF summary through our Contact & RFQ desk for consolidated UAE trade pricing."
+        }
+      ],
+      "matchedProductIds": [
+        "s6",
+        "s14",
+        "s15",
+        "s17",
+        "s56",
+        "s59",
+        "s64",
+        "s66",
+        "s68",
+        "s77",
+        "s85",
+        "s97",
+        "s98",
+        "s99",
+        "s100",
+        "s101",
+        "s102",
+        "s103",
+        "s104",
+        "s105",
+        "s106",
+        "s107",
+        "s108",
+        "s115",
+        "s117"
+      ]
+    },
+    {
+      "slug": "presence-sensors",
+      "name": "Presence, Occupancy & Environmental Sensors",
+      "arName": "مستشعرات الحركة والحضور والمناخ",
+      "dbCategories": [
+        "Security"
+      ],
+      "matchKeywords": [
+        "presence",
+        "sensor",
+        "occupancy",
+        "detector",
+        "proximity",
+        "photoelectric",
+        "weather",
+        "co2"
+      ],
+      "protocols": [
+        "KNX",
+        "DALI-2",
+        "230V PIR/HF",
+        "IO-Link",
+        "24V DC"
+      ],
+      "image": "/prd/presence_thermostat.jpg",
+      "title": "KNX & DALI-2 Presence & Occupancy Sensors UAE | Plums & Pearls",
+      "arTitle": "مستشعرات الحركة والحضور لأنظمة KNX وDALI-2 في الإمارات",
+      "description": "True-Presence ceiling sensors, high-bay PIR detectors, dual-zone DALI-2 daylight controllers, CO2 indoor climate probes, and industrial proximity sensors in Dubai.",
+      "arDescription": "مستشعرات الحضور الدقيقة والسقفية ومجسات جودة الهواء والمجسات الصناعية المتوفرة عبر الطلب من دبي.",
+      "overview": "Precision occupancy and environmental sensing reduces energy waste in offices, corridors, car parks, hotels, and automated production environments.",
+      "arOverview": "تقليل استهلاك الطاقة عبر مستشعرات الحضور والإضاءة الثابتة ومجسات جودة الهواء والطقس.",
+      "guidance": [
+        "Check mounting height limits (2.8m office ceilings vs 14m warehouse high-bay coverage) and tangential vs radial detection zones.",
+        "Use IP54/IP65 enclosures for parking decks, humid plant areas, and outdoor facades."
+      ],
+      "faqs": [
+        {
+          "q": "What is the benefit of high-frequency True Presence vs standard PIR?",
+          "a": "High-frequency sensors detect micro-movements such as seated office breathing without false switch-offs while stationary."
+        }
+      ],
+      "matchedProductIds": [
+        "s7",
+        "s8",
+        "s9",
+        "s21",
+        "s22",
+        "s23",
+        "s25",
+        "s31",
+        "s32",
+        "s39",
+        "s41",
+        "s42",
+        "s63",
+        "s81",
+        "s82",
+        "s83",
+        "s84",
+        "s85",
+        "s86",
+        "s87",
+        "s88",
+        "s89",
+        "s90",
+        "s106",
+        "s110",
+        "s116"
+      ]
+    },
+    {
+      "slug": "din-rail-power-supplies",
+      "name": "DIN-Rail Power Supplies & Energy Meters",
+      "arName": "مزودات الطاقة DIN وعدادات الطاقة",
+      "dbCategories": [
+        "Power"
+      ],
+      "matchKeywords": [
+        "power supply",
+        "psu",
+        "640ma",
+        "1280ma",
+        "24v",
+        "meter",
+        "kwh",
+        "mid"
+      ],
+      "protocols": [
+        "KNX 30V DC Choked",
+        "24V/48V DC",
+        "MID Billing",
+        "Modbus RTU"
+      ],
+      "image": "/prd/power_supplies.jpg",
+      "title": "DIN-Rail 24V DC & KNX Power Supplies Dubai | Plums & Pearls",
+      "arTitle": "مزودات طاقة DIN وعدادات الطاقة الذكية في دبي",
+      "description": "Choked KNX bus power supplies (320mA to 1280mA), industrial 24V/48V DIN-rail PSUs, and MID-certified smart energy meters supplied in Dubai and GCC.",
+      "arDescription": "مزودات الطاقة الصناعية 24V ومزودات KNX مع عدادات الطاقة المعتمدة من دبي.",
+      "overview": "Clean, redundant DC power is critical for PLC reliability, KNX telegram integrity, and energy sub-metering in LEED/green commercial buildings.",
+      "arOverview": "تغذية كهربائية مستقرة لأنظمة الأتمتة ولوحات التحكم مع حلول قياس الطاقة المعتمدة.",
+      "guidance": [
+        "Remember KNX power supplies require an integrated choke between the supply and the KNX twisted-pair line.",
+        "Account for ambient panel temperatures in UAE plant rooms when derating industrial 24V DC power supplies."
+      ],
+      "faqs": [
+        {
+          "q": "Do you supply both Mean Well industrial PSUs and European OEM KNX PSUs?",
+          "a": "Yes, we quote Mean Well, Phoenix Contact, WAGO, Siemens, and ABB DIN-rail power lines."
+        }
+      ],
+      "matchedProductIds": [
+        "s5",
+        "s6",
+        "s9",
+        "s10",
+        "s12",
+        "s16",
+        "s17",
+        "s41",
+        "s50",
+        "s62",
+        "s65",
+        "s71",
+        "s72",
+        "s73",
+        "s74",
+        "s75",
+        "s76",
+        "s77",
+        "s78",
+        "s79",
+        "s80",
+        "s83",
+        "s89",
+        "s90",
+        "s95",
+        "s96",
+        "s107",
+        "s115"
+      ]
+    },
+    {
+      "slug": "knx-actuators",
+      "name": "KNX Switching, Dimming & Blind Actuators",
+      "arName": "مشغلات الإضاءة والتعتيم والستائر KNX",
+      "dbCategories": [
+        "Motion"
+      ],
+      "matchKeywords": [
+        "actuator",
+        "dimmer",
+        "blind",
+        "shutter",
+        "switching actuator",
+        "heating actuator"
+      ],
+      "protocols": [
+        "KNX",
+        "16A/20A C-Load",
+        "DALI-2",
+        "Phase-Cut"
+      ],
+      "image": "/prd/knx_din_modules.jpg",
+      "title": "KNX Switching, Dimming & Blind Actuators UAE | Plums & Pearls",
+      "arTitle": "مشغلات التبديل والتعتيم والستائر KNX في الإمارات",
+      "description": "High-inrush C-load switching actuators, trailing/leading-edge dimmers, thermal valve drives, and blind/shutter controllers supplied from Dubai.",
+      "arDescription": "مشغلات الإضاءة والمحركات الكهربائية للستائر والتكييف بنظام KNX للتوزيع التجاري والسكني.",
+      "overview": "DIN-rail output actuators execute switching, dimming, shading, and valve control commands across lighting and HVAC distribution boards.",
+      "arOverview": "وحدات DIN للتحكم الموثوق بالأحمال الكهربائية، التعتيم، والستائر ضمن لوحات التوزيع.",
+      "guidance": [
+        "Verify high-inrush LED driver C-load ratings (such as 16A/200uF) to prevent welded relay contacts on commercial lighting circuits.",
+        "Match dimmer output curve (leading/trailing edge, 0-10V, or DALI gateway) with luminaire driver datasheets."
+      ],
+      "faqs": [],
+      "matchedProductIds": [
+        "s4",
+        "s5",
+        "s27",
+        "s28",
+        "s33",
+        "s59",
+        "s60",
+        "s61",
+        "s62",
+        "s63",
+        "s64",
+        "s65",
+        "s66",
+        "s67",
+        "s68",
+        "s69",
+        "s70"
+      ]
+    },
+    {
+      "slug": "lighting-control",
+      "name": "DALI-2 & Architectural Lighting Control",
+      "arName": "التحكم بالإضاءة DALI-2 والإنارة المعمارية",
+      "dbCategories": [
+        "Lighting"
+      ],
+      "matchKeywords": [
+        "dali",
+        "lighting",
+        "driver",
+        "hcl",
+        "tunable white",
+        "led"
+      ],
+      "protocols": [
+        "DALI-2",
+        "DT8 Tunable White",
+        "KNX-DALI",
+        "0-10V"
+      ],
+      "image": "/prd/controllers.jpg",
+      "title": "DALI-2 Lighting Control Supplier Dubai & UAE | Plums & Pearls",
+      "arTitle": "مورد أنظمة التحكم بالإضاءة DALI-2 في دبي والإمارات",
+      "description": "DALI-2 gateways, human-centric tunable-white controllers, KNX/DALI drivers, and automated emergency lighting test interfaces supplied from Dubai.",
+      "arDescription": "بوابات DALI-2 ومحركات الإضاءة الذكية القابلة للتعتيم للمكاتب والفنادق والمستشفيات.",
+      "overview": "DALI-2 lighting hardware delivers addressable dimming, circadian color-temperature shifting (DT8), and automated emergency fixture monitoring in commercial buildings.",
+      "arOverview": "حلول إضاءة احترافية تدعم التعتيم الدقيق والاختبار التلقائي لإضاءة الطوارئ.",
+      "guidance": [
+        "Track ECG count (max 64 per DALI line) and reserve spare addresses for tenant fit-out modifications.",
+        "Separate DALI bus power supplies or use gateways with integrated bus power."
+      ],
+      "faqs": [],
+      "matchedProductIds": [
+        "s2",
+        "s4",
+        "s7",
+        "s12",
+        "s13",
+        "s21",
+        "s22",
+        "s27",
+        "s28",
+        "s32",
+        "s34",
+        "s36",
+        "s43",
+        "s45",
+        "s57",
+        "s60",
+        "s65",
+        "s67",
+        "s71",
+        "s76",
+        "s82",
+        "s84",
+        "s85",
+        "s91",
+        "s92",
+        "s93",
+        "s94",
+        "s95",
+        "s96",
+        "s103",
+        "s110",
+        "s116"
+      ]
+    },
+    {
+      "slug": "grms",
+      "strictKeywordMatch": true,
+      "name": "Hospitality GRMS Keypads & Card Holders",
+      "arName": "أنظمة إدارة الغرف الفندقية GRMS",
+      "dbCategories": [
+        "Automation"
+      ],
+      "matchKeywords": [
+        "grms",
+        "hospitality",
+        "card",
+        "rfid",
+        "hotel",
+        "corridor",
+        "bedside"
+      ],
+      "protocols": [
+        "KNX",
+        "RFID 13.56MHz",
+        "Dry Contact"
+      ],
+      "image": "/prd/grms_keypad.jpg",
+      "title": "Hotel GRMS Keypads & RFID Room Hardware UAE | Plums & Pearls",
+      "arTitle": "لوحات غرف الفنادق وأنظمة GRMS في الإمارات",
+      "description": "Glass capacitive GRMS keypads, Do Not Disturb / Make Up Room corridor readers, and RFID keycard energy-saving switches supplied for UAE hotels & resorts.",
+      "arDescription": "مفاتيح زجاجية أنيقة وقارئات RFID ولوحات طلب الخدمة للغرف الفندقية في الخليج.",
+      "overview": "Guest Room Management System (GRMS) hardware unifies bedside scene switches, curtain controls, thermostat feedback, RFID keycard presence, and housekeeping status indicators.",
+      "arOverview": "تكامل الإضاءة والتكييف وحالة الغرفة الفندقية عبر لوحات لمسية مخصصة ومفاتيح ذكية.",
+      "guidance": [
+        "Specify custom icon engraving lists, language scripts (English/Arabic), glass finish colors, and RFID frequency (Mifare 13.56MHz) early in submittals."
+      ],
+      "faqs": [],
+      "matchedProductIds": [
+        "s3",
+        "s7",
+        "s31",
+        "s38",
+        "s83",
+        "s96"
+      ]
+    },
+    {
+      "slug": "industrial-control",
+      "name": "Industrial Control & Operator Consoles",
+      "arName": "التحكم الصناعي ولوحات التشغيل",
+      "dbCategories": [
+        "Control",
+        "Automation",
+        "Switchgear"
+      ],
+      "matchKeywords": [
+        "push-button",
+        "contactor",
+        "relay",
+        "console",
+        "operator"
+      ],
+      "protocols": [
+        "24V DC",
+        "230V AC",
+        "IP65",
+        "IEC 60947"
+      ],
+      "image": "/prd/push_buttons.jpg",
+      "title": "Industrial Push Buttons, Relays & Control Hardware UAE | Plums & Pearls",
+      "arTitle": "مكونات التحكم الصناعي والأزرار والمرحلات في الإمارات",
+      "description": "22mm industrial operators, E-stop stations, slim interface relays, and cabinet control accessories supplied in Dubai for panel builders and OEM factories.",
+      "arDescription": "مفاتيح التشغيل الصناعية ومرحلات الواجهة وملحقات لوحات التحكم الصناعي.",
+      "overview": "Control cabinet operators, slim interface relays, and time switches ensure safe machine start/stop interlocking and galvanic signal isolation.",
+      "arOverview": "عناصر أمان وتشغيل قياسية للوحات التحكم الصناعي ومصانع التصنيع.",
+      "guidance": [],
+      "faqs": [],
+      "matchedProductIds": [
+        "s1",
+        "s2",
+        "s3",
+        "s8",
+        "s10",
+        "s11",
+        "s12",
+        "s14",
+        "s15",
+        "s17",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s44",
+        "s45",
+        "s46",
+        "s47",
+        "s48",
+        "s49",
+        "s50",
+        "s51",
+        "s52",
+        "s53",
+        "s54",
+        "s55",
+        "s56",
+        "s57",
+        "s58",
+        "s59",
+        "s64",
+        "s66",
+        "s85",
+        "s87",
+        "s88",
+        "s97",
+        "s98",
+        "s99",
+        "s100",
+        "s101",
+        "s102",
+        "s103",
+        "s104",
+        "s105",
+        "s106",
+        "s107",
+        "s108",
+        "s115"
+      ]
+    },
+    {
+      "slug": "curtain-motors",
+      "strictKeywordMatch": true,
+      "name": "Motorized Curtain & Blind Drives",
+      "arName": "محركات الستائر والواجهات الكهربائية",
+      "dbCategories": [
+        "Motion"
+      ],
+      "matchKeywords": [
+        "curtain",
+        "roller",
+        "blind",
+        "somfy",
+        "glydea",
+        "sonesse"
+      ],
+      "protocols": [
+        "KNX",
+        "RS485",
+        "Dry Contact",
+        "230V AC"
+      ],
+      "image": "/prd/curtain_motors.jpg",
+      "title": "Motorized Curtain & Roller Blind Motors Dubai | Plums & Pearls",
+      "arTitle": "محركات الستائر الكهربائية والأنظمة الصامتة في دبي",
+      "description": "Whisper-quiet drapery tracks, tubular roller blind motors, and KNX/RS485 shading actuators supplied from Dubai for residential villas and hospitality towers.",
+      "arDescription": "محركات ستائر أصلية متوافقة مع أنظمة المنازل الذكية والواجهات المعمارية.",
+      "overview": "Automated shading drives protect interiors from intense GCC solar heat gain while integrating into morning/evening scenes and wind/sun facade automation.",
+      "arOverview": "تقليل الحرارة الشمسية والتحكم الهادئ بالستائر عبر الأنظمة الذكية.",
+      "guidance": [],
+      "faqs": [],
+      "matchedProductIds": [
+        "s2",
+        "s4",
+        "s5",
+        "s7",
+        "s8",
+        "s11",
+        "s13",
+        "s23",
+        "s28",
+        "s36",
+        "s44",
+        "s52",
+        "s53",
+        "s54",
+        "s55",
+        "s57",
+        "s61",
+        "s63",
+        "s69",
+        "s70",
+        "s91"
+      ]
+    },
+    {
+      "slug": "cables-connectors",
+      "name": "KNX Bus Cables & DIN Terminal Blocks",
+      "arName": "كابلات KNX وموصلات الربط الطرفية",
+      "dbCategories": [
+        "Accessories"
+      ],
+      "matchKeywords": [
+        "cable",
+        "connector",
+        "terminal",
+        "wago",
+        "lszh",
+        "bus"
+      ],
+      "protocols": [
+        "KNX J-Y(St)Y",
+        "LSZH",
+        "Push-In",
+        "CAGE CLAMP"
+      ],
+      "image": "/prd/cables_connectors.jpg",
+      "title": "KNX Bus Cables & WAGO Terminal Connectors Dubai | Plums & Pearls",
+      "arTitle": "كابلات KNX وموصلات WAGO الطرفية في دبي",
+      "description": "LSZH green EIB/KNX bus cables, shielded instrumentation cables, WAGO 221 lever connectors, and TOPJOB S rail terminal blocks supplied in UAE.",
+      "arDescription": "كابلات التوصيل المعتمدة وموصلات الربط السريع والكتل الطرفية للوحات التوزيع.",
+      "overview": "Certified LSZH bus cabling and spring-clamp terminal hardware prevent communication faults and speed up high-density panel marshalling.",
+      "arOverview": "موصلات وكابلات عالية الاعتمادية لضمان سلامة الإشارة وسرعة التجميع.",
+      "guidance": [],
+      "faqs": [],
+      "matchedProductIds": [
+        "s2",
+        "s6",
+        "s8",
+        "s11",
+        "s12",
+        "s15",
+        "s16",
+        "s18",
+        "s19",
+        "s31",
+        "s40",
+        "s44",
+        "s48",
+        "s50",
+        "s51",
+        "s53",
+        "s54",
+        "s56",
+        "s57",
+        "s58",
+        "s62",
+        "s71",
+        "s72",
+        "s75",
+        "s76",
+        "s78",
+        "s79",
+        "s80",
+        "s85",
+        "s96",
+        "s97",
+        "s105",
+        "s106",
+        "s109",
+        "s110",
+        "s111",
+        "s112",
+        "s113",
+        "s114"
+      ]
+    },
+    {
+      "slug": "electrical-enclosures",
+      "name": "Flush Back Boxes & IP65 Electrical Enclosures",
+      "arName": "علب التأسيس والحاويات الكهربائية المقاومة",
+      "dbCategories": [
+        "Enclosures"
+      ],
+      "matchKeywords": [
+        "enclosure",
+        "box",
+        "kaiser",
+        "volta",
+        "orion",
+        "cabinet",
+        "fire-rated"
+      ],
+      "protocols": [
+        "IP30-IP66",
+        "EI90 Fire-Rated",
+        "IK10"
+      ],
+      "image": "/prd/enclosures.jpg",
+      "title": "Flush Wall Boxes & Industrial Enclosures UAE | Plums & Pearls",
+      "arTitle": "علب الجدران وحاويات اللوحات الكهربائية في الإمارات",
+      "description": "Airtight hollow-wall boxes, poured concrete housings, fire-rated cavity boxes, flush DIN consumer units, and IP65 steel cabinets supplied from Dubai.",
+      "arDescription": "علب تأسيس معزولة وحاويات معدنية وبلاستيكية مقاومة للغبار والرطوبة من علامات ألمانية وأوروبية.",
+      "overview": "Correct enclosure depth and thermal dissipation protect expensive DIN actuators and capacitive wall touch screens in drywall, blockwork, and industrial slabs.",
+      "arOverview": "حماية ميكانيكية وحرارية مثالية لمعدات الأتمتة ولوحات التحكم.",
+      "guidance": [],
+      "faqs": [],
+      "matchedProductIds": [
+        "s10",
+        "s20",
+        "s67",
+        "s71",
+        "s73",
+        "s102",
+        "s106",
+        "s111",
+        "s115",
+        "s116",
+        "s117",
+        "s118"
+      ]
+    },
+    {
+      "slug": "switches-sockets",
+      "strictKeywordMatch": true,
+      "name": "Architectural Switches, Dimmers & Sockets",
+      "arName": "المفاتيح والمآخذ الكهربائية المعمارية",
+      "dbCategories": [
+        "Automation"
+      ],
+      "matchKeywords": [
+        "switch",
+        "socket",
+        "rocker",
+        "usb-c",
+        "bs1363",
+        "schuko",
+        "ls 990"
+      ],
+      "protocols": [
+        "BS1363",
+        "Schuko",
+        "USB-C PD",
+        "KNX Modular"
+      ],
+      "image": "/prd/switches_sockets.jpg",
+      "title": "Architectural Switches & BS/Schuko Sockets Dubai | Plums & Pearls",
+      "arTitle": "المفاتيح والأفياش الكهربائية الفاخرة في دبي",
+      "description": "European architectural rocker switches, BS1363 13A sockets, USB-C PD outlets, and metallic/glass finish frames supplied in Dubai for villas & commercial towers.",
+      "arDescription": "مجموعة متنوعة من المفاتيح والأفياش الكهربائية المعمارية بتصاميم عصرية للفلل والفنادق.",
+      "overview": "Architectural wiring accessories combine UAE BS1363 / Schuko compliance with brushed brass, matte black, stone, and glass finishes.",
+      "arOverview": "أفياش ومفاتيح مطابقة للمواصفات المعتمدة بألوان وخامات راقية.",
+      "guidance": [],
+      "faqs": [],
+      "matchedProductIds": [
+        "s1",
+        "s3",
+        "s4",
+        "s6",
+        "s9",
+        "s10",
+        "s14",
+        "s15",
+        "s17",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s33",
+        "s47",
+        "s49",
+        "s59",
+        "s62",
+        "s68",
+        "s90",
+        "s97",
+        "s98",
+        "s99",
+        "s100",
+        "s101",
+        "s102",
+        "s103",
+        "s104",
+        "s105",
+        "s106",
+        "s107",
+        "s108"
+      ]
+    },
+    {
+      "slug": "hmi-touch-panels",
+      "strictKeywordMatch": true,
+      "name": "KNX Touch Screens & Visualization Panels",
+      "arName": "شاشات اللمس ولوحات العرض الذكية",
+      "dbCategories": [
+        "Control"
+      ],
+      "matchKeywords": [
+        "touch screen",
+        "touch",
+        "panel",
+        "visualization",
+        "z41",
+        "z70",
+        "z100",
+        "g1",
+        "smarttouch"
+      ],
+      "protocols": [
+        "KNX IP",
+        "SIP Video Intercom",
+        "PoE",
+        "MQTT"
+      ],
+      "image": "/prd/touch_screen.jpg",
+      "title": "KNX Touch Screens & Room Visualization Panels Dubai | Plums & Pearls",
+      "arTitle": "شاشات التحكم الذكية ولوحات العرض الجدارية في دبي",
+      "description": "Wall-mounted capacitive touch panels (3.5-inch to 10-inch), room controllers with VOC/humidity sensors, and PoE intercom clients supplied in UAE.",
+      "arDescription": "شاشات تحكم جدارية تفاعلية للتحكم بالإضاءة والتكييف والستائر والإنتركوم.",
+      "overview": "Capacitive room visualization panels consolidate multi-zone HVAC, scene selection, shading, energy readouts, and SIP door communication cleanly on the wall.",
+      "arOverview": "واجهة مستخدم موحدة وأنيقة لإدارة الغرف والمباني الذكية.",
+      "guidance": [],
+      "faqs": [],
+      "matchedProductIds": [
+        "s2",
+        "s3",
+        "s26",
+        "s35",
+        "s36",
+        "s37",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s46",
+        "s50",
+        "s69",
+        "s101"
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "slug": "residential-automation",
+      "type": "industry",
+      "name": "Residential & Villa Smart Automation Supply",
+      "arName": "توريد مكونات أتمتة الفلل والمباني السكنية",
+      "title": "Residential KNX Automation Hardware Supply Dubai | Plums & Pearls",
+      "arTitle": "توريد أجهزة أتمتة الفلل الذكية KNX في دبي | Plums & Pearls",
+      "description": "Supply of architectural glass keypads, KNX room controllers, curtain motors, DALI-2 lighting hardware, and DIN-rail actuators for luxury UAE residential builds.",
+      "arDescription": "توريد مفاتيح زجاجية وشاشات تحكم ومشغلات الستائر والإضاءة الذكية KNX لمشاريع الفلل والقصور في الإمارات.",
+      "eyebrow": "Industry Sector · Residential & Villas",
+      "scopeNote": "Plums and Pearls FZE LLC operates strictly as a wholesale component and hardware supplier in Dubai. On-site ETS programming and electrical installation are carried out by the client's appointed system integrator or MEP contractor.",
+      "summary": "Luxury villas and smart apartment towers in Dubai and the GCC rely on open-standard KNX wiring combined with architectural switches, motorized drapery tracks, presence detectors, and silent DIN-rail dimming.",
+      "arSummary": "تعتمد الفلل الذكية والمشاريع السكنية الراقية في دبي والخليج على معيار KNX المفتوح مع مفاتيح معمارية فاخرة ومحركات ستائر وتعتيم إضاءة هادئ.",
+      "standards": [
+        "KNX / KNX Secure",
+        "DALI-2 Dimming",
+        "BS1363 & Schuko",
+        "IP20–IP54"
+      ],
+      "categorySlugs": [
+        "switches-sockets",
+        "knx-actuators",
+        "curtain-motors",
+        "hmi-touch-panels",
+        "electrical-enclosures"
+      ],
+      "brandNames": [
+        "JUNG",
+        "Gira",
+        "Zennio",
+        "MDT Technologies",
+        "Somfy",
+        "KAISER"
+      ],
+      "highlights": [
+        "Flush architectural finishes in glass, brushed brass, matte black, and bronze",
+        "Airtight hollow-wall and concrete boxes matched for UAE gypsum and block walls",
+        "Choked 320mA to 1280mA KNX bus power supplies and phase-cut LED dimmers",
+        "Weather stations with solar tracking and wind interlocks for exterior shading"
+      ]
+    },
+    {
+      "slug": "commercial-buildings",
+      "type": "industry",
+      "name": "Commercial Towers & Office BMS Component Supply",
+      "arName": "توريد مكونات الأبراج التجارية وأنظمة BMS",
+      "title": "Commercial Building BMS & Lighting Hardware UAE | Plums & Pearls",
+      "arTitle": "مكونات أتمتة المباني التجارية والأبراج في الإمارات | Plums & Pearls",
+      "description": "Floor-by-floor DALI-2 lighting hardware, True-Presence sensors, KNX IP routers, M-Bus energy meters, and DIN-rail switchgear supplied from Dubai for UAE commercial developments.",
+      "arDescription": "مستشعرات حضور وبوابات ربط وعدادات طاقة وقواطع معيارية لمشاريع الأبراج والمكاتب التجارية في دبي.",
+      "eyebrow": "Industry Sector · Commercial Developments",
+      "scopeNote": "Component wholesale and commercial BOQ fulfillment from Dubai. Engineering design sign-off and commissioning remain with the project's MEP contractor or BMS integrator.",
+      "summary": "High-rise office towers, clinics, schools, and retail developments require coordinated lighting control, daylight harvesting, sub-metering, and gateway hardware connecting field buses to supervisory BMS.",
+      "arSummary": "تتطلب الأبراج التجارية والمستشفيات والمدارس حساسات حضور وبوابات ربط وعدادات طاقة فرعية متكاملة مع لوحات التوزيع.",
+      "standards": [
+        "DALI-2 / DT8",
+        "KNX IP Secure",
+        "BACnet / IP",
+        "MID Metering"
+      ],
+      "categorySlugs": [
+        "building-automation",
+        "lighting-control",
+        "presence-sensors",
+        "din-rail-power-supplies",
+        "switchgear"
+      ],
+      "brandNames": [
+        "STEINEL",
+        "ESYLUX",
+        "B.E.G. Luxomat",
+        "Weinzierl",
+        "Lingg & Janke",
+        "Schneider Electric",
+        "ABB"
+      ],
+      "highlights": [
+        "360-degree high-resolution and HF True-Presence ceiling sensors cutting idle HVAC/lighting loads",
+        "MID-certified DIN-rail kWh meters and M-Bus gateways for tenant billing and LEED audits",
+        "KNX-to-BACnet IP routers bridging field lighting panels into plant BMS networks",
+        "Consolidated tender BOQ quoting across lighting, sensing, and modular protection"
+      ]
+    },
+    {
+      "slug": "hospitality",
+      "type": "industry",
+      "name": "Hotels, Resorts & Hospitality GRMS Hardware Supply",
+      "arName": "توريد أجهزة الفنادق وأنظمة الغرف GRMS",
+      "title": "Hospitality GRMS & Hotel Automation Hardware UAE | Plums & Pearls",
+      "arTitle": "توريد مكونات إدارة غرف الفنادق GRMS في الإمارات | Plums & Pearls",
+      "description": "Tempered-glass capacitive GRMS keypads, RFID card holders, DND/MUR corridor panels, FCU room thermostats, and quiet curtain drives supplied for GCC hotels & resorts.",
+      "arDescription": "توريد لوحات اللمس الفندقية وقارئات البطاقات RFID ومحركات الستائر الصامتة لمشاريع الفنادق والمنتجعات في الخليج.",
+      "eyebrow": "Industry Sector · Hospitality & Serviced Residences",
+      "scopeNote": "Hardware sourcing and bulk supply for hotel operators, FF&E contractors, and ELV/GRMS integrators. Installation and PMS integration are executed by specialist project integrators.",
+      "summary": "Five-star hotels and serviced residences in Dubai, Abu Dhabi, Saudi Arabia, and Qatar standardize guest-room lighting, motorized drapery, FCU climate control, and energy-saving RFID presence interlocks.",
+      "arSummary": "توحّد الفنادق في دبي وأبوظبي والسعودية وقطر التحكم بالإضاءة والتكييف والستائر وحالة الغرفة لرفع كفاءة التشغيل وراحة النزلاء.",
+      "standards": [
+        "KNX GRMS",
+        "RFID 13.56MHz",
+        "Modbus FCU",
+        "ENEC / CE"
+      ],
+      "categorySlugs": [
+        "grms",
+        "curtain-motors",
+        "hmi-touch-panels",
+        "switches-sockets",
+        "knx-actuators"
+      ],
+      "brandNames": [
+        "Zennio",
+        "Busch-Jaeger",
+        "JUNG",
+        "Gira",
+        "Somfy",
+        "Elsner Elektronik"
+      ],
+      "highlights": [
+        "Custom icon engraving and backlit DND / Make-Up-Room exterior corridor readers",
+        "Multi-function actuator bundles handling lighting, curtain channels, and 2-pipe/4-pipe FCUs",
+        "Whisper-quiet Somfy motorized drapery rails under 38 dBA",
+        "Spare part replenishment and lifecycle replacements for operating properties"
+      ]
+    },
+    {
+      "slug": "industrial-infrastructure",
+      "type": "industry",
+      "name": "Industrial Plants, Panel Builders & Infrastructure Supply",
+      "arName": "توريد المكونات الصناعية ومصنعي اللوحات",
+      "title": "Industrial PLC, Power & Switchgear Supply UAE | Plums & Pearls",
+      "arTitle": "توريد مكونات الأتمتة الصناعية والقواطع في الإمارات | Plums & Pearls",
+      "description": "Industrial PLCs, EtherCAT I/O, redundant 24V DC DIN power supplies, MCBs, contactors, Type 1+2 surge protection, and vibration-proof terminals supplied in Dubai.",
+      "arDescription": "توريد وحدات PLC الصناعية ومزودات الطاقة 24V والقواطع الكهربائية والكتل الطرفية لمصنعي اللوحات والمصانع.",
+      "eyebrow": "Industry Sector · Industrial Panels & Infrastructure",
+      "scopeNote": "Pure hardware procurement and OEM component supply for OEM machine builders, switchgear panel builders, and plant maintenance teams.",
+      "summary": "Industrial facilities, pump stations, warehouses, and MCC panel builders depend on deterministic PLC logic, clean 24V DC redundancy, high-inrush protection, and gas-tight terminal wiring.",
+      "arSummary": "توريد مكونات موثوقة لمصنعي لوحات التحكم ومحطات الضخ والمستودعات الصناعية عبر دبي والمنطقة.",
+      "standards": [
+        "IEC 61131-3",
+        "PROFINET / EtherCAT",
+        "IEC 60947",
+        "UL508 / CE"
+      ],
+      "categorySlugs": [
+        "industrial-plc",
+        "din-rail-power-supplies",
+        "switchgear",
+        "cables-connectors",
+        "electrical-enclosures"
+      ],
+      "brandNames": [
+        "Siemens",
+        "Beckhoff",
+        "WAGO",
+        "Phoenix Contact",
+        "Omron",
+        "ABB",
+        "Eaton",
+        "Mean Well",
+        "Finder"
+      ],
+      "highlights": [
+        "Compact CPUs and hot-swappable remote I/O terminals across PROFINET, Modbus TCP, and EtherCAT",
+        "Industrial 24V DC DIN power supplies with breaker-tripping reserve and diagnostic signaling",
+        "Type 1+2 / Type 2 SPDs, MCBs, RCBOs, contactors, and ultra-slim interface relays",
+        "Tool-free spring-clamp terminal blocks and IP65 sheet-steel enclosures"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "slug": "knx-building-automation",
+      "type": "solution",
+      "name": "KNX Building Automation Components",
+      "arName": "مكونات أتمتة المباني KNX",
+      "title": "KNX Building Automation Components Dubai | Plums & Pearls",
+      "arTitle": "مكونات أتمتة المباني KNX في دبي | Plums & Pearls",
+      "description": "Complete hardware bill of materials for KNX smart villas and commercial floors: choked bus PSUs, actuators, glass keypads, routers, and bus cables.",
+      "arDescription": "توريد كامل مكونات أنظمة KNX للمشاريع السكنية والتجارية من دبي.",
+      "eyebrow": "Component Solution · KNX Ecosystem",
+      "scopeNote": "Hardware procurement from Dubai; ETS system engineering and installation performed by the buyer's integrator.",
+      "summary": "End-to-end KNX hardware supply covering backbone routers, actuators, field sensors, wall controls, flush boxes, and green LSZH twisted-pair cabling.",
+      "arSummary": "توفير سلسلة أجهزة KNX الكاملة من مزودات الطاقة إلى المفاتيح والحساسات والكابلات المعتمدة.",
+      "standards": [
+        "ISO/IEC 14543-3",
+        "KNX Data Secure",
+        "ETS6 Compatible"
+      ],
+      "categorySlugs": [
+        "knx-automation",
+        "knx-actuators",
+        "hmi-touch-panels",
+        "cables-connectors"
+      ],
+      "brandNames": [
+        "Weinzierl",
+        "Zennio",
+        "MDT Technologies",
+        "JUNG",
+        "Gira",
+        "ABB",
+        "Theben"
+      ],
+      "highlights": [
+        "Multi-brand KNX interoperability across top European OEMs",
+        "Dedicated DIN bus power supplies, IP routers, and bus surge clamps",
+        "Unified project BOQ pricing for contractors across UAE & GCC"
+      ]
+    },
+    {
+      "slug": "industrial-automation",
+      "type": "solution",
+      "name": "Industrial PLC & Cabinet Hardware",
+      "arName": "مكونات الأتمتة الصناعية ولوحات PLC",
+      "title": "Industrial Automation Hardware Supply UAE | Plums & Pearls Dubai",
+      "arTitle": "مكونات الأتمتة الصناعية ووحدات PLC في الإمارات | Plums & Pearls",
+      "description": "CPUs, remote I/O couplers, proximity sensors, slim interface relays, and 24V DC power hardware sourced in Dubai for industrial automation builders.",
+      "arDescription": "وحدات التحكم PLC والحساسات الصناعية ومرحلات الواجهة ومزودات الطاقة 24V من دبي.",
+      "eyebrow": "Component Solution · Industrial Automation",
+      "scopeNote": "OEM component supply only. We assist procurement teams in sourcing exact part numbers without offering installation contracting.",
+      "summary": "Genuine OEM hardware for machine automation cabinets, water treatment skids, conveyor sorting, and HVAC mechanical control panels.",
+      "arSummary": "مكونات أصلية موثوقة للوحات التحكم الصناعي ومعدات المصانع وخطوط الإنتاج.",
+      "standards": [
+        "PROFINET",
+        "EtherCAT",
+        "Modbus TCP",
+        "IO-Link"
+      ],
+      "categorySlugs": [
+        "industrial-plc",
+        "industrial-control",
+        "din-rail-power-supplies",
+        "cables-connectors"
+      ],
+      "brandNames": [
+        "Siemens",
+        "Beckhoff",
+        "WAGO",
+        "Phoenix Contact",
+        "Omron",
+        "Finder"
+      ],
+      "highlights": [
+        "Direct sourcing for hard-to-find or legacy PLC modules on request",
+        "Industrial photoelectric, inductive proximity, and safety relay lines",
+        "Same-day UAE commercial quotation support via WhatsApp & Email BOQ"
+      ]
+    },
+    {
+      "slug": "hotel-room-automation",
+      "type": "solution",
+      "name": "Hospitality GRMS Hardware Packages",
+      "arName": "حزم مكونات إدارة الغرف الفندقية GRMS",
+      "title": "Hotel Room Automation (GRMS) Hardware UAE | Plums & Pearls",
+      "arTitle": "أجهزة أتمتة الغرف الفندقية GRMS في الإمارات | Plums & Pearls",
+      "description": "Supply of capacitive bedside switches, RFID card readers, DND/MUR indicators, multi-output KNX actuators, and quiet curtain drives for GCC hospitality projects.",
+      "arDescription": "لوحات مفاتيح الفنادق وقارئات البطاقات ومحركات الستائر لأنظمة الغرف الذكية.",
+      "eyebrow": "Component Solution · Hospitality GRMS",
+      "scopeNote": "Component distribution to hospitality contractors, MEP firms, and ELV integrators.",
+      "summary": "Dedicated hospitality room hardware engineered for durable guest operation, rapid housekeeping status updates, and HVAC setback energy savings.",
+      "arSummary": "حلول مكونات متكاملة للغرف الفندقية مع دعم التخصيص باللغة العربية والإنجليزية.",
+      "standards": [
+        "KNX GRMS",
+        "RFID 13.56MHz",
+        "FCU 2/4-Pipe"
+      ],
+      "categorySlugs": [
+        "grms",
+        "curtain-motors",
+        "switches-sockets",
+        "electrical-enclosures"
+      ],
+      "brandNames": [
+        "Zennio",
+        "Busch-Jaeger",
+        "Somfy",
+        "Legrand",
+        "Hager",
+        "KAISER"
+      ],
+      "highlights": [
+        "Customizable backlit glass bedside panels and entry readers",
+        "Synchronized drape track and blackout roller blind actuators",
+        "Fire-rated and airtight cavity mounting housings"
+      ]
+    },
+    {
+      "slug": "lighting-control",
+      "type": "solution",
+      "name": "DALI-2 & Smart Lighting Control Hardware",
+      "arName": "مكونات التحكم بالإضاءة الذكية DALI-2",
+      "title": "DALI-2 Lighting Control Components Dubai | Plums & Pearls",
+      "arTitle": "مكونات التحكم بالإضاءة DALI-2 في دبي | Plums & Pearls",
+      "description": "DALI-2 presence detectors, tunable-white DT8 lighting controllers, KNX-DALI gateways, and LED drivers supplied across Dubai and MENA.",
+      "arDescription": "بوابات DALI-2 ومستشعرات الحركة والإضاءة الثابتة ومحركات LED في دبي.",
+      "eyebrow": "Component Solution · Lighting Intelligence",
+      "scopeNote": "Component supply for lighting contractors and facade/workspace integrators.",
+      "summary": "Hardware building blocks for commercial circadian office lighting, constant-lux classroom dimming, warehouse aisle switching, and architectural facade control.",
+      "arSummary": "توفير بوابات وحساسات ومحركات التعتيم لمشاريع الإضاءة المعمارية والتجارية.",
+      "standards": [
+        "DALI-2 IEC 62386",
+        "DT8 Tunable White",
+        "KNX-DALI"
+      ],
+      "categorySlugs": [
+        "lighting-control",
+        "presence-sensors",
+        "knx-actuators"
+      ],
+      "brandNames": [
+        "ESYLUX",
+        "Theben",
+        "B.E.G. Luxomat",
+        "STEINEL",
+        "Mean Well",
+        "ABB"
+      ],
+      "highlights": [
+        "Single and dual DALI master gateways supporting 64 to 128 ballasts",
+        "Direct KNX-native LED constant current and PWM strip drivers",
+        "Multi-zone daylight harvesting occupancy detectors"
+      ]
+    },
+    {
+      "slug": "industrial-switchgear",
+      "type": "solution",
+      "name": "LV Switchgear & Surge Protection Supply",
+      "arName": "توريد القواطع الكهربائية والحماية من الصواعق",
+      "title": "Industrial Switchgear & Surge Protection UAE | Plums & Pearls",
+      "arTitle": "القواطع الكهربائية وأجهزة الحماية من الارتفاع المفاجئ في الإمارات",
+      "description": "MCBs, RCBOs, Type 1+2 surge arresters, contactors, astronomical timers, and IP65 cabinets supplied in Dubai for distribution panel builders.",
+      "arDescription": "قواطع الدائرة وموانع الصواعق والكونتاكتورات ولوحات التوزيع في دبي.",
+      "eyebrow": "Component Solution · Power & Protection",
+      "scopeNote": "Wholesale component supply for panel builders and electrical contractors.",
+      "summary": "Modular circuit protection, lightning/surge suppression, and motor switching hardware sourced from certified European LV protection manufacturers.",
+      "arSummary": "تجهيز لوحات التوزيع الرئيسية والفرعية بقواطع وحماية معتمدة.",
+      "standards": [
+        "IEC 60898",
+        "IEC 60947",
+        "Type 1+2 SPD"
+      ],
+      "categorySlugs": [
+        "switchgear",
+        "din-rail-power-supplies",
+        "electrical-enclosures"
+      ],
+      "brandNames": [
+        "ABB",
+        "Schneider Electric",
+        "Hager",
+        "Eaton",
+        "Phoenix Contact",
+        "Finder"
+      ],
+      "highlights": [
+        "VisiTrip / quick-indicator 1P to 4P MCBs and Type-A/B RCBOs",
+        "Mains Type 1+2 SPDs plus dedicated KNX 30V bus surge protection",
+        "DIN-rail metal consumer units and IP65 industrial cabinets"
+      ]
+    },
+    {
+      "slug": "building-management-components",
+      "type": "solution",
+      "name": "BMS Field Devices, Metering & Gateways",
+      "arName": "أجهزة قياس الطاقة وبوابات ربط BMS",
+      "title": "BMS Field Gateways, Meters & Climate Sensors Dubai | Plums & Pearls",
+      "arTitle": "بوابات BMS وعدادات الطاقة ومجسات المناخ في دبي | Plums & Pearls",
+      "description": "M-Bus meters, Modbus/BACnet field bridges, rooftop GPS weather stations, and CO2 indoor air quality sensors supplied from Dubai.",
+      "arDescription": "عدادات الطاقة الذكية وبوابات الربط ومحطات الطقس ومجسات جودة الهواء.",
+      "eyebrow": "Component Solution · BMS & Telemetry",
+      "scopeNote": "Field hardware supply to BMS contractors, facility teams, and system integrators.",
+      "summary": "Protocol conversion modules, MID utility sub-meters, CO2/VOC climate probes, and weather stations linking building utilities to central dashboards.",
+      "arSummary": "أجهزة ربط ومراقبة تدعم كفاءة الطاقة وتكامل أنظمة المباني.",
+      "standards": [
+        "BACnet/IP",
+        "Modbus RTU/TCP",
+        "M-Bus EN 13757",
+        "MID Class B"
+      ],
+      "categorySlugs": [
+        "building-automation",
+        "din-rail-power-supplies",
+        "presence-sensors"
+      ],
+      "brandNames": [
+        "Weinzierl",
+        "Lingg & Janke",
+        "Elsner Elektronik",
+        "WAGO",
+        "Finder"
+      ],
+      "highlights": [
+        "Bi-directional VRF HVAC, chiller, and Modbus-to-KNX gateways",
+        "MID Class B three-phase DIN meters with Modbus and M-Bus outputs",
+        "CO2 + relative humidity + temperature room transmitters"
+      ]
+    },
+    {
+      "slug": "enterprise-it-infrastructure",
+      "type": "solution",
+      "name": "Enterprise IT Infrastructure Hardware on Request",
+      "arName": "توريد البنية التحتية لتقنية المعلومات حسب الطلب",
+      "title": "Enterprise IT Infrastructure Hardware Dubai | Plums & Pearls",
+      "arTitle": "توريد أجهزة الشبكات والخوادم والبنية التحتية في دبي | Plums & Pearls",
+      "description": "Project procurement from Dubai for managed PoE+ switches, Wi-Fi 6E/7 access points, Cat6A/fiber cabling, server racks, enterprise UPS, and IP CCTV hardware.",
+      "arDescription": "توريد مبدلات الشبكة PoE ونقاط الوصول وكابلات الألياف والخزائن ومزودات الطاقة UPS.",
+      "eyebrow": "Component Solution · Enterprise IT on Request",
+      "scopeNote": "Procurement and supply of hardware on request alongside automation and electrical BOQs.",
+      "summary": "Single-vendor consolidation for ELV and IT hardware alongside your automation BOQ, covering switching, wireless, structured cabling, server cabinets, UPS backup, and CCTV.",
+      "arSummary": "دمج توريد معدات الشبكات والخوادم والحماية مع جداول كميات الأتمتة والكهرباء.",
+      "standards": [
+        "802.3bt PoE++",
+        "Cat6A / OS2 Fiber",
+        "Online Double-Conversion UPS"
+      ],
+      "categorySlugs": [
+        "cables-connectors",
+        "electrical-enclosures",
+        "din-rail-power-supplies"
+      ],
+      "brandNames": [
+        "Phoenix Contact",
+        "Legrand",
+        "Eaton",
+        "Schneider Electric",
+        "WAGO"
+      ],
+      "highlights": [
+        "Unified procurement for both OT/KNX panels and ELV/IT containment racks",
+        "Managed PoE+ switches for touch panels, intercoms, and IP cameras",
+        "Direct RFQ sourcing by exact part number or IT hardware schedule"
+      ]
+    }
+  ],
+  "sourcing": [
+    {
+      "slug": "index",
+      "type": "sourcing",
+      "name": "B2B Sourcing & Products on Request Desk",
+      "arName": "مكتب التوريد المباشر والمنتجات حسب الطلب",
+      "title": "IT Hardware & Custom OEM Component Sourcing Dubai | Plums & Pearls",
+      "arTitle": "توريد أجهزة تقنية المعلومات والمكونات الصناعية حسب الطلب | دبي",
+      "description": "Beyond stocked catalog items, source enterprise IT networking, servers, UPS backup, IP CCTV, and unlisted or legacy industrial OEM components from Dubai.",
+      "arDescription": "توريد أي أجهزة شبكات وخوادم وUPS وكاميرات مراقبة أو أرقام قطع صناعية غير مدرجة حسب الطلب من دبي.",
+      "eyebrow": "Sourcing Desk · Dubai Trade Procurement",
+      "scopeNote": "Custom procurement desk serving contractors, panel builders, hotels, and IT teams across UAE, KSA, Qatar, Oman, Bahrain, Kuwait, and Jordan.",
+      "summary": "Our Deira, Dubai procurement desk consolidates standard catalog automation orders with custom part numbers, enterprise IT equipment, and hard-to-find OEM replacements into one commercial quotation.",
+      "arSummary": "مكتب التوريد في دبي يوفر تسعيراً موحداً لجميع احتياجات المشاريع من الأتمتة إلى أجهزة تقنية المعلومات والقطع النادرة.",
+      "standards": [
+        "Multi-OEM Quotes",
+        "Part-Number Matching",
+        "GCC Export Docs"
+      ],
+      "categorySlugs": [
+        "industrial-plc",
+        "knx-automation",
+        "switchgear",
+        "cables-connectors"
+      ],
+      "brandNames": [
+        "Siemens",
+        "ABB",
+        "Schneider Electric",
+        "WAGO",
+        "Phoenix Contact",
+        "Legrand",
+        "Eaton"
+      ],
+      "highlights": [
+        "Submit exact manufacturer part numbers, BOQ Excel/PDF lines, or functional specs",
+        "Source both current-generation and end-of-life replacement industrial components",
+        "Consolidate IT switches, racks, and UPS alongside automation panels"
+      ]
+    },
+    {
+      "slug": "industrial-automation-components",
+      "type": "sourcing",
+      "name": "Custom Industrial Automation Component Sourcing",
+      "arName": "توريد مكونات الأتمتة الصناعية المخصصة",
+      "title": "Industrial Automation Component Sourcing UAE | Plums & Pearls",
+      "arTitle": "توريد قطع الأتمتة الصناعية حسب الرقم في الإمارات | Plums & Pearls",
+      "description": "Quote specific PLC modules, HMI panels, servo drives, fieldbus couplers, and sensor order codes not listed in the main online catalog.",
+      "arDescription": "تسعير أرقام القطع المحددة لوحدات PLC والشاشات والمحركات الصناعية.",
+      "eyebrow": "Custom Sourcing · Industrial Automation",
+      "scopeNote": "Component sourcing desk based on manufacturer reference numbers provided by buyers.",
+      "summary": "Fast sourcing turnaround for factory maintenance engineers and machine builders needing exact European and Japanese automation order codes.",
+      "arSummary": "استجابة سريعة لمهندسي الصيانة ومصنعي الآلات لتوفير أرقام القطع الدقيقة.",
+      "standards": [
+        "IEC 61131-3",
+        "PROFINET",
+        "EtherCAT"
+      ],
+      "categorySlugs": [
+        "industrial-plc",
+        "industrial-control"
+      ],
+      "brandNames": [
+        "Siemens",
+        "Beckhoff",
+        "Omron",
+        "Phoenix Contact",
+        "WAGO",
+        "ABB"
+      ],
+      "highlights": [
+        "Quote support for multi-line plant maintenance spare lists",
+        "Lead-time verification prior to PO commitment",
+        "Cross-GCC delivery options from Dubai"
+      ]
+    },
+    {
+      "slug": "legacy-oem-components",
+      "type": "sourcing",
+      "name": "Legacy & Discontinued OEM Component Sourcing",
+      "arName": "توريد القطع الصناعية القديمة والمتوقفة",
+      "title": "Legacy & Obsolete Automation Component Sourcing UAE | Plums & Pearls",
+      "arTitle": "توريد قطع الأتمتة القديمة والبديلة في الإمارات | Plums & Pearls",
+      "description": "Source replacement relays, older PLC I/O cards, discontinued KNX modules, or functionally verified successor part numbers in UAE and GCC.",
+      "arDescription": "توفير بدائل معتمدة أو قطع غيار للأجهزة الصناعية المتوقفة والمشاريع القائمة.",
+      "eyebrow": "Custom Sourcing · Legacy & Maintenance",
+      "scopeNote": "Buyer verifies mechanical/electrical compatibility with qualified plant engineers when migrating to OEM successor models.",
+      "summary": "Keep existing building management systems and industrial lines running when older OEM revisions require replacement or documented successor cross-referencing.",
+      "arSummary": "دعم فرق الصيانة والمرافق للوصول إلى القطع البديلة أو الموديلات الأقدم.",
+      "standards": [
+        "OEM Part Verification",
+        "Form-Fit-Function Check"
+      ],
+      "categorySlugs": [
+        "industrial-plc",
+        "switchgear",
+        "knx-actuators"
+      ],
+      "brandNames": [
+        "Siemens",
+        "ABB",
+        "Schneider Electric",
+        "Omron",
+        "Weinzierl"
+      ],
+      "highlights": [
+        "Checks both remaining stock channels and manufacturer successor cross-references",
+        "Helps avoid premature full-panel re-engineering where drop-in hardware exists"
+      ]
+    },
+    {
+      "slug": "it-hardware",
+      "type": "sourcing",
+      "name": "Enterprise IT Hardware Sourcing on Request",
+      "arName": "توريد أجهزة تقنية المعلومات للمؤسسات حسب الطلب",
+      "title": "Enterprise IT Hardware Supplier Dubai (On Request) | Plums & Pearls",
+      "arTitle": "توريد أجهزة تقنية المعلومات والشبكات في دبي | Plums & Pearls",
+      "description": "Request quotations for workstations, rack hardware, network infrastructure, UPS backup units, and physical security hardware bundled with automation projects.",
+      "arDescription": "طلب تسعير لأجهزة تقنية المعلومات ومعدات المكاتب والخوادم والشبكات في دبي.",
+      "eyebrow": "Custom Sourcing · IT Hardware Desk",
+      "scopeNote": "Commercial B2B hardware procurement for enterprises, contractors, and hotels.",
+      "summary": "Streamlined IT equipment sourcing on request so ELV and project procurement managers do not need separate vendors for auxiliary IT hardware.",
+      "arSummary": "تبسيط المشتريات بجمع طلبات الأتمتة وأجهزة تقنية المعلومات في عرض سعر واحد.",
+      "standards": [
+        "Enterprise Commercial Spec",
+        "UAE Warranty Support"
+      ],
+      "categorySlugs": [
+        "cables-connectors",
+        "din-rail-power-supplies"
+      ],
+      "brandNames": [
+        "Legrand",
+        "Phoenix Contact",
+        "Eaton",
+        "Schneider Electric"
+      ],
+      "highlights": [
+        "Single commercial invoice and consolidated delivery logistics from Dubai",
+        "Supports multi-category project tenders combining KNX/BMS and IT cabinets"
+      ]
+    },
+    {
+      "slug": "networking-equipment",
+      "type": "sourcing",
+      "name": "Networking Switches, Wi-Fi & Structured Cabling",
+      "arName": "مبدلات الشبكة ونقاط Wi-Fi والكابلات الهيكلية",
+      "title": "Enterprise PoE+ Switches & Cabling Sourcing Dubai | Plums & Pearls",
+      "arTitle": "توريد مبدلات الشبكة PoE والكابلات الهيكلية في دبي",
+      "description": "Source industrial DIN-rail PoE+ switches, managed L2/L3 rack switches, Wi-Fi 6E/7 APs, and Cat6A/fiber cabling on request from Dubai.",
+      "arDescription": "مبدلات PoE صناعية وإدارية، نقاط اتصال، وكابلات Cat6A والألياف الضوئية.",
+      "eyebrow": "Custom Sourcing · Network Infrastructure",
+      "scopeNote": "Hardware procurement based on project BOM schedules and switch port budgets.",
+      "summary": "Support KNXnet/IP routers, PoE touch screens, VoIP intercoms, and building LANs with reliable industrial DIN and 19-inch managed switching hardware.",
+      "arSummary": "بنية شبكية موثوقة تدعم شاشات الأتمتة ونقاط الوصول وكاميرات المراقبة.",
+      "standards": [
+        "IEEE 802.3af/at/bt",
+        "Cat6A ISO 11801",
+        "OS2 Single-Mode Fiber"
+      ],
+      "categorySlugs": [
+        "building-automation",
+        "cables-connectors"
+      ],
+      "brandNames": [
+        "Phoenix Contact",
+        "Legrand",
+        "Weinzierl",
+        "WAGO"
+      ],
+      "highlights": [
+        "DIN-rail industrial Ethernet switches for harsh electrical/chiller plant rooms",
+        "PoE power-budget matching for PoE touch panels and access readers"
+      ]
+    },
+    {
+      "slug": "servers-and-storage",
+      "type": "sourcing",
+      "name": "Server Racks, Compute Nodes & BMS Workstations",
+      "arName": "خزائن الخوادم ومحطات التشغيل والبيانات",
+      "title": "Server Racks & BMS Workstation Sourcing Dubai | Plums & Pearls",
+      "arTitle": "توريد خزائن الخوادم ومحطات عمل BMS في دبي",
+      "description": "19-inch server racks, PDUs, BMS visualization workstations, and NAS storage appliances supplied on request from Dubai.",
+      "arDescription": "خزائن 19 بوصة، وحدات توزيع الطاقة PDU، ومحطات مراقبة أنظمة المباني.",
+      "eyebrow": "Custom Sourcing · Racks & Compute",
+      "scopeNote": "Component and rack hardware procurement on buyer specification.",
+      "summary": "Equip MEP control rooms and MDF closets with organized 19-inch cabinets, metered rack PDUs, and reliable SCADA/BMS operator workstations.",
+      "arSummary": "تجهيز غرف الخوادم والمراقبة المركزية بالخزائن ووحدات الطاقة المناسبة.",
+      "standards": [
+        "19-Inch EIA-310",
+        "IP20 / NEMA 1",
+        "Metered Rack PDU"
+      ],
+      "categorySlugs": [
+        "electrical-enclosures",
+        "din-rail-power-supplies"
+      ],
+      "brandNames": [
+        "Legrand",
+        "Hager",
+        "Schneider Electric",
+        "Eaton"
+      ],
+      "highlights": [
+        "Wall-mount 6U–15U ELV enclosures up to 42U floor-standing server cabinets",
+        "Managed/metered horizontal and vertical PDUs"
+      ]
+    },
+    {
+      "slug": "ups-power-backup",
+      "type": "sourcing",
+      "name": "UPS Power Backup & Battery Systems",
+      "arName": "أنظمة الطاقة الاحتياطية UPS والبطاريات",
+      "title": "Industrial & Enterprise UPS Backup Sourcing Dubai | Plums & Pearls",
+      "arTitle": "توريد أنظمة UPS والطاقة الاحتياطية في دبي",
+      "description": "DIN-rail 24V DC UPS buffers, line-interactive rack UPS, and online double-conversion UPS hardware quoted on request in UAE & GCC.",
+      "arDescription": "أنظمة UPS للمباني والخوادم ولوحات التحكم 24V في الإمارات والخليج.",
+      "eyebrow": "Custom Sourcing · Critical Power Backup",
+      "scopeNote": "Supply of UPS units and buffer modules tailored to runtime VA/W load calculations provided by buyer.",
+      "summary": "Keep critical PLC racks, BMS servers, access controllers, and security panels energized during mains disturbances and generator transfer.",
+      "arSummary": "حماية لوحات التحكم والخوادم من انقطاع التيار عبر حلول طاقة احتياطية.",
+      "standards": [
+        "Online Double-Conversion",
+        "24V DC DIN UPS",
+        "EN 62040"
+      ],
+      "categorySlugs": [
+        "din-rail-power-supplies",
+        "switchgear"
+      ],
+      "brandNames": [
+        "Eaton",
+        "Schneider Electric",
+        "Phoenix Contact",
+        "Mean Well",
+        "WAGO"
+      ],
+      "highlights": [
+        "24V DC DIN-rail buffer modules for control cabinets",
+        "Rack/tower 1kVA to 20kVA enterprise UPS units on request"
+      ]
+    },
+    {
+      "slug": "cctv-and-access-control",
+      "type": "sourcing",
+      "name": "IP CCTV & Access Control Hardware on Request",
+      "arName": "كاميرات المراقبة IP وأنظمة التحكم بالدخول",
+      "title": "IP CCTV & Access Control Hardware Sourcing Dubai | Plums & Pearls",
+      "arTitle": "توريد كاميرات المراقبة وأنظمة الدخول في دبي",
+      "description": "Source IP PoE security cameras, NVRs, RFID/SIP door intercoms, and perimeter sensing accessories alongside KNX and switchgear schedules in UAE.",
+      "arDescription": "كاميرات المراقبة الشبكية وماسحات RFID وأجهزة الاتصال المرئي SIP حسب الطلب.",
+      "eyebrow": "Custom Sourcing · ELV Security Hardware",
+      "scopeNote": "Security hardware supply only; UAE security system installation regulations require locally licensed installers for deployment.",
+      "summary": "Hardware procurement for PoE IP cameras, SIP video intercom panels, RFID readers, and magnetic/door contacts requested on ELV bills of materials.",
+      "arSummary": "توفير أجهزة المراقبة والتحكم بالدخول للمقاولين المرخصين ضمن الجداول الهندسية.",
+      "standards": [
+        "ONVIF",
+        "SIP Video",
+        "PoE IEEE 802.3af/at",
+        "IP66 / IK10"
+      ],
+      "categorySlugs": [
+        "presence-sensors",
+        "grms",
+        "hmi-touch-panels"
+      ],
+      "brandNames": [
+        "Zennio",
+        "Gira",
+        "ABB",
+        "Omron",
+        "STEINEL"
+      ],
+      "highlights": [
+        "Native SIP KNX video indoor touch stations for villas and towers",
+        "Industrial perimeter photoelectric and proximity sensing"
+      ]
+    }
+  ],
+  "knowledge": [
+    {
+      "slug": "what-is-knx",
+      "title": "What Is KNX Building Automation? Architecture, Topology & Core Devices",
+      "arTitle": "ما هو نظام أتمتة المباني KNX؟ البنية والأجهزة الأساسية",
+      "description": "Technical overview of the open KNX ISO/IEC 14543-3 standard: twisted-pair bus topology, areas and lines, choked power supplies, actuators, sensors, and ETS commissioning.",
+      "arDescription": "شرح تقني لمعيار KNX المفتوح لأتمتة المباني: الطوبولوجيا، مزودات الطاقة، المشغلات، والمفاتيح الذكية.",
+      "categorySlug": "knx-automation",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 5,
+      "directAnswer": "KNX is an international open building-automation standard (ISO/IEC 14543-3) that interconnects lighting, dimming, shading, HVAC fan-coils, metering, and security over a decentralized two-wire bus, IP network, or RF without vendor lock-in.",
+      "arDirectAnswer": "KNX هو معيار عالمي مفتوح لأتمتة المباني (ISO/IEC 14543-3) يربط الإضاءة والتكييف والستائر والعدادات عبر ناقل ثنائي الأسلاك أو IP دون احتكار من شركة مصنعة واحدة.",
+      "sections": [
+        {
+          "heading": "How the KNX Topology Scales from Villas to Towers",
+          "body": "Every KNX twisted-pair segment (Line) supports up to 64 standard bus devices powered by a choked 30V DC supply and joined via green J-Y(St)Y 2x2x0.8mm cable. Line couplers connect up to 15 lines per Area, and Area couplers allow 15 areas plus backbone IP routers using KNXnet/IP Secure."
+        },
+        {
+          "heading": "Essential Hardware Layers in Every KNX Bill of Materials",
+          "body": "A clean KNX panel consists of a choked bus PSU, IP interface/router for ETS commissioning, DIN-rail switching/dimming/blind actuators in the SMDB, wall keypads or touch screens in living zones, and deep flush wall boxes such as KAISER ECON cavities."
+        }
+      ],
+      "comparisonTable": {
+        "headers": [
+          "KNX Component Layer",
+          "Purpose",
+          "Representative OEM Lines"
+        ],
+        "rows": [
+          [
+            "Bus Power & Backbone",
+            "Choked 30V DC supply + IP line coupling",
+            "Weinzierl, Mean Well, Siemens, ABB"
+          ],
+          [
+            "Wall Keypads & HMIs",
+            "Tactile scene control, GRMS & HVAC UI",
+            "JUNG, Gira, Zennio, MDT, Busch-Jaeger"
+          ],
+          [
+            "DIN Output Actuators",
+            "16A/20A switching, dimming & curtain outputs",
+            "MDT, ABB, Theben, Hager, Schneider Electric"
+          ],
+          [
+            "Sensors & Weather",
+            "Presence detection, CO2, lux, storm safety",
+            "STEINEL, ESYLUX, B.E.G., Elsner"
+          ]
+        ]
+      },
+      "faqs": [
+        {
+          "q": "Is a central server required for basic KNX operation?",
+          "a": "No. KNX intelligence is decentralized in actuators and wall keypads. If an optional visualization server restarts, physical wall switches still operate lights and shutters."
+        },
+        {
+          "q": "How far can a single KNX twisted-pair cable run?",
+          "a": "A single KNX line allows up to 1,000 meters total cable length, up to 700 meters between two devices, and up to 350 meters from the power supply to the farthest device."
+        }
+      ]
+    },
+    {
+      "slug": "knx-vs-bacnet-vs-modbus",
+      "title": "KNX vs BACnet vs Modbus: Protocol Comparison for UAE Projects",
+      "arTitle": "مقارنة بين KNX وBACnet وModbus في مشاريع المباني",
+      "description": "Practical engineering comparison of KNX, BACnet/IP, and Modbus RTU/TCP across room automation, HVAC chillers, metering, and supervisory BMS.",
+      "arDescription": "مقارنة هندسية بين بروتوكولات التحكم في الغرف والمباني والمصانع.",
+      "categorySlug": "building-automation",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 5,
+      "directAnswer": "KNX excels at in-room lighting, keypads, shading, and FCU control; BACnet/IP serves supervisory BMS and chiller/AHU plant integration; Modbus RTU/TCP provides simple register polling for energy meters, VFDs, and VRF gateways.",
+      "arDirectAnswer": "يُستخدم KNX للغرف والإضاءة والستائر، بينما يتولى BACnet ربط محطات التبريد وأنظمة المباني المركزية، ويُستعمل Modbus لقراءة العدادات وأجهزة التحكم الميدانية.",
+      "sections": [
+        {
+          "heading": "Where Each Protocol Fits on the Same Building Site",
+          "body": "Commercial towers in Dubai rarely pick only one protocol. Architectural lighting and room switches run on KNX and DALI-2, energy sub-meters report over Modbus RTU or M-Bus, and a KNX/BACnet IP gateway brings statuses cleanly into the head-end BMS."
+        }
+      ],
+      "comparisonTable": {
+        "headers": [
+          "Dimension",
+          "KNX / KNX IP",
+          "BACnet/IP & MS/TP",
+          "Modbus RTU / TCP"
+        ],
+        "rows": [
+          [
+            "Primary Domain",
+            "Room automation, lighting, GRMS, shading",
+            "AHUs, chillers, plantroom BMS",
+            "Energy meters, VFDs, VRF HVAC gateways"
+          ],
+          [
+            "Commissioning Tool",
+            "Unified ETS software across OEMs",
+            "Vendor BMS tools + object discovery",
+            "Register maps / Coil addresses"
+          ],
+          [
+            "Bridge Hardware",
+            "Native bus; IP Secure routers",
+            "BACnet/KNX gateways (e.g. Weinzierl)",
+            "Modbus/KNX bridges & PLC couplers"
+          ]
+        ]
+      },
+      "faqs": []
+    },
+    {
+      "slug": "how-to-choose-knx-power-supply",
+      "title": "How to Choose a KNX Bus Power Supply (320mA vs 640mA vs 1280mA)",
+      "arTitle": "كيف تختار مزود الطاقة المناسب لنظام KNX",
+      "description": "Sizing KNX bus current, choke requirements, unchoked 30V auxiliary outputs, and PSU spacing rules for residential and commercial panels.",
+      "arDescription": "حساب التيار المطلوب واختيار مزود طاقة KNX المناسب للوحة التوزيع.",
+      "categorySlug": "din-rail-power-supplies",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "Multiply connected bus devices by their datasheet mA draw (typically 10mA–15mA average, higher for touch screens with backlit displays), apply a 25%–30% headroom margin, and ensure an integrated KNX choke separates DC power from data telegrams.",
+      "arDirectAnswer": "اجمع استهلاك الأجهزة على الخط بالميلي أمبير وأضف هامش أمان 30% مع التأكد من وجود خانق (Choke) مدمج لمنع ضياع الإشارات.",
+      "sections": [
+        {
+          "heading": "Why Standard 24V Industrial PSUs Cannot Directly Power KNX Bus",
+          "body": "Standard 24V DC DIN power supplies lack the KNX 30V DC level and integrated inductive choke. Without the choke, the power supply capacitors short-circuit high-frequency KNX telegrams across the twisted pair."
+        }
+      ],
+      "comparisonTable": {
+        "headers": [
+          "Capacity",
+          "Typical Application",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "320 mA",
+            "Small apartment or isolated zone line (<= ~20 devices)",
+            "Compact 3TE DIN width"
+          ],
+          [
+            "640 mA",
+            "Standard villa floor or commercial distribution sub-line",
+            "Industry default for up to ~50 devices"
+          ],
+          [
+            "1280 mA",
+            "Dense hotel floors, multiple touch screens, or high load lines",
+            "Verify line max current split / diagnostics"
+          ]
+        ]
+      },
+      "faqs": []
+    },
+    {
+      "slug": "what-is-knx-switching-actuator",
+      "title": "What Is a KNX Switching Actuator? C-Load Relays, Manual Override & Channels",
+      "arTitle": "ما هو مشغل التبديل KNX وكيف تختار السعة المناسبة",
+      "description": "Understanding 16A/20A C-load inrush current ratings, magnetic latching relays, per-channel energy measurement, and manual switches on DIN-rail actuators.",
+      "arDescription": "فهم تيارات البدء في مصابيح LED واختيار مشغلات التبديل ذات التصنيف C-Load.",
+      "categorySlug": "knx-actuators",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "A KNX switching actuator is a DIN-rail bank of latching relays (commonly 4 to 24 outputs) that closes or opens 230V AC lighting, socket, or fan loads upon receiving KNX bus telegrams.",
+      "arDirectAnswer": "مشغل التبديل KNX هو وحدة تركيب DIN تضم مجموعة مرحلات (من 4 إلى 24 قناة) لتشغيل وفصل أحمال الإنارة والمآخذ بأوامر الشبكة.",
+      "sections": [
+        {
+          "heading": "Avoiding Relay Welding on Commercial LED Drivers",
+          "body": "Modern LED electronic drivers draw brief capacitive inrush spikes far above steady-state amperage. Always verify C-load capacitive inrush specs (for example 140uF or 200uF) rather than sizing by steady watts alone."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "industrial-plc-selection-guide",
+      "title": "How to Select an Industrial PLC & Remote I/O System",
+      "arTitle": "دليل اختيار وحدة التحكم المنطقي الصناعية PLC",
+      "description": "Checklist for industrial engineers specifying Siemens S7/LOGO!, WAGO PFC, Beckhoff EtherCAT, Phoenix Contact PLCnext, ABB AC500, and Omron CP2E controllers.",
+      "arDescription": "معايير اختيار وحدات PLC الصناعية ومحطات الإدخال والإخراج للمشاريع.",
+      "categorySlug": "industrial-plc",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 5,
+      "directAnswer": "Select an industrial PLC by totaling required DI/DO/AI/AO channels plus 20% spares, verifying industrial protocol support (PROFINET, Modbus TCP, EtherCAT), ambient cabinet rating, and cycle-time determinism.",
+      "arDirectAnswer": "اختر وحدة PLC بناءً على عدد نقاط الإدخال والإخراج المطلوبة، البروتوكول الصناعي المدعوم، وجهد التغذية.",
+      "sections": [
+        {
+          "heading": "Matching Controller Tier to Machine vs Utility Complexity",
+          "body": "Compact logic relays such as LOGO! serve small booster pump panels or lighting sequences; modular controllers such as SIMATIC S7-1200, WAGO PFC200, or Beckhoff CX9020 handle PID loops, HMI visualization, and multi-rack remote I/O."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "knx-ip-router-vs-ip-interface",
+      "title": "KNX IP Router vs KNX IP Interface: Key Differences",
+      "arTitle": "الفرق بين موجه KNX IP Router وواجهة KNX IP Interface",
+      "description": "When an ETS commissioning tunnel suffices vs when multicast KNX IP routing must couple commercial building floors over Ethernet.",
+      "arDescription": "متى تحتاج إلى واجهة برمجة فقط ومتى يلزم استخدام موجه KNX IP.",
+      "categorySlug": "building-automation",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "A KNX IP Interface connects ETS PCs or visualization apps to one local KNX line using unicast tunneling. A KNX IP Router performs everything an interface does AND acts as a line/area coupler forwarding group telegrams across IP backbones via multicast.",
+      "arDirectAnswer": "واجهة IP Interface للبرمجة والربط على خط واحد، أما IP Router فيعمل كموجّه يربط خطوطاً وطوابق متعددة عبر شبكة Ethernet.",
+      "sections": [
+        {
+          "heading": "IGMP Snooping & KNX IP Secure Considerations",
+          "body": "Multi-floor routing relies on UDP multicast (224.0.23.12) across managed building switches or encrypted KNX IP Secure tunnels/routing frames to prevent unauthorized bus access."
+        }
+      ],
+      "comparisonTable": {
+        "headers": [
+          "Feature",
+          "KNX IP Interface",
+          "KNX IP Router"
+        ],
+        "rows": [
+          [
+            "Couples Multiple KNX Lines over LAN",
+            "No",
+            "Yes (acts as Line / Area Coupler)"
+          ],
+          [
+            "ETS Tunneling Connections",
+            "Yes (typically 4–8 tunnels)",
+            "Yes (typically 4–8 tunnels)"
+          ],
+          [
+            "Multicast Line Backbone",
+            "No",
+            "Yes (KNXnet/IP Routing)"
+          ]
+        ]
+      },
+      "faqs": []
+    },
+    {
+      "slug": "what-is-dali-2-lighting-control",
+      "title": "What Is DALI-2 Lighting Control & Why Specify DT8 Tunable White?",
+      "arTitle": "ما هو نظام الإضاءة DALI-2 ومزايا التحكم اللوني DT8",
+      "description": "Understanding DALI-2 digital lighting buses, 64 addresses per line, emergency lighting self-testing, and circadian DT8 color temperature control.",
+      "arDescription": "تعرف على معيار الإضاءة الرقمي DALI-2 وإدارة التعتيم وطوارئ المباني.",
+      "categorySlug": "lighting-control",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "DALI-2 (IEC 62386) is a bi-directional digital lighting control protocol allowing up to 64 addressable LED drivers and 64 input devices per bus with strict cross-brand certification.",
+      "arDirectAnswer": "DALI-2 هو معيار إضاءة رقمي ثنائي الاتجاه يدعم حتى 64 وحدة إضاءة لكل خط مع مراقبة الأعطال والتعتيم الدقيق.",
+      "sections": [
+        {
+          "heading": "Bi-Directional Fault Reporting & Tunable White (DT8)",
+          "body": "Unlike 0-10V analog dimming, DALI-2 reports failed lamps/drivers and automates emergency battery testing while DT8 commands shift color temperature (e.g. 2700K to 6500K) from a single DALI address."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "what-is-grms-hotel-room-automation",
+      "title": "What Is GRMS in Hotels? Hardware Architecture & Guestroom Experience",
+      "arTitle": "ما هو نظام إدارة غرف الفنادق GRMS؟",
+      "description": "Core hardware inside hotel Guest Room Management Systems: bedside glass switches, RFID keycard readers, corridor DND/MUR signs, and multi-function actuators.",
+      "arDescription": "المكونات الأساسية لأنظمة الغرف الفندقية الذكية لرفع الكفاءة والرفاهية.",
+      "categorySlug": "grms",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "A Guest Room Management System (GRMS) integrates bedside lighting/curtain keypads, room FCU thermostats, RFID card holders, and corridor Do Not Disturb / Make Up Room displays into one coordinated room controller.",
+      "arDirectAnswer": "نظام GRMS يدير الإضاءة والتكييف والستائر وحالة الإشغال في الغرفة الفندقية وتنبيهات الخدمة على الممر.",
+      "sections": [
+        {
+          "heading": "Energy Savings & Architectural Clarity",
+          "body": "Combining occupancy sensors with door contacts reduces HVAC cooling wasted on empty rooms in GCC summer climates while giving guests intuitive scene labels."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "how-to-choose-presence-detector",
+      "title": "How to Choose Between PIR, Ultrasonic & High-Frequency True-Presence Sensors",
+      "arTitle": "كيف تختار مستشعر الحركة والحضور المناسب للمبنى",
+      "description": "Comparing passive infrared (PIR), ultrasonic, and high-frequency micro-motion sensors across offices, hotel corridors, restrooms, and high-bay warehouses.",
+      "arDescription": "مقارنة تقنيات استشعار الحركة للمكاتب والممرات والمستودعات.",
+      "categorySlug": "presence-sensors",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "Use multi-zone PIR for standard open offices and high-bay aisles, ultrasonic for partitioned washrooms around stalls, and high-frequency (HF) micro-motion sensors where seated staff stay nearly stationary.",
+      "arDirectAnswer": "تُناسب حساسات PIR المكاتب والمستودعات، بينما تكشف الحساسات عالية التردد أدق حركات الجلوس الثابت دون إطفاء خاطئ.",
+      "sections": [
+        {
+          "heading": "Understanding Radial vs Tangential Detection Zones",
+          "body": "PIR sensors detect walking across beams (tangential) at longer range than walking directly toward the lens (radial). Check mounting height (e.g. 2.8m vs 12m) on manufacturer polar diagrams before finalizing counts."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "din-rail-power-supply-selection-guide",
+      "title": "DIN-Rail 24V DC Power Supply Selection Guide for UAE Control Panels",
+      "arTitle": "دليل اختيار مزودات الطاقة 24V للوحات التحكم في الإمارات",
+      "description": "Evaluating temperature derating in Gulf ambient conditions, SFB breaker-tripping reserve, active PFC, and redundant diode modules for 24V DC panels.",
+      "arDescription": "مراعاة درجات الحرارة العالية وتيار البدء عند اختيار مزودات الطاقة الصناعية.",
+      "categorySlug": "din-rail-power-supplies",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "In GCC plant rooms and outdoor feeder pillars, size DIN-rail 24V DC supplies after applying high-temperature derating curves above 50C and allow magnetic circuit breaker tripping reserve when feeding multiple PLC branch circuits.",
+      "arDirectAnswer": "في أجواء الخليج الحارة يجب تطبيق معامل خفض القدرة الحراري فوق 50 درجة مئوية لضمان استقرار لوحة التحكم.",
+      "sections": [
+        {
+          "heading": "Clearance & Convective Cooling in Enclosures",
+          "body": "Mount vertical DIN PSUs with required top/bottom airflow clearance and avoid stacking heat-dissipating dimmers directly below PSU vents."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "industrial-switchgear-procurement-guide",
+      "title": "Industrial Switchgear & Surge Protection BOQ Procurement Checklist",
+      "arTitle": "دليل تجهيز طلبات القواطع الكهربائية والحماية من الصواعق",
+      "description": "Details MEP and panel builders should include in switchgear RFQs: breaking capacity (kA), tripping curves B/C/D, Type-A vs Type-B RCBOs, and SPD classes.",
+      "arDescription": "البيانات الهندسية الواجب إرفاقها عند طلب تسعير القواطع وموانع الصواعق.",
+      "categorySlug": "switchgear",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 4,
+      "directAnswer": "To receive rapid, error-free switchgear quotes, specify pole count, rated current (In), tripping curve (B/C/D), short-circuit kA rating (6kA/10kA/15kA), RCD sensitivity (30mA/100mA Type-A/B), and coil voltages on contactors.",
+      "arDirectAnswer": "حدد عدد الأقطاب، التيار المقنن، منحنى الفصل، سعة القطع (kA)، وحساسية التسريب الأرضي لتسريع تسعير القواطع.",
+      "sections": [
+        {
+          "heading": "Coordinating Lightning & Data-Line Surge Arresters",
+          "body": "Pair AC incoming Type 1+2 SPDs with dedicated KNX/Ethernet data surge arresters whenever exterior cables feed gate controls, facade luminaires, or rooftop weather stations."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "boq-procurement-guide",
+      "title": "How to Prepare a Clean Automation & IT BOQ for Fast Dubai Quotations",
+      "arTitle": "كيف تعد جدول الكميات BOQ للحصول على تسعير سريع من دبي",
+      "description": "Formatting part numbers, OEM equivalents, delivery emirate/country, and auxiliary IT hardware lines to shorten RFQ turnaround.",
+      "arDescription": "تنظيم أرقام القطع والبدائل وموقع التسليم لتقليل زمن التسعير التجاري.",
+      "categorySlug": "knx-automation",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 3,
+      "directAnswer": "A clear BOQ listing OEM name, exact order code (if known) or functional spec, unit quantity, required voltage/finish, and destination city lets the Plums and Pearls Dubai desk confirm pricing and lead time immediately.",
+      "arDirectAnswer": "تضمين اسم الشركة المصنعة ورقم الموديل والكمية ومدينة التسليم في جدول BOQ يختصر وقت إعداد العرض التجاري.",
+      "sections": [
+        {
+          "heading": "Allowing Verified OEM Equivalents When Schedules Are Tight",
+          "body": "Flagging whether specific lines are fixed-brand consultant submittals or open to functional OEM equivalents helps avoid single-factory lead-time bottlenecks."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "legacy-automation-sourcing-guide",
+      "title": "How to Source Legacy & Unlisted Industrial Automation Components",
+      "arTitle": "كيفية طلب القطع الصناعية القديمة أو غير المدرجة",
+      "description": "Providing nameplate codes, firmware revisions, and terminal compatibility details when replacing discontinued PLC or BMS modules.",
+      "arDescription": "البيانات المطلوبة من لوحة الجهاز لتأمين القطع المتوقفة أو بدائلها المعتمدة.",
+      "categorySlug": "industrial-plc",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 3,
+      "directAnswer": "Photograph the side/front OEM label showing full order number, hardware revision, supply voltage, and I/O rating, then submit via the Products on Request form or WhatsApp desk for sourcing checks.",
+      "arDirectAnswer": "تصوير ملصق البيانات الكامل للجهاز مع الجهد ورقم القطعة يتيح لفريق التوريد التحقق من التوافر أو المرجع البديل.",
+      "sections": [
+        {
+          "heading": "Checking OEM Successor Series Safely",
+          "body": "Where factories discontinue older PLC or actuator generations, confirm with your automation engineer whether ETS database files or TIA Portal projects require minor hardware-catalog migration."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    },
+    {
+      "slug": "how-to-identify-manufacturer-part-numbers",
+      "title": "How to Read OEM Part Numbers & Catalog Codes Correctly",
+      "arTitle": "كيف تميز بين أرقام القطع الأصلية للمصنع والأكواد الداخلية",
+      "description": "Understanding why OEM order codes differ across Siemens MLFB, ABB order codes, WAGO 750/221 codes, and distributor internal SKU references.",
+      "arDescription": "الفرق بين الرقم المرجعي الأصلي من المصنع ورمز الكتالوج الداخلي للمورد.",
+      "categorySlug": "cables-connectors",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "readMinutes": 3,
+      "directAnswer": "Always quote the OEM order code printed on the manufacturer datasheet or housing (such as `6ES7214-1AG40-0XB0` or `221-413`) when ordering exact replacements, whereas catalog line references (such as `PNP-...`) identify product families on our portal.",
+      "arDirectAnswer": "اعتمد دائماً رقم الطلب المطبوع على جسم القطعة أو ورقة المواصفات من المصنع لضمان المطابقة التامة عند التسعير.",
+      "sections": [
+        {
+          "heading": "Avoiding Suffix Errors (Coil Voltage & Finish Codes)",
+          "body": "Many electrical components share one base model name but vary by coil voltage (`24DC` vs `230AC`), pole rating, or keypad glass frame color suffix."
+        }
+      ],
+      "comparisonTable": null,
+      "faqs": []
+    }
+  ]
+}

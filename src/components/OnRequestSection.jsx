@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { CONTACT } from "../catalog.js";
+import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 
@@ -41,6 +42,7 @@ export function OnRequestSection({ compact = false }) {
 
   const handleAddToBoq = () => {
     if (!validate()) return;
+    trackSeoEvent("request_custom_product", { channel: "boq", category });
     addItem({
       key: `custom-${Date.now()}`,
       name: partText.trim(),
@@ -54,6 +56,8 @@ export function OnRequestSection({ compact = false }) {
 
   const handleWhatsApp = () => {
     if (!validate()) return;
+    trackSeoEvent("request_custom_product", { channel: "whatsapp", category });
+    trackSeoEvent("click_whatsapp", { source: "on_request" });
     const text = `Hello Plums & Pearls,\nI would like to source a Product on Request:\nCategory: ${category}\nItem / Spec: ${partText.trim()}`;
     window.open(
       `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`,
@@ -64,6 +68,8 @@ export function OnRequestSection({ compact = false }) {
 
   const handleEmail = () => {
     if (!validate()) return;
+    trackSeoEvent("request_custom_product", { channel: "email", category });
+    trackSeoEvent("click_email", { source: "on_request" });
     const subject = `Product on Request (${category})`;
     const body = `Hello Plums & Pearls Team,\n\nPlease quote availability and lead time for the following item on request:\n\nCategory: ${category}\nProduct / Part Number / Spec:\n${partText.trim()}\n`;
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(

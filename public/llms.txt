@@ -1,26 +1,22 @@
 # Plums and Pearls FZE LLC
 
-> Dubai-based supplier of genuine KNX building automation, industrial PLCs, modular switchgear, presence detectors, actuators, DIN-rail power supplies, and IT hardware on request serving the UAE and MENA region (Saudi Arabia, Qatar, Oman, Jordan).
+> Dubai-based wholesale hardware supplier of genuine KNX building automation, industrial PLCs, modular switchgear, presence detectors, actuators, DIN-rail power supplies, and enterprise IT hardware on request across UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.
 
 ## Company & Contact
 - Legal Name: Plums and Pearls FZE LLC
+- Role: Wholesale Engineering Hardware Distributor & Procurement Desk (BOQ / RFQ Supply Only)
 - Headquarters: Eternity Hub, Business Centre, Deira, Dubai, United Arab Emirates
 - Phone / WhatsApp: +971 55 865 2898 / +971 55 566 0189
 - Email: sales@plumsnpearls.com
 - Website: https://plumsnpearls.com/
 
-## Key Pages
-- [Home & Capabilities](https://plumsnpearls.com/): Overview, interactive sector architecture (Residential, Commercial, Industrial), 118+ hardware items, 28+ OEM brands, Products on Request (IT & Custom), procurement workflow, FAQs, and RFQ composer.
-- [About Us](https://plumsnpearls.com/about): Company background, Vision, Mission, quality assurance, and MENA regional coverage.
-- [Brand Partners](https://plumsnpearls.com/brands): 28+ global OEM brands across KNX, switchgear, sensors, power supplies, and industrial PLCs.
-- [Product Catalog](https://plumsnpearls.com/products): Searchable and filterable catalog of 118+ automation, KNX, lighting, switchgear, and electrical hardware items across 28+ OEM brands.
+## Core Directory Links
+- [Home & Capabilities](https://plumsnpearls.com/): Overview, interactive sector architecture (Residential, Commercial, Industrial), 118+ hardware lines, 28+ OEM manufacturers, Products on Request, and RFQ composer.
+- [About Us](https://plumsnpearls.com/about): Company background, Vision, Mission, procurement scope, and GCC coverage.
+- [OEM Brand Partners](https://plumsnpearls.com/brands): Global OEM brands across KNX, switchgear, sensors, power supplies, and industrial PLCs.
+- [Product Catalog](https://plumsnpearls.com/products): Searchable catalog of 118+ automation, KNX, lighting, switchgear, and electrical hardware lines.
+- [Component Categories](https://plumsnpearls.com/categories): Dedicated category landing pages by protocol and hardware family.
+- [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing): Enterprise PoE+ switches, Wi-Fi, cabling, servers, UPS, CCTV, and unlisted or legacy industrial OEM sourcing.
+- [Technical Knowledge Center](https://plumsnpearls.com/knowledge): Factual engineering guides on KNX, BACnet vs Modbus, DALI-2, GRMS, PLC sizing, and BOQ preparation.
 - [Contact & RFQ](https://plumsnpearls.com/contact): Direct trade desk, WhatsApp/Email RFQ composer, and Deira Dubai office map.
-
-## Products on Request (IT & Custom Sourcing)
-- Any IT hardware, enterprise PoE/managed network switches, Wi-Fi access points, Cat6A/fiber cabling, server racks, UPS backup systems, IP CCTV/access control, and unlisted or legacy industrial/automation OEM part numbers are available on request.
-
-## Global OEM Brands Supplied (28 Partners)
-- KNX & Smart Building: Weinzierl, Zennio, JUNG, Gira, MDT Technologies, Busch-Jaeger, Lingg & Janke, Loxone
-- Sensors & Lighting Control: STEINEL, Theben, ESYLUX, Elsner Elektronik, B.E.G. Luxomat
-- Industrial & BMS Automation: ABB, Siemens, Schneider Electric, WAGO, Phoenix Contact, Beckhoff, Omron
-- Switchgear, Power & Installation: Hager, Legrand, MK by Honeywell, Eaton, Mean Well, Finder, KAISER, Somfy
+- [Arabic Portal](https://plumsnpearls.com/ar): Arabic-language portal for UAE and GCC procurement teams.

@@ -1,26 +1,113 @@
 # Robots.txt for Plums and Pearls FZE LLC
-# Allows major search engines and AI search/answer crawlers while protecting admin/backend scripts.
+# Protected directories are explicitly disallowed across ALL named crawler groups.
 
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: Applebot
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 User-agent: *
 Allow: /
@@ -28,5 +115,7 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /private/
 Disallow: /tmp/
+Disallow: /seo/
+Disallow: /storage/
 
 Sitemap: https://plumsnpearls.com/sitemap.xml

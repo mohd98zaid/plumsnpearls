@@ -16,11 +16,14 @@ import {
 import heroImg from "../../img/hero_automation.jpg";
 import logoImg from "../../img/logo.png";
 import SeoHead from "../components/SeoHead.jsx";
-import { CONTACT } from "../catalog.js";
+import { CONTACT, STATIC_BRANDS, STATIC_PRODUCTS } from "../catalog.js";
+import { buildLocalizedPath } from "../seo/config/languages.config.js";
 import { useLang } from "../context/LanguageContext.jsx";
 
 export function AboutPage() {
-  const { t, tObj } = useLang();
+  const { t, tObj, lang } = useLang();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const pillarIcons = [ShieldCheck, Globe, Zap, Layers];
   const pillars = (tObj("about.pillars") || []).map((p, idx) => ({
     ...p,
@@ -33,17 +36,17 @@ export function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": "https://plumsnpearls.com/about#webpage",
-        url: "https://plumsnpearls.com/about",
-        name: "About Us | Plums and Pearls FZE LLC — Dubai, UAE",
+        "@id": `https://plumsnpearls.com${lp("/about")}#webpage`,
+        url: `https://plumsnpearls.com${lp("/about")}`,
+        name: "About Us | Plums and Pearls FZE LLC · Dubai, UAE",
         isPartOf: { "@id": "https://plumsnpearls.com/#website" },
         about: { "@id": "https://plumsnpearls.com/#organization" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://plumsnpearls.com/" },
-          { "@type": "ListItem", position: 2, name: "About Us", item: "https://plumsnpearls.com/about" },
+          { "@type": "ListItem", position: 1, name: "Home", item: `https://plumsnpearls.com${lp("/")}` },
+          { "@type": "ListItem", position: 2, name: "About Us", item: `https://plumsnpearls.com${lp("/about")}` },
         ],
       },
     ],
@@ -52,9 +55,14 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Plums & Pearls FZE LLC | Dubai Automation Supplier"
-        description="Based in Deira, Dubai, Plums and Pearls FZE LLC supplies 118+ genuine building automation, PLC, switchgear, and IT hardware lines across UAE and MENA."
+        title={
+          effectiveLang === "ar"
+            ? "من نحن | بلومز آند بيرلز دبي لأتمتة المباني والمعدات الكهربائية"
+            : "About Plums & Pearls FZE LLC | Dubai Automation Supplier"
+        }
+        description={`Based in Deira, Dubai, Plums and Pearls FZE LLC supplies ${STATIC_PRODUCTS.length}+ genuine building automation, PLC, switchgear, and IT hardware lines across UAE and MENA.`}
         path="/about"
+        lang={effectiveLang}
         jsonLd={aboutJsonLd}
       />
 
@@ -174,8 +182,8 @@ export function AboutPage() {
 
               <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3">
                 {[
-                  { icon: Layers, val: "28+", label: t("hero.statBrands") },
-                  { icon: Building2, val: "118+", label: t("hero.statSkus") },
+                  { icon: Layers, val: `${STATIC_BRANDS.length}+`, label: t("hero.statBrands") },
+                  { icon: Building2, val: `${STATIC_PRODUCTS.length}+`, label: t("hero.statSkus") },
                   { icon: Cpu, val: "KNX", label: "DALI · PLC" },
                   { icon: Server, val: "IT", label: t("hero.statCustomSub") },
                 ].map((stat) => {

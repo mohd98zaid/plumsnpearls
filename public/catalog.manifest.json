@@ -1,0 +1,4149 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "static_id": "s1",
+      "slug": "architectural-switches-and-sockets",
+      "code": "PNP-SW-01",
+      "name": "Architectural Switches & Sockets",
+      "category": "Automation",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "JUNG · Gira · Legrand · MK",
+      "protocols": "KNX · Conventional · 16A/20A BS & Schuko",
+      "description": "Designer rocker switches, universal sockets, USB-C outlets, and KNX wall plates crafted in glass, brushed brass, matte black, and anodized aluminum.",
+      "image_path": "switches_sockets.jpg",
+      "specs": [
+        "UK/BS1363, Schuko & KNX modular inserts",
+        "Shatterproof glass, brass & matte frames",
+        "Integrated RGB status LEDs"
+      ],
+      "applications": [
+        "Luxury Villas",
+        "Commercial Towers",
+        "Hospitality Suites"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "88b5db01d071f85b"
+    },
+    {
+      "static_id": "s2",
+      "slug": "knx-touch-screens-and-room-panels",
+      "code": "PNP-HMI-02",
+      "name": "KNX Touch Screens & Room Panels",
+      "category": "Control",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio · ABB · JUNG · Siemens",
+      "protocols": "KNX Secure · BACnet · Modbus IP",
+      "description": "Capacitive glass room controllers and wall-mounted visualization panels unifying lighting scenes, HVAC, shading, audio, and energy telemetry.",
+      "image_path": "touch_screen.jpg",
+      "specs": [
+        "3.5\" to 10\" IPS capacitive touch displays",
+        "Built-in temp, humidity & proximity sensors",
+        "Custom icon packs & scheduler"
+      ],
+      "applications": [
+        "Smart Homes",
+        "Executive Boardrooms",
+        "5-Star Hotels"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "08efe5e10d798831"
+    },
+    {
+      "static_id": "s3",
+      "slug": "hospitality-grms-keypads-and-card-holders",
+      "code": "PNP-GRM-03",
+      "name": "Hospitality GRMS Keypads & Card Holders",
+      "category": "Automation",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio · Gira · Legrand · Hager",
+      "protocols": "KNX · RFID 13.56MHz · Dry Contact",
+      "description": "Tempered-glass capacitive bedside touch switches, DND/MUR corridor indicators, and RFID keycard energy-saving holders for modern hospitality.",
+      "image_path": "grms_keypad.jpg",
+      "specs": [
+        "Laser-engraved backlit hospitality icons",
+        "Mifare RFID smart keycard detection",
+        "Flush 86x86mm & European boxes"
+      ],
+      "applications": [
+        "Hotels & Resorts",
+        "Serviced Apartments",
+        "VIP Lounges"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "9c945abd9eebbe3d"
+    },
+    {
+      "static_id": "s4",
+      "slug": "din-rail-switching-and-dimming-actuators",
+      "code": "PNP-ACT-04",
+      "name": "DIN-Rail Switching & Dimming Actuators",
+      "category": "Motion",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "MDT · ABB · Theben · Schneider",
+      "protocols": "KNX · DALI-2 · 0–10V / Phase-Cut",
+      "description": "Modular 4- to 24-channel DIN-rail switching, LED dimming, and blind/shutter actuators engineered for high-inrush commercial distribution boards.",
+      "image_path": "knx_din_modules.jpg",
+      "specs": [
+        "16A/20A C-load relays with manual override",
+        "Universal RLC / DALI-2 dimming",
+        "Per-channel LED status"
+      ],
+      "applications": [
+        "MDB / SMDB Panels",
+        "Architectural Lighting",
+        "Facade Control"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "e8c0e2bb1710448c"
+    },
+    {
+      "static_id": "s5",
+      "slug": "linear-valve-and-blind-actuators",
+      "code": "PNP-MOT-05",
+      "name": "Linear, Valve & Blind Actuators",
+      "category": "Motion",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Somfy · Siemens · Theben · ABB",
+      "protocols": "KNX · RS485 · 0–10V · 24V/230V",
+      "description": "Quiet motorized curtain/blind drives, HVAC thermal valve actuators, and industrial linear positioning actuators for automated shading and fluid control.",
+      "image_path": "curtain_motors.jpg",
+      "specs": [
+        "Auto end-limit & slat calibration",
+        "Sun-tracking & wind-safety interlocks",
+        "24V AC/DC & 230V proportional"
+      ],
+      "applications": [
+        "Motorized Shading",
+        "FCU / AHU Valves",
+        "Industrial Motion"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "f0de4cdf88ebf334"
+    },
+    {
+      "static_id": "s6",
+      "slug": "knx-bus-and-industrial-din-power-supplies",
+      "code": "PNP-PSU-06",
+      "name": "KNX Bus & Industrial DIN Power Supplies",
+      "category": "Power",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well · Siemens · ABB · MDT",
+      "protocols": "KNX 30V DC Choked · 24V/48V DC",
+      "description": "Regulated DIN-rail KNX bus power supplies with integrated choke and high-efficiency industrial 24V DC switched-mode units with surge protection.",
+      "image_path": "power_supplies.jpg",
+      "specs": [
+        "320mA / 640mA / 1280mA KNX variants",
+        "24V DC 2.5A to 40A industrial PSUs",
+        "Diagnostic bus-reset output"
+      ],
+      "applications": [
+        "KNX Backbones",
+        "PLC Cabinets",
+        "BMS Control Panels"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "cdf08e3fcd92c6d1"
+    },
+    {
+      "static_id": "s7",
+      "slug": "true-presence-and-occupancy-sensors",
+      "code": "PNP-SNS-07",
+      "name": "True-Presence & Occupancy Sensors",
+      "category": "Security",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "STEINEL · ESYLUX · B.E.G. · Theben",
+      "protocols": "KNX · DALI-2 · 230V PIR / HF",
+      "description": "High-precision ceiling presence detectors, ultrasonic corridor sensors, and daylight-harvesting controllers that cut HVAC and lighting waste.",
+      "image_path": "presence_thermostat.jpg",
+      "specs": [
+        "360° True Presence micro-motion",
+        "Constant lux daylight dimming",
+        "Flush, surface & IP65 outdoor"
+      ],
+      "applications": [
+        "Offices & Corridors",
+        "Warehouses",
+        "Parking & Facades"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "7f80f06bf39f7c05"
+    },
+    {
+      "static_id": "s8",
+      "slug": "smart-thermostats-and-weather-stations",
+      "code": "PNP-THM-08",
+      "name": "Smart Thermostats & Weather Stations",
+      "category": "Control",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Elsner · Zennio · Siemens · JUNG",
+      "protocols": "KNX · Modbus RTU · 0–10V FCU",
+      "description": "Glass room temperature/CO2/VOC controllers paired with rooftop GPS weather stations measuring wind, rain, solar azimuth, and twilight.",
+      "image_path": "s8_thermostat_weather.jpg",
+      "specs": [
+        "Fan-coil 3-speed & proportional valve",
+        "Heated rain & ultrasonic wind sensors",
+        "PI climate & humidity control"
+      ],
+      "applications": [
+        "District Cooling FCU",
+        "Smart Skylights",
+        "Green Buildings"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "bbe75d25cca562b1"
+    },
+    {
+      "static_id": "s9",
+      "slug": "industrial-safety-and-access-sensors",
+      "code": "PNP-SEC-09",
+      "name": "Industrial Safety & Access Sensors",
+      "category": "Security",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Omron · STEINEL · Phoenix · ABB",
+      "protocols": "24V DC · PNP/NPN · IO-Link",
+      "description": "Photoelectric barriers, inductive proximity switches, smoke/gas interlocks, and perimeter security detectors built for plant safety.",
+      "image_path": "sensors.jpg",
+      "specs": [
+        "IP67 stainless & polymer housings",
+        "Short-circuit & polarity protection",
+        "High-speed conveyor switching"
+      ],
+      "applications": [
+        "Factory Lines",
+        "Loading Bays",
+        "Perimeter Security"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "05249b76aeb72f1d"
+    },
+    {
+      "static_id": "s10",
+      "slug": "knx-and-industrial-push-button-stations",
+      "code": "PNP-PB-10",
+      "name": "KNX & Industrial Push-Button Stations",
+      "category": "Automation",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "JUNG · MDT · Schneider · Eaton",
+      "protocols": "KNX · Dry Contact · 24V/230V",
+      "description": "Multi-gang architectural tactile switches and heavy-duty IP65 industrial start/stop and emergency mushroom push-button enclosures.",
+      "image_path": "push_buttons.jpg",
+      "specs": [
+        "1-gang to 8-gang configurable rockers",
+        "22mm metal/plastic industrial operators",
+        "Laser-etched icons & dual LEDs"
+      ],
+      "applications": [
+        "Operator Consoles",
+        "Villas & Offices",
+        "Plant Machinery"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "028420589892175b"
+    },
+    {
+      "static_id": "s11",
+      "slug": "industrial-plcs-and-remote-i-o-controllers",
+      "code": "PNP-PLC-11",
+      "name": "Industrial PLCs & Remote I/O Controllers",
+      "category": "Control",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Siemens · Beckhoff · WAGO · Omron",
+      "protocols": "PROFINET · EtherCAT · Modbus TCP",
+      "description": "Compact programmable logic controllers, modular fieldbus couplers, and digital/analog I/O slices for factory machines and HVAC skids.",
+      "image_path": "plc_knx_bus.jpg",
+      "specs": [
+        "IEC 61131-3 structured text & ladder",
+        "Dual-port industrial Ethernet & RS485",
+        "Hot-swappable I/O expansion"
+      ],
+      "applications": [
+        "Pump & Chiller Skids",
+        "Factory Automation",
+        "Water Treatment"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "9d7bb625a0f60b26"
+    },
+    {
+      "static_id": "s12",
+      "slug": "knx-ip-routers-dali-and-bms-gateways",
+      "code": "PNP-GW-12",
+      "name": "KNX IP Routers, DALI & BMS Gateways",
+      "category": "Control",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl · Lingg & Janke · ABB · Zennio",
+      "protocols": "KNX IP Secure · DALI-2 · BACnet · M-Bus",
+      "description": "Protocol bridges connecting KNX lines, DALI lighting ballasts, VRF AC systems, and smart utility meters into centralized SCADA/BMS.",
+      "image_path": "s12_ip_router_gateway.jpg",
+      "specs": [
+        "KNX Data & IP Secure tunneling",
+        "Dual DALI-2 gateway (128 ECGs)",
+        "M-Bus, Modbus & BACnet IP"
+      ],
+      "applications": [
+        "BMS Integration",
+        "DALI Lighting",
+        "Sub-Metering"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0ade966648a77160"
+    },
+    {
+      "static_id": "s13",
+      "slug": "architectural-dali-2-lighting-controllers",
+      "code": "PNP-DAL-13",
+      "name": "Architectural DALI-2 Lighting Controllers",
+      "category": "Lighting",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "ESYLUX · Theben · B.E.G. · Mean Well",
+      "protocols": "DALI-2 · DT8 Tunable White · KNX",
+      "description": "Human-centric circadian lighting controllers, DALI-2 broadcast/addressable drivers, and emergency test monitoring modules.",
+      "image_path": "controllers.jpg",
+      "specs": [
+        "DT8 tunable white & RGBW control",
+        "Integrated DALI bus power & scenes",
+        "Automated emergency self-test"
+      ],
+      "applications": [
+        "Hospitals & Clinics",
+        "Corporate Offices",
+        "Retail Flagships"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "8f0096fa89627a79"
+    },
+    {
+      "static_id": "s14",
+      "slug": "mcbs-rcbos-and-modular-switchgear",
+      "code": "PNP-SWG-14",
+      "name": "MCBs, RCBOs & Modular Switchgear",
+      "category": "Switchgear",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB · Schneider · Hager · Eaton",
+      "protocols": "IEC 60898 · IEC 60947 · 6kA–15kA",
+      "description": "Type-certified miniature circuit breakers, earth-leakage RCBOs, modular contactors, and changeover isolators for safe distribution.",
+      "image_path": "industrial_switchgear.jpg",
+      "specs": [
+        "1P, 2P, 3P & 4P curves B, C, and D",
+        "30mA/100mA Type-A & Type-B leakage",
+        "DIN auxiliary & shunt trip"
+      ],
+      "applications": [
+        "Distribution Boards",
+        "MCC Panels",
+        "Commercial Towers"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "71ef886ddaa7c8f4"
+    },
+    {
+      "static_id": "s15",
+      "slug": "surge-protection-and-power-quality-devices",
+      "code": "PNP-SPD-15",
+      "name": "Surge Protection & Power Quality Devices",
+      "category": "Switchgear",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Phoenix Contact · ABB · Hager · Eaton",
+      "protocols": "Type 1+2 / Type 2 SPD · KNX Bus SPD",
+      "description": "Pluggable AC mains surge arresters and dedicated KNX/Ethernet data-line protectors safeguarding sensitive electronics from transients.",
+      "image_path": "s15_surge_protection.jpg",
+      "specs": [
+        "Remote dry-contact fault signaling",
+        "Tool-free replaceable cartridges",
+        "40kA–100kA discharge rating"
+      ],
+      "applications": [
+        "Main Incoming MDB",
+        "Rooftop Solar/Weather",
+        "Server Racks"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "e4a14f83908bd994"
+    },
+    {
+      "static_id": "s16",
+      "slug": "smart-energy-meters-and-analyzers",
+      "code": "PNP-MTR-16",
+      "name": "Smart Energy Meters & Analyzers",
+      "category": "Power",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Lingg & Janke · Finder · Siemens · ABB",
+      "protocols": "MID Certified · KNX · Modbus · M-Bus",
+      "description": "Single-phase and three-phase DIN-rail kWh meters with backlit LCD readouts for real-time monitoring, tenant billing, and LEED compliance.",
+      "image_path": "s16_smart_energy_meter.jpg",
+      "specs": [
+        "Direct 80A & CT up to 6000A",
+        "Active/reactive energy, PF & THD",
+        "MID Class B billing accuracy"
+      ],
+      "applications": [
+        "Energy Audits",
+        "Mall Sub-Metering",
+        "Data Centers"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "6c09c0ac738728f2"
+    },
+    {
+      "static_id": "s17",
+      "slug": "industrial-relays-and-astronomical-timers",
+      "code": "PNP-RLY-17",
+      "name": "Industrial Relays & Astronomical Timers",
+      "category": "Switchgear",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Finder · Theben · Phoenix · Omron",
+      "protocols": "24V DC · 230V AC · NFC / App Sync",
+      "description": "Slimline interface relays, solid-state relays, and GPS/astronomical digital time switches for automated street and pump scheduling.",
+      "image_path": "s17_relays_timers.jpg",
+      "specs": [
+        "Sunrise/sunset astronomical offset",
+        "6A–16A AgSnO2 high-inrush contacts",
+        "10-year reserve & NFC sync"
+      ],
+      "applications": [
+        "Facade & Street Lighting",
+        "HVAC Interlocks",
+        "Control Panels"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "cc9ef1e0b786912f"
+    },
+    {
+      "static_id": "s18",
+      "slug": "certified-knx-bus-and-control-cables",
+      "code": "PNP-CAB-18",
+      "name": "Certified KNX Bus & Control Cables",
+      "category": "Accessories",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl · JUNG · Legrand · Loxone",
+      "protocols": "EIB/KNX J-Y(St)Y · LSZH 4kV Test",
+      "description": "KNX-certified green 2x2x0.8mm shielded twisted-pair bus cables and halogen-free multi-core control cables in 100m/500m/1000m drums.",
+      "image_path": "cables_connectors.jpg",
+      "specs": [
+        "4kV sheath test & foil shielding",
+        "LSZH Dca/B2ca flame-retardant jacket",
+        "Solid bare copper 0.8mm cores"
+      ],
+      "applications": [
+        "KNX Backbone Trunking",
+        "High-Rise Shafts",
+        "Smart Villas"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "d69f2a6a7a6cafba"
+    },
+    {
+      "static_id": "s19",
+      "slug": "lever-connectors-and-din-terminal-blocks",
+      "code": "PNP-CON-19",
+      "name": "Lever Connectors & DIN Terminal Blocks",
+      "category": "Accessories",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO · Phoenix Contact · Weinzierl",
+      "protocols": "CAGE CLAMP · Push-In · 32A/450V",
+      "description": "Tool-free WAGO lever splicing connectors, KNX red/black bus branch terminals, and modular DIN-rail feed-through/earth terminal blocks.",
+      "image_path": "s19_wago_terminals.jpg",
+      "specs": [
+        "Vibration-proof spring clamp tech",
+        "0.14 to 6 mm² solid & stranded",
+        "Color-coded KNX & PE blocks"
+      ],
+      "applications": [
+        "Panel Marshalling",
+        "Ceiling Junctions",
+        "Field Termination"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "26f1412118226f69"
+    },
+    {
+      "static_id": "s20",
+      "slug": "airtight-back-boxes-and-fire-rated-enclosures",
+      "code": "PNP-BOX-20",
+      "name": "Airtight Back Boxes & Fire-Rated Enclosures",
+      "category": "Enclosures",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "KAISER · Hager · Legrand",
+      "protocols": "IP30–IP66 · EI90 Fire-Rated · Halox",
+      "description": "German-engineered hollow-wall, concrete-cast, and fire-rated flush-mounting boxes plus IP65 polycarbonate/steel control enclosures.",
+      "image_path": "enclosures.jpg",
+      "specs": [
+        "Airtight ECON membranes stop drafts",
+        "Deep electronics cavities for relays",
+        "90-min fire-barrier wall boxes"
+      ],
+      "applications": [
+        "Gypsum & Concrete Walls",
+        "Cleanrooms",
+        "Hospitality Towers"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "dfe29f592f6c078f"
+    },
+    {
+      "static_id": "s21",
+      "slug": "jung-ls-990-knx-4-gang-switch",
+      "code": "PNP-AUT-021",
+      "name": "JUNG LS 990 KNX 4-Gang Switch",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "JUNG",
+      "manufacturer_part_number": null,
+      "brandRefs": "JUNG",
+      "protocols": "KNX · Secure · Brass/Matte",
+      "description": "Iconic square-frame 4-gang KNX push-button sensor with integrated temperature probe and RGB status LEDs.",
+      "image_path": "s21_ls990_4gang.jpg",
+      "specs": [
+        "Genuine JUNG OEM specification",
+        "Protocols: KNX · Secure · Brass/Matte",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "98fd1d5f882e1cd2"
+    },
+    {
+      "static_id": "s22",
+      "slug": "jung-f-40-tactile-room-keypad",
+      "code": "PNP-AUT-022",
+      "name": "JUNG F 40 Tactile Room Keypad",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "JUNG",
+      "manufacturer_part_number": null,
+      "brandRefs": "JUNG",
+      "protocols": "KNX · 2/4-Gang · LED",
+      "description": "Flush architectural KNX sensor keypad featuring laser-engravable rockers and multi-color feedback.",
+      "image_path": "s22_jung_f40_keypad.jpg",
+      "specs": [
+        "Genuine JUNG OEM specification",
+        "Protocols: KNX · 2/4-Gang · LED",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "bfd99c22e374c99f"
+    },
+    {
+      "static_id": "s23",
+      "slug": "gira-system-55-knx-sensor-4",
+      "code": "PNP-AUT-023",
+      "name": "Gira System 55 KNX Sensor 4",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Gira",
+      "manufacturer_part_number": null,
+      "brandRefs": "Gira",
+      "protocols": "KNX · System 55 · Anthracite",
+      "description": "Precision German tactile KNX wall switch with integrated room temperature controller and scene memory.",
+      "image_path": "s23_gira_sensor4.jpg",
+      "specs": [
+        "Genuine Gira OEM specification",
+        "Protocols: KNX · System 55 · Anthracite",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "fb03c5c29a05e8df"
+    },
+    {
+      "static_id": "s24",
+      "slug": "gira-e2-matte-black-switch-and-socket-set",
+      "code": "PNP-AUT-024",
+      "name": "Gira E2 Matte Black Switch & Socket Set",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Gira",
+      "manufacturer_part_number": null,
+      "brandRefs": "Gira",
+      "protocols": "230V · 16A Schuko / USB-C",
+      "description": "Shatterproof thermoplastic architectural switch and rapid-charge USB-C wall outlet collection.",
+      "image_path": "s24_gira_e2_black.jpg",
+      "specs": [
+        "Genuine Gira OEM specification",
+        "Protocols: 230V · 16A Schuko / USB-C",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "8766c21f323ef8f7"
+    },
+    {
+      "static_id": "s25",
+      "slug": "zennio-tecla-55-x4-capacitive-switch",
+      "code": "PNP-AUT-025",
+      "name": "Zennio Tecla 55 X4 Capacitive Switch",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · 4-Button · Backlit",
+      "description": "Flush 55x55mm backlit polycarbonate capacitive keypad with customizable icon prints and proximity wake.",
+      "image_path": "s25_zennio_tecla55.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · 4-Button · Backlit",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "c8d0c8ffc1187410"
+    },
+    {
+      "static_id": "s26",
+      "slug": "zennio-flat-55-glass-touch-switch",
+      "code": "PNP-AUT-026",
+      "name": "Zennio Flat 55 Glass Touch Switch",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · 1/2/4/6-Touch · Glass",
+      "description": "Frameless tempered-glass KNX touch switch featuring built-in thermostat and analog/digital inputs.",
+      "image_path": "s26_zennio_flat55.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · 1/2/4/6-Touch · Glass",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0444f84eb90acabc"
+    },
+    {
+      "static_id": "s27",
+      "slug": "legrand-arteor-13a-twin-switched-socket",
+      "code": "PNP-AUT-027",
+      "name": "Legrand Arteor 13A Twin Switched Socket",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Legrand",
+      "manufacturer_part_number": null,
+      "brandRefs": "Legrand",
+      "protocols": "BS1363 · 13A · Magnesium",
+      "description": "UK-standard BS1363 dual gang switched socket with LED power indicators and safety shuttered outlets.",
+      "image_path": "s27_legrand_arteor_socket.jpg",
+      "specs": [
+        "Genuine Legrand OEM specification",
+        "Protocols: BS1363 · 13A · Magnesium",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "83d091da6273a6c6"
+    },
+    {
+      "static_id": "s28",
+      "slug": "legrand-valena-life-knx-push-button",
+      "code": "PNP-AUT-028",
+      "name": "Legrand Valena Life KNX Push-Button",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Legrand",
+      "manufacturer_part_number": null,
+      "brandRefs": "Legrand",
+      "protocols": "KNX · 4-Rocker · White",
+      "description": "Modular architectural KNX rocker control for lighting, dimming, and motorized blind positioning.",
+      "image_path": "s28_legrand_valena_knx.jpg",
+      "specs": [
+        "Genuine Legrand OEM specification",
+        "Protocols: KNX · 4-Rocker · White",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "1ce08372bd3172c7"
+    },
+    {
+      "static_id": "s29",
+      "slug": "mk-by-honeywell-logic-plus-usb-c-socket",
+      "code": "PNP-AUT-029",
+      "name": "MK by Honeywell Logic Plus USB-C Socket",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "MK by Honeywell",
+      "manufacturer_part_number": null,
+      "brandRefs": "MK by Honeywell",
+      "protocols": "BS1363 · 13A + 30W PD",
+      "description": "High-grade anti-microbial urea formaldehyde twin socket with integrated 30W USB-C Power Delivery.",
+      "image_path": "s29_mk_usbc_socket.jpg",
+      "specs": [
+        "Genuine MK by Honeywell OEM specification",
+        "Protocols: BS1363 · 13A + 30W PD",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "6374181a2025653b"
+    },
+    {
+      "static_id": "s30",
+      "slug": "mk-aspect-brushed-steel-20a-dp-switch",
+      "code": "PNP-AUT-030",
+      "name": "MK Aspect Brushed Steel 20A DP Switch",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "MK by Honeywell",
+      "manufacturer_part_number": null,
+      "brandRefs": "MK by Honeywell",
+      "protocols": "20A Double Pole · Neon",
+      "description": "Slim screwless brushed stainless steel 20A double-pole isolator switch for water heaters and HVAC.",
+      "image_path": "s30_brushed_steel_dp.jpg",
+      "specs": [
+        "Genuine MK by Honeywell OEM specification",
+        "Protocols: 20A Double Pole · Neon",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "775096674f21aaa1"
+    },
+    {
+      "static_id": "s31",
+      "slug": "busch-jaeger-tacteo-knx-glass-sensor",
+      "code": "PNP-AUT-031",
+      "name": "Busch-Jaeger Tacteo KNX Glass Sensor",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Busch-Jaeger",
+      "manufacturer_part_number": null,
+      "brandRefs": "Busch-Jaeger",
+      "protocols": "KNX · Custom Glass · RFID",
+      "description": "Configurable capacitive glass room operator with custom backlit symbols and hotel card reader option.",
+      "image_path": "s31_custom_glass_gr.jpg",
+      "specs": [
+        "Genuine Busch-Jaeger OEM specification",
+        "Protocols: KNX · Custom Glass · RFID",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0ac8b271cfe13ba4"
+    },
+    {
+      "static_id": "s32",
+      "slug": "mdt-glass-push-button-ii-smart-6-fold",
+      "code": "PNP-AUT-032",
+      "name": "MDT Glass Push-Button II Smart 6-Fold",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "MDT Technologies",
+      "manufacturer_part_number": null,
+      "brandRefs": "MDT Technologies",
+      "protocols": "KNX · OLED Display · RGB",
+      "description": "High-contrast central OLED text display with 6/12 sensor surfaces, day/night LEDs, and temperature sensor.",
+      "image_path": "s32_mdt_glass_6fold.jpg",
+      "specs": [
+        "Genuine MDT Technologies OEM specification",
+        "Protocols: KNX · OLED Display · RGB",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "a6c1259d9e1364a3"
+    },
+    {
+      "static_id": "s33",
+      "slug": "schneider-unica-pure-rocker-and-dimmer",
+      "code": "PNP-AUT-033",
+      "name": "Schneider Unica Pure Rocker & Dimmer",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Schneider Electric",
+      "manufacturer_part_number": null,
+      "brandRefs": "Schneider Electric",
+      "protocols": "230V / KNX · Nordic/Stone",
+      "description": "Natural stone, glass, and wood surround frames paired with precision rotary and push dimmers.",
+      "image_path": "s33_schneider_unica.jpg",
+      "specs": [
+        "Genuine Schneider Electric OEM specification",
+        "Protocols: 230V / KNX · Nordic/Stone",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "3cc82eaff0fd442f"
+    },
+    {
+      "static_id": "s34",
+      "slug": "hager-berker-b-iq-knx-5-gang-glass",
+      "code": "PNP-AUT-034",
+      "name": "Hager Berker B.IQ KNX 5-Gang Glass",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Hager",
+      "manufacturer_part_number": null,
+      "brandRefs": "Hager",
+      "protocols": "KNX · Stainless / Glass",
+      "description": "Multi-function stainless steel and glass KNX room control unit with backlit OLED display.",
+      "image_path": "s34_hager_berker_biq.jpg",
+      "specs": [
+        "Genuine Hager OEM specification",
+        "Protocols: KNX · Stainless / Glass",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "b6e15f51a040d7a9"
+    },
+    {
+      "static_id": "s35",
+      "slug": "zennio-z41-pro-4-1-capacitive-knx-panel",
+      "code": "PNP-CON-035",
+      "name": "Zennio Z41 Pro 4.1\" Capacitive KNX Panel",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · 96 Controls · App",
+      "description": "Compact portrait/landscape capacitive color touch panel with remote smartphone visualization and 2 I/Os.",
+      "image_path": "s35_zennio_z41_pro.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · 96 Controls · App",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "4888ba61b26596fe"
+    },
+    {
+      "static_id": "s36",
+      "slug": "zennio-z70-v2-7-smart-room-controller",
+      "code": "PNP-CON-036",
+      "name": "Zennio Z70 v2 7\" Smart Room Controller",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · Intercom · Ethernet",
+      "description": "7-inch IPS touch screen supporting 12 pages of HVAC, lighting, shading, and SIP video door entry.",
+      "image_path": "s36_zennio_z70_v2.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · Intercom · Ethernet",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "400cfdc849ef8fd3"
+    },
+    {
+      "static_id": "s37",
+      "slug": "zennio-z100-10-building-visualization",
+      "code": "PNP-CON-037",
+      "name": "Zennio Z100 10\" Building Visualization",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · Ethernet · Thermostat",
+      "description": "Large 10-inch glass wall visualization screen engineered for luxury villas and commercial boardrooms.",
+      "image_path": "s37_zennio_z100.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · Ethernet · Thermostat",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "b519b3c3dec7d8e2"
+    },
+    {
+      "static_id": "s38",
+      "slug": "zennio-iwac-display-hospitality-reader",
+      "code": "PNP-AUT-038",
+      "name": "Zennio IWAC Display Hospitality Reader",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · Mifare RFID · Glass",
+      "description": "Exterior hotel room corridor display showing room number, Do Not Disturb, Make Up Room, and RFID access.",
+      "image_path": "s38_zennio_iwac_reader.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · Mifare RFID · Glass",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "5d8217b7adaf05f4"
+    },
+    {
+      "static_id": "s39",
+      "slug": "gira-g1-central-knx-visualization",
+      "code": "PNP-CON-039",
+      "name": "Gira G1 Central KNX Visualization",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Gira",
+      "manufacturer_part_number": null,
+      "brandRefs": "Gira",
+      "protocols": "KNX IP · PoE · SIP Video",
+      "description": "Multi-touch PoE wall client for unified KNX home control, weather telemetry, and Gira door intercom.",
+      "image_path": "s39_gira_g1_viz.jpg",
+      "specs": [
+        "Genuine Gira OEM specification",
+        "Protocols: KNX IP · PoE · SIP Video",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "287fd09aa5315c00"
+    },
+    {
+      "static_id": "s40",
+      "slug": "abb-smarttouch-10-knx-and-intercom",
+      "code": "PNP-CON-040",
+      "name": "ABB SmartTouch 10\" KNX & Intercom",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "ABB i-bus KNX · Welcome",
+      "description": "High-resolution 10-inch capacitive panel uniting ABB i-bus KNX automation with IP door communication.",
+      "image_path": "s40_abb_smarttouch_10.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: ABB i-bus KNX · Welcome",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0b3d630d34b6d26c"
+    },
+    {
+      "static_id": "s41",
+      "slug": "siemens-gamma-touch-control-tc5",
+      "code": "PNP-CON-041",
+      "name": "Siemens Gamma Touch Control TC5",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Siemens",
+      "manufacturer_part_number": null,
+      "brandRefs": "Siemens",
+      "protocols": "KNX · 5\" IPS · Temp/VOC",
+      "description": "5-inch room operator unit with integrated CO2/VOC air quality, humidity, and fan-coil HVAC scheduling.",
+      "image_path": "s41_siemens_tc5.jpg",
+      "specs": [
+        "Genuine Siemens OEM specification",
+        "Protocols: KNX · 5\" IPS · Temp/VOC",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "f70d614babe3a78d"
+    },
+    {
+      "static_id": "s42",
+      "slug": "jung-smart-control-8-knx-panel",
+      "code": "PNP-CON-042",
+      "name": "JUNG Smart Control 8 KNX Panel",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "JUNG",
+      "manufacturer_part_number": null,
+      "brandRefs": "JUNG",
+      "protocols": "KNX · 8\" HD · JUNG Visu",
+      "description": "Flush glass 8-inch control panel with proximity sensor and native JUNG Visu Pro / eNet integration.",
+      "image_path": "s42_jung_smart_control8.jpg",
+      "specs": [
+        "Genuine JUNG OEM specification",
+        "Protocols: KNX · 8\" HD · JUNG Visu",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "7a3d84f4248608d3"
+    },
+    {
+      "static_id": "s43",
+      "slug": "loxone-touch-pure-flex-glass-keypad",
+      "code": "PNP-AUT-043",
+      "name": "Loxone Touch Pure Flex Glass Keypad",
+      "category": "Automation",
+      "product_type": "oem_product",
+      "manufacturer_name": "Loxone",
+      "manufacturer_part_number": null,
+      "brandRefs": "Loxone",
+      "protocols": "Tree / Air · Custom Text",
+      "description": "Bespoke satin glass touch panel with 12 freely configurable LED-matrix icons and room climate sensing.",
+      "image_path": "s43_loxone_touch_pure.jpg",
+      "specs": [
+        "Genuine Loxone OEM specification",
+        "Protocols: Tree / Air · Custom Text",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "62683a1b00dca448"
+    },
+    {
+      "static_id": "s44",
+      "slug": "busch-jaeger-busch-prion-3-5-controller",
+      "code": "PNP-CON-044",
+      "name": "Busch-Jaeger Busch-prion 3.5\" Controller",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Busch-Jaeger",
+      "manufacturer_part_number": null,
+      "brandRefs": "Busch-Jaeger",
+      "protocols": "KNX · Rotary + TFT",
+      "description": "Modular glass and stainless steel KNX room controller with rotary dial navigation and status strip.",
+      "image_path": "s44_busch_prion.jpg",
+      "specs": [
+        "Genuine Busch-Jaeger OEM specification",
+        "Protocols: KNX · Rotary + TFT",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "463ba256e42bbd87"
+    },
+    {
+      "static_id": "s45",
+      "slug": "weinzierl-knx-ip-router-752-secure",
+      "code": "PNP-CON-045",
+      "name": "Weinzierl KNX IP Router 752 Secure",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNXnet/IP Secure · 1TE",
+      "description": "Ultra-compact 1-module DIN-rail KNX IP Secure line coupler and programming interface with OLED status.",
+      "image_path": "s45_weinzierl_752_router.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNXnet/IP Secure · 1TE",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "39fe866e00e45d12"
+    },
+    {
+      "static_id": "s46",
+      "slug": "weinzierl-knx-ip-interface-732-secure",
+      "code": "PNP-CON-046",
+      "name": "Weinzierl KNX IP Interface 732 Secure",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNX IP · 8 Tunneling",
+      "description": "Encrypted ETS commissioning and visualization interface supporting up to 8 simultaneous IP tunnels.",
+      "image_path": "s46_weinzierl_732_iface.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNX IP · 8 Tunneling",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "888b28ccccbdf2e5"
+    },
+    {
+      "static_id": "s47",
+      "slug": "weinzierl-knx-baos-777-object-server",
+      "code": "PNP-CON-047",
+      "name": "Weinzierl KNX BAOS 777 Object Server",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNX · REST / JSON / Web",
+      "description": "Web server and object gateway exposing 2000 KNX datapoints over REST API, WebSocket, and IP.",
+      "image_path": "s47_weinzierl_777_baos.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNX · REST / JSON / Web",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "6237a2ee8c11e8e5"
+    },
+    {
+      "static_id": "s48",
+      "slug": "weinzierl-knx-modbus-rtu-gateway-886",
+      "code": "PNP-CON-048",
+      "name": "Weinzierl KNX Modbus RTU Gateway 886",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNX · RS485 · 250 Points",
+      "description": "Bi-directional DIN-rail bridge connecting VRF HVAC units, VFDs, and chillers into KNX networks.",
+      "image_path": "s48_weinzierl_886_modbus.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNX · RS485 · 250 Points",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "1707302e61e5ad87"
+    },
+    {
+      "static_id": "s49",
+      "slug": "weinzierl-knx-enocean-gateway-626",
+      "code": "PNP-CON-049",
+      "name": "Weinzierl KNX EnOcean Gateway 626",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNX · 868MHz Wireless",
+      "description": "Links battery-free wireless EnOcean window handles and switches cleanly into wired KNX backbones.",
+      "image_path": "s49_enocean_rf_gateway.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNX · 868MHz Wireless",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "afb4bf90a11db066"
+    },
+    {
+      "static_id": "s50",
+      "slug": "lingg-and-janke-m-bus-to-knx-gateway",
+      "code": "PNP-CON-050",
+      "name": "Lingg & Janke M-Bus to KNX Gateway",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Lingg & Janke",
+      "manufacturer_part_number": null,
+      "brandRefs": "Lingg & Janke",
+      "protocols": "KNX · M-Bus 60 Meters",
+      "description": "Reads water, thermal BTU, gas, and electricity M-Bus meters directly onto KNX visualization.",
+      "image_path": "s50_lingg_janke_mbus.jpg",
+      "specs": [
+        "Genuine Lingg & Janke OEM specification",
+        "Protocols: KNX · M-Bus 60 Meters",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "a0ae4b93a0bb7252"
+    },
+    {
+      "static_id": "s51",
+      "slug": "siemens-logo-8-4-24rce-logic-module",
+      "code": "PNP-CON-051",
+      "name": "Siemens LOGO! 8.4 24RCE Logic Module",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Siemens",
+      "manufacturer_part_number": null,
+      "brandRefs": "Siemens",
+      "protocols": "Modbus TCP · Cloud · 8DI/4DO",
+      "description": "Compact programmable micro-PLC with integrated Ethernet, web server, and SD data logging.",
+      "image_path": "s51_siemens_logo84.jpg",
+      "specs": [
+        "Genuine Siemens OEM specification",
+        "Protocols: Modbus TCP · Cloud · 8DI/4DO",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "f926b2908da811c1"
+    },
+    {
+      "static_id": "s52",
+      "slug": "siemens-simatic-s7-1200-cpu-1214c",
+      "code": "PNP-CON-052",
+      "name": "Siemens SIMATIC S7-1200 CPU 1214C",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Siemens",
+      "manufacturer_part_number": null,
+      "brandRefs": "Siemens",
+      "protocols": "PROFINET · 14DI/10DO/2AI",
+      "description": "Modular industrial PLC controller for pump skids, conveyor automation, and plant HVAC systems.",
+      "image_path": "s52_siemens_s7_1200.jpg",
+      "specs": [
+        "Genuine Siemens OEM specification",
+        "Protocols: PROFINET · 14DI/10DO/2AI",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "abba0a988a57cc79"
+    },
+    {
+      "static_id": "s53",
+      "slug": "wago-pfc200-750-8212-iiot-controller",
+      "code": "PNP-CON-053",
+      "name": "WAGO PFC200 750-8212 IIoT Controller",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "WAGO",
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO",
+      "protocols": "CODESYS 3.5 · MQTT · BACnet",
+      "description": "Linux-based dual-Ethernet industrial PLC supporting BACnet/IP, Modbus TCP, and cloud MQTT telemetry.",
+      "image_path": "s53_wago_pfc200.jpg",
+      "specs": [
+        "Genuine WAGO OEM specification",
+        "Protocols: CODESYS 3.5 · MQTT · BACnet",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "779a906e2ff89277"
+    },
+    {
+      "static_id": "s54",
+      "slug": "beckhoff-cx9020-embedded-twincat-pc",
+      "code": "PNP-CON-054",
+      "name": "Beckhoff CX9020 Embedded TwinCAT PC",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Beckhoff",
+      "manufacturer_part_number": null,
+      "brandRefs": "Beckhoff",
+      "protocols": "EtherCAT · TwinCAT 3",
+      "description": "DIN-rail ARM Cortex-A8 controller directly driving EtherCAT bus terminals and building I/O slices.",
+      "image_path": "s54_beckhoff_cx9020.jpg",
+      "specs": [
+        "Genuine Beckhoff OEM specification",
+        "Protocols: EtherCAT · TwinCAT 3",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "207e9df461c3d26d"
+    },
+    {
+      "static_id": "s55",
+      "slug": "phoenix-contact-plcnext-axc-f-2152",
+      "code": "PNP-CON-055",
+      "name": "Phoenix Contact PLCnext AXC F 2152",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Phoenix Contact",
+      "manufacturer_part_number": null,
+      "brandRefs": "Phoenix Contact",
+      "protocols": "PROFINET · C++ / IEC 61131",
+      "description": "Open industrial automation controller combining real-time deterministic I/O with Python/C++ edge logic.",
+      "image_path": "s55_phoenix_plcnext.jpg",
+      "specs": [
+        "Genuine Phoenix Contact OEM specification",
+        "Protocols: PROFINET · C++ / IEC 61131",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "207fd75558f0f39d"
+    },
+    {
+      "static_id": "s56",
+      "slug": "omron-cp2e-n30dr-a-compact-plc",
+      "code": "PNP-CON-056",
+      "name": "Omron CP2E-N30DR-A Compact PLC",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Omron",
+      "manufacturer_part_number": null,
+      "brandRefs": "Omron",
+      "protocols": "Ethernet · 18DI/12DO Relay",
+      "description": "Cost-effective OEM machine PLC featuring dual Ethernet ports and built-in Modbus TCP client/server.",
+      "image_path": "s56_omron_cp2e.jpg",
+      "specs": [
+        "Genuine Omron OEM specification",
+        "Protocols: Ethernet · 18DI/12DO Relay",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "461b8867f7e0d84a"
+    },
+    {
+      "static_id": "s57",
+      "slug": "loxone-miniserver-gen-2-din-controller",
+      "code": "PNP-CON-057",
+      "name": "Loxone Miniserver Gen.2 DIN Controller",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Loxone",
+      "manufacturer_part_number": null,
+      "brandRefs": "Loxone",
+      "protocols": "Tree · Link · Modbus · KNX",
+      "description": "Central automation server managing lighting, shading, climate, access, and energy with native KNX support.",
+      "image_path": "s57_loxone_miniserver.jpg",
+      "specs": [
+        "Genuine Loxone OEM specification",
+        "Protocols: Tree · Link · Modbus · KNX",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "1157f609992ab656"
+    },
+    {
+      "static_id": "s58",
+      "slug": "abb-ac500-eco-pm564-eth-plc",
+      "code": "PNP-CON-058",
+      "name": "ABB AC500-eCo PM564-ETH PLC",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "Modbus TCP · CODESYS",
+      "description": "Scalable compact PLC designed for commercial water booster skids, chillers, and machine builders.",
+      "image_path": "s58_abb_ac500_eco.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: Modbus TCP · CODESYS",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "cfec91d600bbba04"
+    },
+    {
+      "static_id": "s59",
+      "slug": "mdt-aks-2016-03-20-fold-switch-actuator",
+      "code": "PNP-MOT-059",
+      "name": "MDT AKS-2016.03 20-Fold Switch Actuator",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "MDT Technologies",
+      "manufacturer_part_number": null,
+      "brandRefs": "MDT Technologies",
+      "protocols": "KNX · 16A C-Load · 12TE",
+      "description": "High-density 20-channel DIN-rail relay actuator with manual rocker switches and logic functions.",
+      "image_path": "s59_20fold_switch_actuator.jpg",
+      "specs": [
+        "Genuine MDT Technologies OEM specification",
+        "Protocols: KNX · 16A C-Load · 12TE",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "cb1f9705c95b2e96"
+    },
+    {
+      "static_id": "s60",
+      "slug": "mdt-akd-0401-02-4-fold-led-dimmer",
+      "code": "PNP-MOT-060",
+      "name": "MDT AKD-0401.02 4-Fold LED Dimmer",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "MDT Technologies",
+      "manufacturer_part_number": null,
+      "brandRefs": "MDT Technologies",
+      "protocols": "KNX · Trailing/Leading Edge",
+      "description": "4-channel DIN-rail phase-cut dimmer (250W/ch) engineered for flicker-free architectural LED strips.",
+      "image_path": "s60_mdt_akd_dimmer.jpg",
+      "specs": [
+        "Genuine MDT Technologies OEM specification",
+        "Protocols: KNX · Trailing/Leading Edge",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "31397d057ae29875"
+    },
+    {
+      "static_id": "s61",
+      "slug": "mdt-jal-0810-02-8-fold-blind-actuator",
+      "code": "PNP-MOT-061",
+      "name": "MDT JAL-0810.02 8-Fold Blind Actuator",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "MDT Technologies",
+      "manufacturer_part_number": null,
+      "brandRefs": "MDT Technologies",
+      "protocols": "KNX · 230V · Travel Calc",
+      "description": "8-channel shutter and Venetian blind actuator with automatic slat-angle and sun-position tracking.",
+      "image_path": "s61_mdt_jal_blind.jpg",
+      "specs": [
+        "Genuine MDT Technologies OEM specification",
+        "Protocols: KNX · 230V · Travel Calc",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "725128c9fd70e46a"
+    },
+    {
+      "static_id": "s62",
+      "slug": "abb-sa-s12-16-6-2-12-fold-energy-actuator",
+      "code": "PNP-MOT-062",
+      "name": "ABB SA/S12.16.6.2 12-Fold Energy Actuator",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "ABB i-bus KNX · 16A + kWh",
+      "description": "12-channel switching actuator featuring per-channel current detection and active energy telemetry.",
+      "image_path": "s62_abb_sas_12fold.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: ABB i-bus KNX · 16A + kWh",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "1d02313207d32dd1"
+    },
+    {
+      "static_id": "s63",
+      "slug": "abb-jra-s8-230-5-1-8-fold-blind-actuator",
+      "code": "PNP-MOT-063",
+      "name": "ABB JRA/S8.230.5.1 8-Fold Blind Actuator",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "KNX · 230V AC · 8 Channels",
+      "description": "Precision DIN-rail blind and curtain controller with safety weather overrides and preset scenes.",
+      "image_path": "s63_abb_jras_blind.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: KNX · 230V AC · 8 Channels",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "2999c00cd1427065"
+    },
+    {
+      "static_id": "s64",
+      "slug": "theben-rmg-8-s-knx-8-channel-actuator",
+      "code": "PNP-MOT-064",
+      "name": "Theben RMG 8 S KNX 8-Channel Actuator",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Theben",
+      "manufacturer_part_number": null,
+      "brandRefs": "Theben",
+      "protocols": "KNX · MIX2 Expandable · 16A",
+      "description": "Base 8-channel 16A relay actuator expandable up to 24 channels via MIX2 extension modules.",
+      "image_path": "s64_theben_rmg8s.jpg",
+      "specs": [
+        "Genuine Theben OEM specification",
+        "Protocols: KNX · MIX2 Expandable · 16A",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "fbd87796ebcd0d26"
+    },
+    {
+      "static_id": "s65",
+      "slug": "theben-hmg-4-t-knx-4-fold-heating-actuator",
+      "code": "PNP-MOT-065",
+      "name": "Theben HMG 4 T KNX 4-Fold Heating Actuator",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Theben",
+      "manufacturer_part_number": null,
+      "brandRefs": "Theben",
+      "protocols": "KNX · Triac 24V/230V",
+      "description": "Silent solid-state triac valve actuator for chilled-water and underfloor heating manifold zones.",
+      "image_path": "actuator.jpg",
+      "specs": [
+        "Genuine Theben OEM specification",
+        "Protocols: KNX · Triac 24V/230V",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "5935365cc20c58ae"
+    },
+    {
+      "static_id": "s66",
+      "slug": "hager-tya608c-8-fold-16a-output-module",
+      "code": "PNP-MOT-066",
+      "name": "Hager TYA608C 8-Fold 16A Output Module",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Hager",
+      "manufacturer_part_number": null,
+      "brandRefs": "Hager",
+      "protocols": "KNX · Easy / ETS · 16A",
+      "description": "Modular DIN-rail relay actuator supporting Hager Easy quick-link and full ETS commissioning.",
+      "image_path": "s66_hager_tya608c.jpg",
+      "specs": [
+        "Genuine Hager OEM specification",
+        "Protocols: KNX · Easy / ETS · 16A",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "055e68ef913285bd"
+    },
+    {
+      "static_id": "s67",
+      "slug": "zennio-maxinbox-16-v3-multifunction",
+      "code": "PNP-MOT-067",
+      "name": "Zennio MAXinBOX 16 v3 Multifunction",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Zennio",
+      "manufacturer_part_number": null,
+      "brandRefs": "Zennio",
+      "protocols": "KNX · 16x16A + Logic",
+      "description": "Configurable 16-output actuator supporting mixed lighting, shutter channels, and 2-pipe FCU control.",
+      "image_path": "s67_zennio_maxinbox16.jpg",
+      "specs": [
+        "Genuine Zennio OEM specification",
+        "Protocols: KNX · 16x16A + Logic",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "88819fe783b4f662"
+    },
+    {
+      "static_id": "s68",
+      "slug": "schneider-spacelogic-mtn647593-8-fold",
+      "code": "PNP-MOT-068",
+      "name": "Schneider SpaceLogic MTN647593 8-Fold",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Schneider Electric",
+      "manufacturer_part_number": null,
+      "brandRefs": "Schneider Electric",
+      "protocols": "KNX · 16A C-Load · Manual",
+      "description": "SpaceLogic DIN-rail switching actuator with integrated staircase timers, scene control, and logic.",
+      "image_path": "s68_schneider_spacelogic.jpg",
+      "specs": [
+        "Genuine Schneider Electric OEM specification",
+        "Protocols: KNX · 16A C-Load · Manual",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "21a9b42a5e4ddcd9"
+    },
+    {
+      "static_id": "s69",
+      "slug": "somfy-glydea-ultra-60e-dct-curtain-motor",
+      "code": "PNP-MOT-069",
+      "name": "Somfy Glydea Ultra 60e DCT Curtain Motor",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Somfy",
+      "manufacturer_part_number": null,
+      "brandRefs": "Somfy",
+      "protocols": "Dry Contact / RS485 / KNX",
+      "description": "Whisper-quiet (<38 dBA) motorized drapery track drive supporting touch-motion and soft start/stop.",
+      "image_path": "s69_somfy_glydea.jpg",
+      "specs": [
+        "Genuine Somfy OEM specification",
+        "Protocols: Dry Contact / RS485 / KNX",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "8932600d2e2cd96c"
+    },
+    {
+      "static_id": "s70",
+      "slug": "somfy-sonesse-40-wt-knx-tubular-drive",
+      "code": "PNP-MOT-070",
+      "name": "Somfy Sonesse 40 WT/KNX Tubular Drive",
+      "category": "Motion",
+      "product_type": "oem_product",
+      "manufacturer_name": "Somfy",
+      "manufacturer_part_number": null,
+      "brandRefs": "Somfy",
+      "protocols": "230V / KNX · Roller Blinds",
+      "description": "Precision architectural roller-blind tubular motor with exact percentage height and group sync.",
+      "image_path": "s70_somfy_sonesse40.jpg",
+      "specs": [
+        "Genuine Somfy OEM specification",
+        "Protocols: 230V / KNX · Roller Blinds",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "94367947ee3cffcf"
+    },
+    {
+      "static_id": "s71",
+      "slug": "mean-well-knx-40e-1280d-1280ma-bus-psu",
+      "code": "PNP-POW-071",
+      "name": "Mean Well KNX-40E-1280D 1280mA Bus PSU",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Mean Well",
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well",
+      "protocols": "KNX 30V DC · 1280mA + Choke",
+      "description": "High-capacity 1280mA KNX power supply with OLED bus voltage/current/load diagnostics.",
+      "image_path": "s71_meanwell_knx40e.jpg",
+      "specs": [
+        "Genuine Mean Well OEM specification",
+        "Protocols: KNX 30V DC · 1280mA + Choke",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "49cdf2be85e1863b"
+    },
+    {
+      "static_id": "s72",
+      "slug": "mean-well-knx-20e-640-bus-power-supply",
+      "code": "PNP-POW-072",
+      "name": "Mean Well KNX-20E-640 Bus Power Supply",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Mean Well",
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well",
+      "protocols": "KNX 30V DC · 640mA · 3TE",
+      "description": "Ultra-slim 3-module 640mA KNX bus power supply with auxiliary unchoked 30V output.",
+      "image_path": "s72_meanwell_knx20e.jpg",
+      "specs": [
+        "Genuine Mean Well OEM specification",
+        "Protocols: KNX 30V DC · 640mA · 3TE",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "84c13309716f3c58"
+    },
+    {
+      "static_id": "s73",
+      "slug": "mean-well-hdr-100-24-ultra-slim-psu",
+      "code": "PNP-POW-073",
+      "name": "Mean Well HDR-100-24 Ultra-Slim PSU",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Mean Well",
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well",
+      "protocols": "24V DC · 3.83A · Step-Shape",
+      "description": "4-module step-shape DIN power supply fitting compact residential KNX distribution enclosures.",
+      "image_path": "s73_meanwell_hdr100.jpg",
+      "specs": [
+        "Genuine Mean Well OEM specification",
+        "Protocols: 24V DC · 3.83A · Step-Shape",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "f95bc45875b8638c"
+    },
+    {
+      "static_id": "s74",
+      "slug": "mean-well-ndr-240-24-industrial-din-psu",
+      "code": "PNP-POW-074",
+      "name": "Mean Well NDR-240-24 Industrial DIN PSU",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Mean Well",
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well",
+      "protocols": "24V DC · 10A · Metal Case",
+      "description": "Slim 240W 24V DC industrial DIN-rail PSU with active PFC and UL508 certification.",
+      "image_path": "s74_meanwell_ndr240.jpg",
+      "specs": [
+        "Genuine Mean Well OEM specification",
+        "Protocols: 24V DC · 10A · Metal Case",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "5a656cd2f666cd50"
+    },
+    {
+      "static_id": "s75",
+      "slug": "siemens-n-125-21-640ma-knx-power-supply",
+      "code": "PNP-POW-075",
+      "name": "Siemens N 125/21 640mA KNX Power Supply",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Siemens",
+      "manufacturer_part_number": null,
+      "brandRefs": "Siemens",
+      "protocols": "KNX 30V DC · 640mA · Diag",
+      "description": "Siemens GAMMA bus power supply featuring overload/short-circuit protection and bus reset key.",
+      "image_path": "s75_siemens_n125_psu.jpg",
+      "specs": [
+        "Genuine Siemens OEM specification",
+        "Protocols: KNX 30V DC · 640mA · Diag",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "8772875803c3c21f"
+    },
+    {
+      "static_id": "s76",
+      "slug": "abb-sv-s30-640-5-1-knx-bus-psu-diag",
+      "code": "PNP-POW-076",
+      "name": "ABB SV/S30.640.5.1 KNX Bus PSU + Diag",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "KNX · 640mA · Bus Reset",
+      "description": "DIN-rail choked 640mA power supply with LED diagnostic indicators for bus current & faults.",
+      "image_path": "s76_abb_svs30_psu.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: KNX · 640mA · Bus Reset",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "b3dbcd0ed80e5390"
+    },
+    {
+      "static_id": "s77",
+      "slug": "phoenix-contact-quint4-ps-1ac-24dc-20",
+      "code": "PNP-POW-077",
+      "name": "Phoenix Contact QUINT4-PS/1AC/24DC/20",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Phoenix Contact",
+      "manufacturer_part_number": null,
+      "brandRefs": "Phoenix Contact",
+      "protocols": "24V DC · 20A · SFB Tech",
+      "description": "High-availability industrial PSU with 6x nominal current SFB breaker-tripping reserve.",
+      "image_path": "s77_phoenix_quint4.jpg",
+      "specs": [
+        "Genuine Phoenix Contact OEM specification",
+        "Protocols: 24V DC · 20A · SFB Tech",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "ba0317869285b76d"
+    },
+    {
+      "static_id": "s78",
+      "slug": "wago-pro-2-power-supply-24v-10a",
+      "code": "PNP-POW-078",
+      "name": "WAGO Pro 2 Power Supply 24V/10A",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "WAGO",
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO",
+      "protocols": "24V DC · IO-Link / Modbus",
+      "description": "96% efficiency industrial DIN-rail power supply with pluggable communication and TopBoost.",
+      "image_path": "s78_wago_pro2_psu.jpg",
+      "specs": [
+        "Genuine WAGO OEM specification",
+        "Protocols: 24V DC · IO-Link / Modbus",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "936be81bc3342c40"
+    },
+    {
+      "static_id": "s79",
+      "slug": "finder-7m-38-8-400-0212-3-phase-meter",
+      "code": "PNP-POW-079",
+      "name": "Finder 7M.38.8.400.0212 3-Phase Meter",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "Finder",
+      "manufacturer_part_number": null,
+      "brandRefs": "Finder",
+      "protocols": "MID · Modbus + NFC · 80A",
+      "description": "Bi-directional three-phase smart energy meter with backlit LCD and smartphone NFC setup.",
+      "image_path": "s79_finder_7m38_meter.jpg",
+      "specs": [
+        "Genuine Finder OEM specification",
+        "Protocols: MID · Modbus + NFC · 80A",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "abeffe79aef978af"
+    },
+    {
+      "static_id": "s80",
+      "slug": "abb-b23-312-100-steel-din-energy-meter",
+      "code": "PNP-POW-080",
+      "name": "ABB B23 312-100 Steel DIN Energy Meter",
+      "category": "Power",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "MID Class B · Modbus RTU",
+      "description": "Compact 4-module direct-connect 65A three-phase sub-meter with pulse and RS485 Modbus.",
+      "image_path": "s80_abb_b23_meter.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: MID Class B · Modbus RTU",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "16a117df5a7782f3"
+    },
+    {
+      "static_id": "s81",
+      "slug": "steinel-true-presence-com1-knx-sensor",
+      "code": "PNP-SEC-081",
+      "name": "STEINEL True Presence COM1 KNX Sensor",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "STEINEL",
+      "manufacturer_part_number": null,
+      "brandRefs": "STEINEL",
+      "protocols": "KNX · High-Freq · 15m Dia",
+      "description": "World-first micro-vital-sign breathing sensor detecting stationary seated occupants with zero false-offs.",
+      "image_path": "s81_steinel_true_presence.jpg",
+      "specs": [
+        "Genuine STEINEL OEM specification",
+        "Protocols: KNX · High-Freq · 15m Dia",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "ea15370e4624b269"
+    },
+    {
+      "static_id": "s82",
+      "slug": "steinel-ir-quattro-hd-2-com1-presence",
+      "code": "PNP-SEC-082",
+      "name": "STEINEL IR Quattro HD-2 COM1 Presence",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "STEINEL",
+      "manufacturer_part_number": null,
+      "brandRefs": "STEINEL",
+      "protocols": "230V / DALI-2 · 5200 Zones",
+      "description": "Ultra-high-resolution square-zone PIR detector ideal for open-plan offices and classrooms.",
+      "image_path": "s82_steinel_ir_quattro.jpg",
+      "specs": [
+        "Genuine STEINEL OEM specification",
+        "Protocols: 230V / DALI-2 · 5200 Zones",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "d05411e77f5be38a"
+    },
+    {
+      "static_id": "s83",
+      "slug": "steinel-is-3360-high-bay-corridor-sensor",
+      "code": "PNP-SEC-083",
+      "name": "STEINEL IS 3360 High-Bay Corridor Sensor",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "STEINEL",
+      "manufacturer_part_number": null,
+      "brandRefs": "STEINEL",
+      "protocols": "KNX / 230V · Up to 14m",
+      "description": "High-bay warehouse and multi-story carpark sensor providing 360° coverage up to 20m diameter.",
+      "image_path": "s83_steinel_is3360.jpg",
+      "specs": [
+        "Genuine STEINEL OEM specification",
+        "Protocols: KNX / 230V · Up to 14m",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "103d437202e39367"
+    },
+    {
+      "static_id": "s84",
+      "slug": "esylux-pd-c-360i-24-duo-dali-2-sensor",
+      "code": "PNP-SEC-084",
+      "name": "ESYLUX PD-C 360i/24 DUO DALI-2 Sensor",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "ESYLUX",
+      "manufacturer_part_number": null,
+      "brandRefs": "ESYLUX",
+      "protocols": "DALI-2 · 24m Reach · 2-Zone",
+      "description": "Dual-zone daylight-regulating DALI-2 presence detector balancing window-side and inner rows.",
+      "image_path": "s84_esylux_pdc360i.jpg",
+      "specs": [
+        "Genuine ESYLUX OEM specification",
+        "Protocols: DALI-2 · 24m Reach · 2-Zone",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "fd8af3b3c75794b7"
+    },
+    {
+      "static_id": "s85",
+      "slug": "b-e-g-luxomat-pd4-m-2c-dali-ap",
+      "code": "PNP-SEC-085",
+      "name": "B.E.G. LUXOMAT PD4-M-2C-DALI-AP",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "B.E.G. Luxomat",
+      "manufacturer_part_number": null,
+      "brandRefs": "B.E.G. Luxomat",
+      "protocols": "DALI-2 · Surface IP54",
+      "description": "Surface-mounted 24m ceiling presence sensor with integrated DALI bus power and HVAC relay.",
+      "image_path": "s85_beg_luxomat_pd4.jpg",
+      "specs": [
+        "Genuine B.E.G. Luxomat OEM specification",
+        "Protocols: DALI-2 · Surface IP54",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "8629530489e6e9e2"
+    },
+    {
+      "static_id": "s86",
+      "slug": "theben-theronda-p360-knx-up-presence",
+      "code": "PNP-SEC-086",
+      "name": "Theben theRonda P360 KNX UP Presence",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "Theben",
+      "manufacturer_part_number": null,
+      "brandRefs": "Theben",
+      "protocols": "KNX · 24m · 3 Light Channels",
+      "description": "Flush-mounted 360° KNX detector featuring 3 light channels, 2 HVAC channels, and constant lux control.",
+      "image_path": "s86_theben_theronda.jpg",
+      "specs": [
+        "Genuine Theben OEM specification",
+        "Protocols: KNX · 24m · 3 Light Channels",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0fc909e335a5749a"
+    },
+    {
+      "static_id": "s87",
+      "slug": "elsner-suntracer-knx-sl-gps-weather",
+      "code": "PNP-CON-087",
+      "name": "Elsner Suntracer KNX sl GPS Weather",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Elsner Elektronik",
+      "manufacturer_part_number": null,
+      "brandRefs": "Elsner Elektronik",
+      "protocols": "KNX · Wind/Rain/Sun/GPS",
+      "description": "All-in-one facade weather station with GPS sun-tracking, heated rain sensor, and ultrasonic wind.",
+      "image_path": "s87_elsner_suntracer.jpg",
+      "specs": [
+        "Genuine Elsner Elektronik OEM specification",
+        "Protocols: KNX · Wind/Rain/Sun/GPS",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "ca8a2c070723c5ca"
+    },
+    {
+      "static_id": "s88",
+      "slug": "elsner-cala-knx-th-co2-room-sensor",
+      "code": "PNP-CON-088",
+      "name": "Elsner Cala KNX TH-CO2 Room Sensor",
+      "category": "Control",
+      "product_type": "oem_product",
+      "manufacturer_name": "Elsner Elektronik",
+      "manufacturer_part_number": null,
+      "brandRefs": "Elsner Elektronik",
+      "protocols": "KNX · CO2 + Temp + RH%",
+      "description": "Flush architectural glass indoor air quality sensor controlling ventilation and damper demand.",
+      "image_path": "s88_elsner_cala_co2.jpg",
+      "specs": [
+        "Genuine Elsner Elektronik OEM specification",
+        "Protocols: KNX · CO2 + Temp + RH%",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "84cebd44a99669a9"
+    },
+    {
+      "static_id": "s89",
+      "slug": "omron-e3z-d61-photoelectric-sensor",
+      "code": "PNP-SEC-089",
+      "name": "Omron E3Z-D61 Photoelectric Sensor",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "Omron",
+      "manufacturer_part_number": null,
+      "brandRefs": "Omron",
+      "protocols": "12–24V DC · NPN/PNP · IP67",
+      "description": "Compact industrial diffuse photoelectric sensor for packaging lines, conveyors, and gate safety.",
+      "image_path": "s89_omron_e3z_photo.jpg",
+      "specs": [
+        "Genuine Omron OEM specification",
+        "Protocols: 12–24V DC · NPN/PNP · IP67",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "2a6d7c62018f2e3b"
+    },
+    {
+      "static_id": "s90",
+      "slug": "omron-e2e-x5me1-inductive-proximity",
+      "code": "PNP-SEC-090",
+      "name": "Omron E2E-X5ME1 Inductive Proximity",
+      "category": "Security",
+      "product_type": "oem_product",
+      "manufacturer_name": "Omron",
+      "manufacturer_part_number": null,
+      "brandRefs": "Omron",
+      "protocols": "M12 · 5mm · 12–24V DC",
+      "description": "Shielded stainless-steel inductive proximity switch engineered for heavy industrial automation.",
+      "image_path": "s90_omron_e2e_inductive.jpg",
+      "specs": [
+        "Genuine Omron OEM specification",
+        "Protocols: M12 · 5mm · 12–24V DC",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "b8aa12da24fec211"
+    },
+    {
+      "static_id": "s91",
+      "slug": "esylux-elc-symbilogic-dali-2-controller",
+      "code": "PNP-LIG-091",
+      "name": "ESYLUX ELC SymbiLogic DALI-2 Controller",
+      "category": "Lighting",
+      "product_type": "oem_product",
+      "manufacturer_name": "ESYLUX",
+      "manufacturer_part_number": null,
+      "brandRefs": "ESYLUX",
+      "protocols": "DALI-2 DT8 · HCL Circadian",
+      "description": "Plug-and-play circadian lighting controller synchronizing Kelvin color temperature across office zones.",
+      "image_path": "s91_esylux_symbilogic.jpg",
+      "specs": [
+        "Genuine ESYLUX OEM specification",
+        "Protocols: DALI-2 DT8 · HCL Circadian",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "d3069039ef805be7"
+    },
+    {
+      "static_id": "s92",
+      "slug": "theben-dali-gateway-s64-knx",
+      "code": "PNP-LIG-092",
+      "name": "Theben DALI-Gateway S64 KNX",
+      "category": "Lighting",
+      "product_type": "oem_product",
+      "manufacturer_name": "Theben",
+      "manufacturer_part_number": null,
+      "brandRefs": "Theben",
+      "protocols": "KNX Secure · DALI-2 · 64 ECG",
+      "description": "DIN-rail KNX-to-DALI-2 single-master gateway supporting DT8 tunable white and emergency test logs.",
+      "image_path": "s92_theben_dali_s64.jpg",
+      "specs": [
+        "Genuine Theben OEM specification",
+        "Protocols: KNX Secure · DALI-2 · 64 ECG",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "36739ebb0f739853"
+    },
+    {
+      "static_id": "s93",
+      "slug": "abb-dg-s2-64-1-1-dual-dali-gateway",
+      "code": "PNP-LIG-093",
+      "name": "ABB DG/S2.64.1.1 Dual DALI Gateway",
+      "category": "Lighting",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "KNX · 2x64 DALI Ballasts",
+      "description": "Dual-output KNX/DALI gateway controlling up to 128 luminaires with lamp-burn-hour monitoring.",
+      "image_path": "s93_abb_dgs2_dali.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: KNX · 2x64 DALI Ballasts",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "cc86e534759a4261"
+    },
+    {
+      "static_id": "s94",
+      "slug": "mean-well-lcm-40kn-knx-led-driver",
+      "code": "PNP-LIG-094",
+      "name": "Mean Well LCM-40KN KNX LED Driver",
+      "category": "Lighting",
+      "product_type": "oem_product",
+      "manufacturer_name": "Mean Well",
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well",
+      "protocols": "KNX Direct · 40W · 350-1050mA",
+      "description": "Direct KNX-addressable constant-current LED driver eliminating separate DALI gateways in ceilings.",
+      "image_path": "s94_meanwell_lcm40kn.jpg",
+      "specs": [
+        "Genuine Mean Well OEM specification",
+        "Protocols: KNX Direct · 40W · 350-1050mA",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "34ba10c923f5f1a1"
+    },
+    {
+      "static_id": "s95",
+      "slug": "mean-well-pwm-120-24kn-strip-driver",
+      "code": "PNP-LIG-095",
+      "name": "Mean Well PWM-120-24KN Strip Driver",
+      "category": "Lighting",
+      "product_type": "oem_product",
+      "manufacturer_name": "Mean Well",
+      "manufacturer_part_number": null,
+      "brandRefs": "Mean Well",
+      "protocols": "KNX Direct · 24V 120W · IP67",
+      "description": "IP67 flicker-free 24V PWM LED strip power driver with native KNX dimming interface.",
+      "image_path": "s95_meanwell_pwm120kn.jpg",
+      "specs": [
+        "Genuine Mean Well OEM specification",
+        "Protocols: KNX Direct · 24V 120W · IP67",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "71077c6f0f79e67b"
+    },
+    {
+      "static_id": "s96",
+      "slug": "b-e-g-dali-sys-router-and-bus-psu",
+      "code": "PNP-LIG-096",
+      "name": "B.E.G. DALI-SYS Router & Bus PSU",
+      "category": "Lighting",
+      "product_type": "oem_product",
+      "manufacturer_name": "B.E.G. Luxomat",
+      "manufacturer_part_number": null,
+      "brandRefs": "B.E.G. Luxomat",
+      "protocols": "DALI-2 · BACnet/IP · 250mA",
+      "description": "Scalable multi-room DALI-SYS network router integrating corridor lighting into building BMS.",
+      "image_path": "s96_beg_dali_sys.jpg",
+      "specs": [
+        "Genuine B.E.G. Luxomat OEM specification",
+        "Protocols: DALI-2 · BACnet/IP · 250mA",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "bfb81cf44c12e3af"
+    },
+    {
+      "static_id": "s97",
+      "slug": "abb-s203-c32-3-pole-6ka-mcb",
+      "code": "PNP-SWI-097",
+      "name": "ABB S203-C32 3-Pole 6kA MCB",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "IEC 60898 · 32A Curve C",
+      "description": "Three-phase 32A miniature circuit breaker with dual terminals and clear contact-position window.",
+      "image_path": "s97_abb_s203_mcb.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: IEC 60898 · 32A Curve C",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "c742c3a124ac7e9d"
+    },
+    {
+      "static_id": "s98",
+      "slug": "abb-ds201-c16-a30-1p-n-rcbo",
+      "code": "PNP-SWI-098",
+      "name": "ABB DS201-C16/A30 1P+N RCBO",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "16A · 30mA Type-A · 6kA",
+      "description": "Combined overload, short-circuit, and earth-leakage breaker protecting wet-area circuits.",
+      "image_path": "s98_abb_ds201_rcbo.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: 16A · 30mA Type-A · 6kA",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "a90a6e45cf72444a"
+    },
+    {
+      "static_id": "s99",
+      "slug": "schneider-acti9-ic60n-3p-25a-mcb",
+      "code": "PNP-SWI-099",
+      "name": "Schneider Acti9 iC60N 3P 25A MCB",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Schneider Electric",
+      "manufacturer_part_number": null,
+      "brandRefs": "Schneider Electric",
+      "protocols": "IEC 60898 · 6kA · VisiTrip",
+      "description": "VisiTrip fault-indicator three-pole miniature circuit breaker for commercial sub-main boards.",
+      "image_path": "s99_schneider_acti9_ic60n.jpg",
+      "specs": [
+        "Genuine Schneider Electric OEM specification",
+        "Protocols: IEC 60898 · 6kA · VisiTrip",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "26dd37cf99713aad"
+    },
+    {
+      "static_id": "s100",
+      "slug": "schneider-acti9-iid-4p-63a-30ma-rccb",
+      "code": "PNP-SWI-100",
+      "name": "Schneider Acti9 iID 4P 63A 30mA RCCB",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Schneider Electric",
+      "manufacturer_part_number": null,
+      "brandRefs": "Schneider Electric",
+      "protocols": "4-Pole · 63A · Type-A",
+      "description": "Four-pole residual current circuit breaker providing sensitive earth-fault protection for 3-phase DBs.",
+      "image_path": "s100_schneider_acti9_iid.jpg",
+      "specs": [
+        "Genuine Schneider Electric OEM specification",
+        "Protocols: 4-Pole · 63A · Type-A",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "71888ac8709cd4f2"
+    },
+    {
+      "static_id": "s101",
+      "slug": "hager-mcn320-3-pole-20a-mcb",
+      "code": "PNP-SWI-101",
+      "name": "Hager MCN320 3-Pole 20A MCB",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Hager",
+      "manufacturer_part_number": null,
+      "brandRefs": "Hager",
+      "protocols": "6kA · Curve C · DIN",
+      "description": "Reliable German-engineered 3-pole DIN-rail breaker with slide-lock release for rapid panel swap.",
+      "image_path": "s101_hager_mcn320.jpg",
+      "specs": [
+        "Genuine Hager OEM specification",
+        "Protocols: 6kA · Curve C · DIN",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "ca826c3e08d92be8"
+    },
+    {
+      "static_id": "s102",
+      "slug": "eaton-faz-c16-1-xeffect-16a-mcb",
+      "code": "PNP-SWI-102",
+      "name": "Eaton FAZ-C16/1 xEffect 16A MCB",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Eaton",
+      "manufacturer_part_number": null,
+      "brandRefs": "Eaton",
+      "protocols": "UL1077 / IEC · 10kA · 1P",
+      "description": "Industrial 10kA miniature circuit breaker designed for control cabinet auxiliary and PLC circuits.",
+      "image_path": "s102_eaton_faz_mcb.jpg",
+      "specs": [
+        "Genuine Eaton OEM specification",
+        "Protocols: UL1077 / IEC · 10kA · 1P",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "f047566d2ad5f08f"
+    },
+    {
+      "static_id": "s103",
+      "slug": "eaton-dilm17-10-3-pole-contactor",
+      "code": "PNP-SWI-103",
+      "name": "Eaton DILM17-10 3-Pole Contactor",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Eaton",
+      "manufacturer_part_number": null,
+      "brandRefs": "Eaton",
+      "protocols": "230V Coil · 7.5kW AC-3",
+      "description": "Industrial motor and heavy lighting load contactor with integrated suppressor and auxiliary contact.",
+      "image_path": "s103_eaton_dilm_contactor.jpg",
+      "specs": [
+        "Genuine Eaton OEM specification",
+        "Protocols: 230V Coil · 7.5kW AC-3",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "25660ab0f8ce8b35"
+    },
+    {
+      "static_id": "s104",
+      "slug": "phoenix-contact-val-ms-230-3-1-surge",
+      "code": "PNP-SWI-104",
+      "name": "Phoenix Contact VAL-MS 230/3+1 Surge",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Phoenix Contact",
+      "manufacturer_part_number": null,
+      "brandRefs": "Phoenix Contact",
+      "protocols": "Type 2 SPD · 40kA · 3P+N",
+      "description": "Pluggable 3-phase+N varistor surge protection device with optical status and remote alarm contact.",
+      "image_path": "s104_phoenix_valms_spd.jpg",
+      "specs": [
+        "Genuine Phoenix Contact OEM specification",
+        "Protocols: Type 2 SPD · 40kA · 3P+N",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "4fcebb4f83a407b0"
+    },
+    {
+      "static_id": "s105",
+      "slug": "abb-ovr-t1-t2-3n-12-5-275s-surge-spd",
+      "code": "PNP-SWI-105",
+      "name": "ABB OVR T1-T2 3N 12.5-275s Surge SPD",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "ABB",
+      "manufacturer_part_number": null,
+      "brandRefs": "ABB",
+      "protocols": "Type 1+2 · 12.5kA Lightning",
+      "description": "Main distribution incoming lightning & switching surge arrester with QuickSafe thermal disconnector.",
+      "image_path": "s105_abb_ovr_spd.jpg",
+      "specs": [
+        "Genuine ABB OEM specification",
+        "Protocols: Type 1+2 · 12.5kA Lightning",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "7a7621e3f04b03ca"
+    },
+    {
+      "static_id": "s106",
+      "slug": "weinzierl-knx-bus-surge-protector",
+      "code": "PNP-SWI-106",
+      "name": "Weinzierl KNX Bus Surge Protector",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNX 30V · 10kA Bus Clamp",
+      "description": "Dedicated overvoltage arrester protecting exterior KNX lines running to gates and weather stations.",
+      "image_path": "s106_weinzierl_knx_spd.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNX 30V · 10kA Bus Clamp",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "c268d7d360f94254"
+    },
+    {
+      "static_id": "s107",
+      "slug": "finder-38-51-7-024-slim-relay-6a",
+      "code": "PNP-SWI-107",
+      "name": "Finder 38.51.7.024 Slim Relay (6A)",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Finder",
+      "manufacturer_part_number": null,
+      "brandRefs": "Finder",
+      "protocols": "24V DC Coil · 6.2mm Wide",
+      "description": "Ultra-slim 6.2mm DIN-rail interface relay module isolating PLC transistor outputs from 230V loads.",
+      "image_path": "s107_finder_3851_relay.jpg",
+      "specs": [
+        "Genuine Finder OEM specification",
+        "Protocols: 24V DC Coil · 6.2mm Wide",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "b1c6b2ba066fb9fc"
+    },
+    {
+      "static_id": "s108",
+      "slug": "theben-selekta-172-top3-astro-timer",
+      "code": "PNP-SWI-108",
+      "name": "Theben SELEKTA 172 top3 Astro Timer",
+      "category": "Switchgear",
+      "product_type": "oem_product",
+      "manufacturer_name": "Theben",
+      "manufacturer_part_number": null,
+      "brandRefs": "Theben",
+      "protocols": "2-Channel · Astro + Bluetooth",
+      "description": "Astronomical digital time switch with sunrise/sunset calculation and Bluetooth app programming.",
+      "image_path": "s108_theben_selekta_timer.jpg",
+      "specs": [
+        "Genuine Theben OEM specification",
+        "Protocols: 2-Channel · Astro + Bluetooth",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0e30c80da152e7fb"
+    },
+    {
+      "static_id": "s109",
+      "slug": "knx-eib-j-y-st-y-2x2x0-8mm-bus-cable-500m",
+      "code": "PNP-ACC-109",
+      "name": "KNX EIB J-Y(St)Y 2x2x0.8mm Bus Cable 500m",
+      "category": "Accessories",
+      "product_type": "oem_product",
+      "manufacturer_name": "Weinzierl",
+      "manufacturer_part_number": null,
+      "brandRefs": "Weinzierl",
+      "protocols": "KNX Certified · Green LSZH",
+      "description": "500m reel of standardized green 4-core shielded KNX twisted-pair bus cable (4kV jacket test).",
+      "image_path": "s109_knx_bus_cable.jpg",
+      "specs": [
+        "Genuine Weinzierl OEM specification",
+        "Protocols: KNX Certified · Green LSZH",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "a55e47f95fc1142c"
+    },
+    {
+      "static_id": "s110",
+      "slug": "lszh-shielded-control-cable-4x1-5mm",
+      "code": "PNP-ACC-110",
+      "name": "LSZH Shielded Control Cable 4x1.5mm",
+      "category": "Accessories",
+      "product_type": "oem_product",
+      "manufacturer_name": "Legrand",
+      "manufacturer_part_number": null,
+      "brandRefs": "Legrand",
+      "protocols": "IEC 60332-3 · Dca · 100m",
+      "description": "Low-smoke zero-halogen shielded instrumentation cable for DALI, RS485, and HVAC field sensors.",
+      "image_path": "s110_lszh_control_cable.jpg",
+      "specs": [
+        "Genuine Legrand OEM specification",
+        "Protocols: IEC 60332-3 · Dca · 100m",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0214d6ac167f84e1"
+    },
+    {
+      "static_id": "s111",
+      "slug": "wago-221-413-3-way-lever-connector-50pc",
+      "code": "PNP-ACC-111",
+      "name": "WAGO 221-413 3-Way Lever Connector (50pc)",
+      "category": "Accessories",
+      "product_type": "oem_product",
+      "manufacturer_name": "WAGO",
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO",
+      "protocols": "450V · 32A · 0.2–4 mm²",
+      "description": "Compact transparent 3-conductor lever splicing connectors for fast tool-free ceiling & box joints.",
+      "image_path": "s111_wago_221_413.jpg",
+      "specs": [
+        "Genuine WAGO OEM specification",
+        "Protocols: 450V · 32A · 0.2–4 mm²",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "2324a1c00cd50d83"
+    },
+    {
+      "static_id": "s112",
+      "slug": "wago-221-415-5-way-lever-connector-25pc",
+      "code": "PNP-ACC-112",
+      "name": "WAGO 221-415 5-Way Lever Connector (25pc)",
+      "category": "Accessories",
+      "product_type": "oem_product",
+      "manufacturer_name": "WAGO",
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO",
+      "protocols": "450V · 32A · 0.2–4 mm²",
+      "description": "5-port lever terminal block accommodating solid, stranded, and fine-stranded copper conductors.",
+      "image_path": "s112_wago_221_415.jpg",
+      "specs": [
+        "Genuine WAGO OEM specification",
+        "Protocols: 450V · 32A · 0.2–4 mm²",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "6721855c4b503fda"
+    },
+    {
+      "static_id": "s113",
+      "slug": "wago-243-211-knx-micro-bus-terminal",
+      "code": "PNP-ACC-113",
+      "name": "WAGO 243-211 KNX Micro Bus Terminal",
+      "category": "Accessories",
+      "product_type": "oem_product",
+      "manufacturer_name": "WAGO",
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO",
+      "protocols": "KNX Red/Black · 4-Port",
+      "description": "Standardized red (+) and dark-gray (-) 4-port push-wire branch connectors for 0.8mm KNX bus cores.",
+      "image_path": "s113_wago_243_211.jpg",
+      "specs": [
+        "Genuine WAGO OEM specification",
+        "Protocols: KNX Red/Black · 4-Port",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "d451086a1b7f888a"
+    },
+    {
+      "static_id": "s114",
+      "slug": "wago-topjob-s-2002-rail-terminal-kit",
+      "code": "PNP-ACC-114",
+      "name": "WAGO TOPJOB S 2002 Rail Terminal Kit",
+      "category": "Accessories",
+      "product_type": "oem_product",
+      "manufacturer_name": "WAGO",
+      "manufacturer_part_number": null,
+      "brandRefs": "WAGO",
+      "protocols": "Push-In · 2.5 mm² · 24A",
+      "description": "Complete DIN-rail marshalling kit including gray, blue neutral, PE earth blocks, and jumper bars.",
+      "image_path": "s114_wago_topjob_2002.jpg",
+      "specs": [
+        "Genuine WAGO OEM specification",
+        "Protocols: Push-In · 2.5 mm² · 24A",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "0c5887185a83f09e"
+    },
+    {
+      "static_id": "s115",
+      "slug": "kaiser-9064-01-econ-airtight-deep-box",
+      "code": "PNP-ENC-115",
+      "name": "KAISER 9064-01 ECON Airtight Deep Box",
+      "category": "Enclosures",
+      "product_type": "oem_product",
+      "manufacturer_name": "KAISER",
+      "manufacturer_part_number": null,
+      "brandRefs": "KAISER",
+      "protocols": "61mm Deep · Gypsum Wall",
+      "description": "German airtight hollow-wall cavity box with elastic sealing membrane and extra room for KNX relays.",
+      "image_path": "s115_kaiser_econ_box.jpg",
+      "specs": [
+        "Genuine KAISER OEM specification",
+        "Protocols: 61mm Deep · Gypsum Wall",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "85034be35d0d74b3"
+    },
+    {
+      "static_id": "s116",
+      "slug": "kaiser-halox-o-concrete-casting-box",
+      "code": "PNP-ENC-116",
+      "name": "KAISER Halox-O Concrete Casting Box",
+      "category": "Enclosures",
+      "product_type": "oem_product",
+      "manufacturer_name": "KAISER",
+      "manufacturer_part_number": null,
+      "brandRefs": "KAISER",
+      "protocols": "In-Situ Concrete · IP30",
+      "description": "Modular ceiling and wall casting housing designed for poured concrete slab lighting and sensors.",
+      "image_path": "s116_kaiser_halox_box.jpg",
+      "specs": [
+        "Genuine KAISER OEM specification",
+        "Protocols: In-Situ Concrete · IP30",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "92d5ba0c7cc651e9"
+    },
+    {
+      "static_id": "s117",
+      "slug": "hager-volta-vu36nc-36-module-flush-db",
+      "code": "PNP-ENC-117",
+      "name": "Hager Volta VU36NC 36-Module Flush DB",
+      "category": "Enclosures",
+      "product_type": "oem_product",
+      "manufacturer_name": "Hager",
+      "manufacturer_part_number": null,
+      "brandRefs": "Hager",
+      "protocols": "3-Row · 36M · Steel Door",
+      "description": "Flush-mounted 36-module DIN distribution enclosure with slotted steel door for KNX & MCB rails.",
+      "image_path": "s117_hager_volta_db.jpg",
+      "specs": [
+        "Genuine Hager OEM specification",
+        "Protocols: 3-Row · 36M · Steel Door",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "e4f00d13c11148a5"
+    },
+    {
+      "static_id": "s118",
+      "slug": "hager-orion-fl214a-ip65-steel-cabinet",
+      "code": "PNP-ENC-118",
+      "name": "Hager Orion+ FL214A IP65 Steel Cabinet",
+      "category": "Enclosures",
+      "product_type": "oem_product",
+      "manufacturer_name": "Hager",
+      "manufacturer_part_number": null,
+      "brandRefs": "Hager",
+      "protocols": "IP65 · IK10 · 600x400x200",
+      "description": "Dust-tight and water-jet-proof powder-coated steel industrial control cabinet with mounting plate.",
+      "image_path": "s118_hager_orion_cabinet.jpg",
+      "specs": [
+        "Genuine Hager OEM specification",
+        "Protocols: IP65 · IK10 · 600x400x200",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Distribution Panels",
+        "Commercial Towers",
+        "Industrial Facilities"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "content_hash": "b1c42f529a4e6751"
+    }
+  ],
+  "brands": [
+    {
+      "id": "b1",
+      "slug": "weinzierl",
+      "name": "Weinzierl",
+      "logo_path": "b1.png",
+      "domain": "KNX & Gateways",
+      "origin": "Germany",
+      "specialty": "KNX IP routers, USB interfaces, BAOS modules, and Modbus/BACnet/EnOcean gateways.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "6bedd172005ca9be"
+    },
+    {
+      "id": "b2",
+      "slug": "zennio",
+      "name": "Zennio",
+      "logo_path": "b2.png",
+      "domain": "KNX & Smart Building",
+      "origin": "Spain",
+      "specialty": "Capacitive glass touch panels, hospitality GRMS controllers, and KNX actuators.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "b924e77d65379341"
+    },
+    {
+      "id": "b3",
+      "slug": "steinel",
+      "name": "STEINEL",
+      "logo_path": "b3.png",
+      "domain": "Sensors & Lighting",
+      "origin": "Germany",
+      "specialty": "True Presence, infrared, and ultrasonic occupancy sensors for KNX & DALI-2.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "8cc5abbd51f9efcd"
+    },
+    {
+      "id": "b4",
+      "slug": "legrand",
+      "name": "Legrand",
+      "logo_path": "b4.png",
+      "domain": "Switchgear & Wiring",
+      "origin": "France",
+      "specialty": "Architectural wiring accessories, structured cabling, and distribution protection.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "18ae132b4fcd8cca"
+    },
+    {
+      "id": "b5",
+      "slug": "siemens",
+      "name": "Siemens",
+      "logo_path": "b5.png",
+      "domain": "Industrial & BMS",
+      "origin": "Germany",
+      "specialty": "GAMMA instabus KNX devices, industrial PLCs, HMIs, and HVAC building controls.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "ef8b645af7c49375"
+    },
+    {
+      "id": "b6",
+      "slug": "schneider-electric",
+      "name": "Schneider Electric",
+      "logo_path": "b6.png",
+      "domain": "Switchgear & Power",
+      "origin": "France",
+      "specialty": "SpaceLogic KNX, circuit protection, contactors, and energy management systems.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "13507a5045e09271"
+    },
+    {
+      "id": "b7",
+      "slug": "hager",
+      "name": "Hager",
+      "logo_path": "b7.png",
+      "domain": "Switchgear & Power",
+      "origin": "Germany",
+      "specialty": "Distribution boards, DIN-rail modular protection, and KNX building automation.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "3415f5c2990513ba"
+    },
+    {
+      "id": "b8",
+      "slug": "jung",
+      "name": "JUNG",
+      "logo_path": "b8.png",
+      "domain": "KNX & Smart Building",
+      "origin": "Germany",
+      "specialty": "LS 990 architectural switches, KNX push-button sensors, and room controllers.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "f092d8219e45f623"
+    },
+    {
+      "id": "b9",
+      "slug": "theben",
+      "name": "Theben",
+      "logo_path": "b9.png",
+      "domain": "Sensors & Lighting",
+      "origin": "Germany",
+      "specialty": "LUXORliving/KNX actuators, astronomical time switches, and presence detectors.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "9784745ba4615f91"
+    },
+    {
+      "id": "b10",
+      "slug": "esylux",
+      "name": "ESYLUX",
+      "logo_path": "b10.png",
+      "domain": "Sensors & Lighting",
+      "origin": "Germany",
+      "specialty": "Intelligent presence detectors, DALI-2 lighting controllers, and emergency lighting.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "3f8cd7993a18e99c"
+    },
+    {
+      "id": "b11",
+      "slug": "kaiser",
+      "name": "KAISER",
+      "logo_path": "b11.png",
+      "domain": "Installation Systems",
+      "origin": "Germany",
+      "specialty": "Airtight flush-mounting boxes, concrete casting housings, and fire-rated enclosures.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "d0408a819ac85fa3"
+    },
+    {
+      "id": "b12",
+      "slug": "lingg-and-janke",
+      "name": "Lingg & Janke",
+      "logo_path": "b12.png",
+      "domain": "KNX & Gateways",
+      "origin": "Germany",
+      "specialty": "KNX smart metering interfaces, M-Bus gateways, and binary I/O modules.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "03bbaaff3aa4b867"
+    },
+    {
+      "id": "b13",
+      "slug": "elsner-elektronik",
+      "name": "Elsner Elektronik",
+      "logo_path": "b13.png",
+      "domain": "Sensors & Lighting",
+      "origin": "Germany",
+      "specialty": "KNX weather stations, wind/rain sensors, and precision indoor climate controllers.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "55873b17b7657755"
+    },
+    {
+      "id": "b14",
+      "slug": "wago",
+      "name": "WAGO",
+      "logo_path": "b14.png",
+      "domain": "Industrial & BMS",
+      "origin": "Germany",
+      "specialty": "CAGE CLAMP terminal blocks, lever connectors, and industrial I/O controllers.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "7cce2f95d087c8c9"
+    },
+    {
+      "id": "b15",
+      "slug": "abb",
+      "name": "ABB",
+      "logo_path": "b15.png",
+      "domain": "Industrial & BMS",
+      "origin": "Switzerland",
+      "specialty": "ABB i-bus KNX, miniature circuit breakers, drives, and industrial automation.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "2a58c51fb11a93d2"
+    },
+    {
+      "id": "b16",
+      "slug": "mk-by-honeywell",
+      "name": "MK by Honeywell",
+      "logo_path": "b16.png",
+      "domain": "Switchgear & Wiring",
+      "origin": "UK",
+      "specialty": "High-grade UK-standard wiring accessories, sockets, and circuit protection.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "25386c7093f69d46"
+    },
+    {
+      "id": "b17",
+      "slug": "gira",
+      "name": "Gira",
+      "logo_path": "b17.svg",
+      "domain": "KNX & Smart Building",
+      "origin": "Germany",
+      "specialty": "System 55 switches, Gira X1/HomeServer KNX visualization, and door intercoms.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "ccb7c6b0e2bd9fbe"
+    },
+    {
+      "id": "b18",
+      "slug": "mdt-technologies",
+      "name": "MDT Technologies",
+      "logo_path": "b18.svg",
+      "domain": "KNX & Gateways",
+      "origin": "Germany",
+      "specialty": "High-density KNX switching/dimming actuators, glass push-buttons, and IP routers.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "9b4c2a1add3ecdcf"
+    },
+    {
+      "id": "b19",
+      "slug": "busch-jaeger",
+      "name": "Busch-Jaeger",
+      "logo_path": "b19.svg",
+      "domain": "KNX & Smart Building",
+      "origin": "Germany",
+      "specialty": "Architectural switch ranges, KNX Busch-priOn controllers, and room automation.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "009fc7be46f038d2"
+    },
+    {
+      "id": "b20",
+      "slug": "mean-well",
+      "name": "Mean Well",
+      "logo_path": "b20.svg",
+      "domain": "Power & Drives",
+      "origin": "Taiwan",
+      "specialty": "Industrial DIN-rail 24V/48V DC power supplies, KNX bus PSUs, and DALI LED drivers.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "130554e5c4b90ce6"
+    },
+    {
+      "id": "b21",
+      "slug": "phoenix-contact",
+      "name": "Phoenix Contact",
+      "logo_path": "b21.svg",
+      "domain": "Industrial & BMS",
+      "origin": "Germany",
+      "specialty": "PLCnext controllers, surge protection devices, managed switches, and terminal blocks.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "3711982bb751857b"
+    },
+    {
+      "id": "b22",
+      "slug": "eaton",
+      "name": "Eaton",
+      "logo_path": "b22.svg",
+      "domain": "Switchgear & Power",
+      "origin": "Ireland / USA",
+      "specialty": "xEffect MCBs/MCCBs, industrial push buttons, smart relays, and UPS systems.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "fc3d7d69ad0f61e0"
+    },
+    {
+      "id": "b23",
+      "slug": "beckhoff",
+      "name": "Beckhoff",
+      "logo_path": "b23.svg",
+      "domain": "Industrial & BMS",
+      "origin": "Germany",
+      "specialty": "PC-based TwinCAT controllers, EtherCAT I/O terminals, and building automation.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "1fbb061da6dd9e33"
+    },
+    {
+      "id": "b24",
+      "slug": "omron",
+      "name": "Omron",
+      "logo_path": "b24.svg",
+      "domain": "Industrial & BMS",
+      "origin": "Japan",
+      "specialty": "Industrial PLCs, photoelectric/proximity sensors, safety relays, and panel meters.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "3e01a3e97e427bd5"
+    },
+    {
+      "id": "b25",
+      "slug": "b-e-g-luxomat",
+      "name": "B.E.G. Luxomat",
+      "logo_path": "b25.svg",
+      "domain": "Sensors & Lighting",
+      "origin": "Germany",
+      "specialty": "DALI-2 & KNX occupancy detectors, high-bay warehouse sensors, and daylight control.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "e1087cc07dff4f3e"
+    },
+    {
+      "id": "b26",
+      "slug": "finder",
+      "name": "Finder",
+      "logo_path": "b26.svg",
+      "domain": "Switchgear & Power",
+      "origin": "Italy",
+      "specialty": "Modular relays, NFC astronomical timers, MID energy meters, and cabinet heaters.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "f6371e1470c654d0"
+    },
+    {
+      "id": "b27",
+      "slug": "loxone",
+      "name": "Loxone",
+      "logo_path": "b27.svg",
+      "domain": "KNX & Smart Building",
+      "origin": "Austria",
+      "specialty": "Miniserver building controllers, Tree/Air extensions, and multi-zone climate/audio.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "0109704a1ac017a7"
+    },
+    {
+      "id": "b28",
+      "slug": "somfy",
+      "name": "Somfy",
+      "logo_path": "b28.svg",
+      "domain": "Motion & Shading",
+      "origin": "France",
+      "specialty": "Motorized curtain, roller blind, and exterior louver automation with KNX/RS485.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "5f21a2a5f2020b50"
+    },
+    {
+      "id": "b29",
+      "slug": "honeywell",
+      "name": "Honeywell",
+      "logo_path": "b29.png",
+      "domain": "Industrial & BMS",
+      "origin": "USA",
+      "specialty": "Building management controllers, HVAC motorized valves, actuators, and field sensors.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "eb77ed62f1591e3e"
+    },
+    {
+      "id": "b30",
+      "slug": "johnson-controls",
+      "name": "Johnson Controls",
+      "logo_path": "b30.png",
+      "domain": "Industrial & BMS",
+      "origin": "Ireland / USA",
+      "specialty": "Metasys BMS field controllers, VAV box actuators, thermostats, and chiller telemetry.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "7a08013598013e56"
+    },
+    {
+      "id": "b31",
+      "slug": "danfoss",
+      "name": "Danfoss",
+      "logo_path": "b31.png",
+      "domain": "Industrial & BMS",
+      "origin": "Denmark",
+      "specialty": "VLT variable frequency drives, pressure transmitters, and hydronic HVAC control valves.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "61712ca469658be3"
+    },
+    {
+      "id": "b32",
+      "slug": "belimo",
+      "name": "Belimo",
+      "logo_path": "b32.png",
+      "domain": "Motion & Shading",
+      "origin": "Switzerland",
+      "specialty": "HVAC damper actuators, pressure-independent control valves, and BACnet/Modbus flow meters.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "fd93699ad53bc6a6"
+    },
+    {
+      "id": "b33",
+      "slug": "mitsubishi-electric",
+      "name": "Mitsubishi Electric",
+      "logo_path": "b33.png",
+      "domain": "Industrial & BMS",
+      "origin": "Japan",
+      "specialty": "MELSEC iQ-R/FX PLCs, GOT HMIs, servo drives, and industrial molded-case switchgear.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "7631cbc48f7cc816"
+    },
+    {
+      "id": "b34",
+      "slug": "rockwell-automation",
+      "name": "Rockwell Automation",
+      "logo_path": "b34.png",
+      "domain": "Industrial & BMS",
+      "origin": "USA",
+      "specialty": "Allen-Bradley CompactLogix/ControlLogix PLCs, PowerFlex VFDs, and safety controllers.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "0fb4f05371fd3159"
+    },
+    {
+      "id": "b35",
+      "slug": "rittal",
+      "name": "Rittal",
+      "logo_path": "b35.png",
+      "domain": "Installation Systems",
+      "origin": "Germany",
+      "specialty": "IP66 industrial enclosures, VX25 panel cabinets, rack cooling units, and busbar distributions.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "16d90f88029647ac"
+    },
+    {
+      "id": "b36",
+      "slug": "weidmuller",
+      "name": "Weidmüller",
+      "logo_path": "b36.png",
+      "domain": "Installation Systems",
+      "origin": "Germany",
+      "specialty": "Klippon Connect terminal blocks, managed industrial Ethernet switches, and DIN power supplies.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "0130fccd208a65b7"
+    },
+    {
+      "id": "b37",
+      "slug": "tridonic",
+      "name": "Tridonic",
+      "logo_path": "b37.svg",
+      "domain": "Sensors & Lighting",
+      "origin": "Austria",
+      "specialty": "DALI-2 LED drivers, sceneCOM lighting controllers, emergency converters, and wireless modules.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "447fad165026f9d4"
+    },
+    {
+      "id": "b38",
+      "slug": "osram",
+      "name": "OSRAM",
+      "logo_path": "b38.png",
+      "domain": "Sensors & Lighting",
+      "origin": "Germany",
+      "specialty": "OPTOTRONIC DALI-2 and 0-10V constant-current/voltage LED drivers and lighting management units.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "8109197cd67ee1db"
+    },
+    {
+      "id": "b39",
+      "slug": "chint",
+      "name": "Chint",
+      "logo_path": "b39.png",
+      "domain": "Switchgear & Power",
+      "origin": "China",
+      "specialty": "DIN-rail MCBs, NXM molded-case circuit breakers, AC contactors, and digital panel meters.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "eb08b648198e6de1"
+    },
+    {
+      "id": "b40",
+      "slug": "dehn",
+      "name": "DEHN",
+      "logo_path": "b40.svg",
+      "domain": "Switchgear & Power",
+      "origin": "Germany",
+      "specialty": "Type 1+2+3 DEHNventil/DEHNguard lightning arresters and KNX/PoE data-line surge protection.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "e9c396ec1d957b70"
+    },
+    {
+      "id": "b41",
+      "slug": "eelectron",
+      "name": "Eelectron",
+      "logo_path": "b41.svg",
+      "domain": "KNX & Smart Building",
+      "origin": "Italy",
+      "specialty": "Architectural Italian KNX glass keypads, hospitality GRMS interfaces, and DIN multifunction actuators.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "b8f3ef6e31070db5"
+    },
+    {
+      "id": "b42",
+      "slug": "lutron",
+      "name": "Lutron",
+      "logo_path": "b42.svg",
+      "domain": "Sensors & Lighting",
+      "origin": "USA",
+      "specialty": "Architectural dimming processors, luxury keypads, DALI/0-10V interfaces, and motorized shades.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "c3619244ba530881"
+    },
+    {
+      "id": "b43",
+      "slug": "cisco",
+      "name": "Cisco",
+      "logo_path": "b43.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "Catalyst managed switches, ISR enterprise routers, Wi-Fi access points, and Meraki cloud hardware.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "2fe1516f837e69bc"
+    },
+    {
+      "id": "b44",
+      "slug": "hpe-aruba",
+      "name": "HPE Aruba",
+      "logo_path": "b44.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "Aruba CX campus/core PoE+ switches, Wi-Fi 6E/7 access points, and SD-Branch gateways.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "cfd2bf8c3535b50a"
+    },
+    {
+      "id": "b45",
+      "slug": "ubiquiti",
+      "name": "Ubiquiti",
+      "logo_path": "b45.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "UniFi managed Layer-2/3 PoE switches, security gateways, Wi-Fi APs, and fiber distribution hardware.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "8fca5469ae76a664"
+    },
+    {
+      "id": "b46",
+      "slug": "mikrotik",
+      "name": "MikroTik",
+      "logo_path": "b46.png",
+      "domain": "IT & Networking",
+      "origin": "Latvia",
+      "specialty": "Cloud Core Routers (CCR), CRS managed SFP+ switches, and industrial DIN-rail LTE/RouterBOARDs.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "064af3ff328baffc"
+    },
+    {
+      "id": "b47",
+      "slug": "fortinet",
+      "name": "Fortinet",
+      "logo_path": "b47.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "FortiGate next-generation firewalls, FortiSwitch PoE access switches, and rugged OT/BMS appliances.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "d544c95f4d03d92c"
+    },
+    {
+      "id": "b48",
+      "slug": "dell-technologies",
+      "name": "Dell Technologies",
+      "logo_path": "b48.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "PowerEdge rack/tower servers, PowerSwitch data-center switching, storage arrays, and workstations.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "04941aff3f1d55bd"
+    },
+    {
+      "id": "b49",
+      "slug": "hpe",
+      "name": "HPE",
+      "logo_path": "b49.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "ProLiant Gen10/Gen11 enterprise servers, MSA SAN storage, smart array controllers, and server spares.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "5bd211b1a190bce4"
+    },
+    {
+      "id": "b50",
+      "slug": "lenovo",
+      "name": "Lenovo",
+      "logo_path": "b50.png",
+      "domain": "IT & Networking",
+      "origin": "Hong Kong / USA",
+      "specialty": "ThinkSystem enterprise servers, ThinkStation CAD/BIM workstations, and commercial endpoints.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "2176731cfdb9619e"
+    },
+    {
+      "id": "b51",
+      "slug": "synology",
+      "name": "Synology",
+      "logo_path": "b51.png",
+      "domain": "IT & Networking",
+      "origin": "Taiwan",
+      "specialty": "RackStation & DiskStation NAS appliances, backup servers, and enterprise surveillance NVRs.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "36cb719ed8206dac"
+    },
+    {
+      "id": "b52",
+      "slug": "apc-by-schneider-electric",
+      "name": "APC by Schneider Electric",
+      "logo_path": "b52.png",
+      "domain": "IT & Networking",
+      "origin": "USA / France",
+      "specialty": "Smart-UPS online rackmount power backup, metered rack PDUs, and NetShelter server enclosures.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "d46ab2e0f230158e"
+    },
+    {
+      "id": "b53",
+      "slug": "vertiv",
+      "name": "Vertiv",
+      "logo_path": "b53.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "Liebert online double-conversion UPS systems, precision rack cooling, and intelligent PDUs.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "25824952fcfa0795"
+    },
+    {
+      "id": "b54",
+      "slug": "hikvision",
+      "name": "Hikvision",
+      "logo_path": "b54.png",
+      "domain": "IT & Networking",
+      "origin": "China",
+      "specialty": "Enterprise IP surveillance cameras, NVR storage servers, ANPR systems, and biometric access terminals.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "ec8cb1bfbb4f3480"
+    },
+    {
+      "id": "b55",
+      "slug": "axis-communications",
+      "name": "Axis Communications",
+      "logo_path": "b55.png",
+      "domain": "IT & Networking",
+      "origin": "Sweden",
+      "specialty": "Network IP cameras, thermal perimeter analytics, PTZ domes, and SIP access/intercom units.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "c685b8e504a3c310"
+    },
+    {
+      "id": "b56",
+      "slug": "tp-link-omada",
+      "name": "TP-Link Omada",
+      "logo_path": "b56.png",
+      "domain": "IT & Networking",
+      "origin": "Singapore",
+      "specialty": "Omada JetStream managed PoE+ switches, multi-gigabit fiber uplinks, and commercial Wi-Fi APs.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "f6193afd0ba4fd44"
+    },
+    {
+      "id": "b57",
+      "slug": "juniper-networks",
+      "name": "Juniper Networks",
+      "logo_path": "b57.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "EX Series campus switches, SRX branch firewalls, and QFX high-density data-center fabrics.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "01147d0952a15ccb"
+    },
+    {
+      "id": "b58",
+      "slug": "netgear",
+      "name": "Netgear",
+      "logo_path": "b58.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "AV Line and ProSAFE managed PoE+ switches engineered for IP-AV, BMS, and high-throughput VLANs.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "e7e6c4ce2c1e6e81"
+    },
+    {
+      "id": "b59",
+      "slug": "panduit",
+      "name": "Panduit",
+      "logo_path": "b59.png",
+      "domain": "IT & Networking",
+      "origin": "USA",
+      "specialty": "Cat6A/Cat6 structured copper & fiber optic cabling, patch panels, and server rack management.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "fe504b0d0348d41f"
+    },
+    {
+      "id": "b60",
+      "slug": "teltonika",
+      "name": "Teltonika",
+      "logo_path": "b60.png",
+      "domain": "IT & Networking",
+      "origin": "Lithuania",
+      "specialty": "Industrial DIN-rail 4G/5G cellular routers, Modbus/MQTT telemetry gateways, and PoE switches.",
+      "relationship_type": "supplier",
+      "indexable": true,
+      "content_hash": "476f920c382cd8b2"
+    }
+  ]
+}

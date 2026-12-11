@@ -5,6 +5,12 @@ import path from "node:path";
 
 import { LANGUAGES, TRANSLATIONS } from "../src/data/translations.js";
 import { STATIC_BRANDS, STATIC_PRODUCTS, resolveBrandLogo, resolveProductImg } from "../src/catalog.js";
+import { buildProductSchema, resolveSingleManufacturerName, safeJsonLdSerialize } from "../src/seo/core/schema.js";
+import { buildRouteMetadata } from "../src/seo/core/metadata.js";
+import { validateSeoPagePayload } from "../src/seo/core/contentValidator.js";
+import { CATEGORY_TAXONOMY } from "../src/seo/config/taxonomy.config.js";
+import { INDUSTRY_PAGES, SOLUTION_PAGES, SOURCING_PAGES } from "../src/seo/data/pillars.js";
+import { KNOWLEDGE_ARTICLES } from "../src/seo/data/knowledge.js";
 
 function flattenKeys(obj, prefix = "") {
   const out = [];
@@ -35,13 +41,17 @@ test("all 6 languages have complete translation key parity and keep ltr layout d
 test("all 118 products and 28 brands have unique IDs and valid public images", () => {
   assert.ok(STATIC_PRODUCTS.length >= 118);
   const pIds = new Set();
+  const pImgs = new Set();
   for (const p of STATIC_PRODUCTS) {
     assert.ok(p.static_id, `missing static_id for ${p.name}`);
     assert.ok(!pIds.has(p.static_id), `duplicate static_id ${p.static_id}`);
     pIds.add(p.static_id);
+    assert.ok(p.image_path && !pImgs.has(p.image_path), `duplicate or empty image_path ${p.image_path} for ${p.static_id}`);
+    pImgs.add(p.image_path);
     const rel = resolveProductImg(p.image_path).replace(/^\//, "");
     assert.ok(fs.existsSync(path.join("public", rel)), `missing product image public/${rel} for ${p.static_id}`);
   }
+  assert.equal(pImgs.size, STATIC_PRODUCTS.length);
 
   assert.ok(STATIC_BRANDS.length >= 28);
   const bIds = new Set();
@@ -80,3 +90,112 @@ test("PHP security regressions remain closed", () => {
   assert.ok(!dashPhp.includes("addslashes("), "unsafe inline JS addslashes found in admin/dashboard.php");
   assert.match(dashPhp, /data-description/);
 });
+
+test("front UI copy contains zero long em-dash characters", () => {
+  const walk = (dir) => {
+    const out = [];
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) out.push(...walk(full));
+      else if (/\.(js|jsx|html)$/.test(ent.name)) out.push(full);
+    }
+    return out;
+  };
+  const uiFiles = ["index.html", ...walk("src")];
+  for (const file of uiFiles) {
+    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const t = lines[i].trim();
+      if (t.startsWith("//") || t.startsWith("/*") || t.startsWith("*")) continue;
+      assert.ok(!lines[i].includes("\u2014"), `em-dash found in ${file}:${i + 1}`);
+    }
+  }
+});
+
+test("catch-all 404 route renders localized NotFoundPage with noindex", () => {
+  const appSource = fs.readFileSync("src/App.jsx", "utf8");
+  assert.match(appSource, /<Route\s+path="\*"\s+element=\{<NotFoundPage\s*\/>\}\s*\/>/);
+  assert.ok(!appSource.includes("<Navigate"), "App.jsx should not redirect 404 routes to home");
+
+  const notFoundSource = fs.readFileSync("src/pages/NotFoundPage.jsx", "utf8");
+  assert.match(notFoundSource, /<SeoHead[\s\S]*\bnoindex\b/);
+  assert.match(notFoundSource, /<h1\b/);
+});
+
+test("Product schema avoids fake Offer, unverified MPN, and composite Brand", () => {
+  const familyItem = STATIC_PRODUCTS.find((p) => p.static_id === "s1");
+  assert.equal(resolveSingleManufacturerName(familyItem), null);
+  const famSchema = buildProductSchema(familyItem, "/product/s1", "https://plumsnpearls.com/prd/switches_sockets.jpg");
+  assert.equal(famSchema.brand, undefined, "Multi-brand sourcing family must not emit composite @type Brand");
+  assert.equal(famSchema.offers, undefined, "Quote-only family must not emit Offer without verified price");
+  assert.equal(famSchema.mpn, undefined, "Internal PNP code must not impersonate OEM MPN");
+
+  const singleItem = STATIC_PRODUCTS.find((p) => p.static_id === "s21");
+  assert.equal(resolveSingleManufacturerName(singleItem), "JUNG");
+  const singleSchema = buildProductSchema(singleItem, "/product/s21", "https://plumsnpearls.com/prd/switches_sockets.jpg");
+  assert.deepEqual(singleSchema.brand, { "@type": "Brand", name: "JUNG" });
+  assert.equal(singleSchema.offers, undefined, "Quote-only product must omit Offer when price is absent");
+
+  const pricedDbItem = {
+    id: 500,
+    name: "Verified Test PLC",
+    category: "Control",
+    manufacturer_name: "Siemens",
+    manufacturer_part_number: "6ES7214-1AG40-0XB0",
+    quote_only: 0,
+    price: 1450,
+    currency: "AED",
+    availability_status: "in_stock",
+    description: "Verified priced unit.",
+  };
+  const pricedSchema = buildProductSchema(pricedDbItem, "/product/500", "https://plumsnpearls.com/prd/plc_knx_bus.jpg");
+  assert.equal(pricedSchema.mpn, "6ES7214-1AG40-0XB0");
+  assert.equal(pricedSchema.offers["@type"], "Offer");
+  assert.equal(pricedSchema.offers.price, "1450.00");
+  assert.equal(pricedSchema.offers.availability, "https://schema.org/InStock");
+});
+
+test("Multilingual metadata, JSON-LD XSS escaping, and robots.txt crawler protections hold", () => {
+  const arMeta = buildRouteMetadata({
+    title: "كتالوج الأجهزة | بلومز آند بيرلز",
+    description: "توريد مكونات أتمتة المباني والمعدات الكهربائية من دبي في الإمارات والخليج.",
+    basePath: "/products",
+    lang: "ar",
+  });
+  assert.equal(arMeta.canonicalUrl, "https://plumsnpearls.com/ar/products");
+  assert.equal(arMeta.ogLocale, "ar_AE");
+  assert.ok(arMeta.alternates.some((a) => a.hreflang === "en" && a.href === "https://plumsnpearls.com/products"));
+  assert.ok(arMeta.alternates.some((a) => a.hreflang === "ar" && a.href === "https://plumsnpearls.com/ar/products"));
+  assert.ok(arMeta.alternates.some((a) => a.hreflang === "x-default" && a.href === "https://plumsnpearls.com/products"));
+
+  const escaped = safeJsonLdSerialize({ test: "</script><script>alert(1)</script>" });
+  assert.ok(!escaped.includes("</script>"));
+
+  const claimCheck = validateSeoPagePayload({
+    title: "Valid Sample Title For Automation Supplier",
+    description: "Authorised wording must not include fabricated claims anywhere inside metadata.",
+    canonicalUrl: "https://plumsnpearls.com/brands/abb",
+    bodyText: "ABB Official Partner supplying hardware in Dubai",
+  });
+  assert.equal(claimCheck.ok, false);
+
+  const robots = fs.readFileSync("public/robots.txt", "utf8");
+  for (const bot of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot"]) {
+    const match = robots.match(new RegExp(`User-agent:\\s*${bot}[\\s\\S]*?(?=User-agent:|$)`, "i"))?.[0] || "";
+    assert.ok(match.includes("Disallow: /admin/"), `${bot} block missing /admin/ disallow`);
+    assert.ok(match.includes("Disallow: /api/"), `${bot} block missing /api/ disallow`);
+  }
+});
+
+test("Taxonomy, pillar hubs, knowledge articles, and JSON manifests remain synchronized", () => {
+  const manifest = JSON.parse(fs.readFileSync("public/catalog.manifest.json", "utf8"));
+  const seoCfg = JSON.parse(fs.readFileSync("public/seo.config.json", "utf8"));
+  assert.equal(manifest.products.length, STATIC_PRODUCTS.length);
+  assert.equal(manifest.brands.length, STATIC_BRANDS.length);
+  assert.equal(seoCfg.categories.length, CATEGORY_TAXONOMY.length);
+  assert.equal(seoCfg.industries.length, INDUSTRY_PAGES.length);
+  assert.equal(seoCfg.solutions.length, SOLUTION_PAGES.length);
+  assert.equal(seoCfg.sourcing.length, SOURCING_PAGES.length);
+  assert.equal(seoCfg.knowledge.length, KNOWLEDGE_ARTICLES.length);
+});
+

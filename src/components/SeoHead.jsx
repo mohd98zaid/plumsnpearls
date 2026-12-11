@@ -1,15 +1,7 @@
 import { useEffect } from "react";
-
-const SITE_URL = "https://plumsnpearls.com";
-const DEFAULT_IMAGE = `${SITE_URL}/img/hero_automation.jpg`;
-const DEFAULT_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
-
-function toAbsoluteUrl(pathOrUrl = "/") {
-  if (!pathOrUrl) return SITE_URL + "/";
-  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
-  const normalized = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
-  return `${SITE_URL}${normalized}`;
-}
+import { buildRouteMetadata } from "../seo/core/metadata.js";
+import { safeJsonLdSerialize } from "../seo/core/schema.js";
+import { buildAlternates } from "../seo/core/canonical.js";
 
 function upsertMeta(attr, key, value) {
   if (!value) return;
@@ -41,45 +33,63 @@ export default function SeoHead({
   title,
   description,
   path = "/",
+  lang = "en",
   keywords,
   image,
   type = "website",
   noindex = false,
+  hasArabicTranslation = true,
   jsonLd = null,
 }) {
-  const canonicalUrl = toAbsoluteUrl(path);
-  const absImage =
-    image && /^(\/(?:img|assets|prd)\/|https?:\/\/)/i.test(image)
-      ? toAbsoluteUrl(image)
-      : DEFAULT_IMAGE;
-  const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd) : "";
+  const meta = buildRouteMetadata({
+    title,
+    description,
+    basePath: path,
+    lang,
+    image,
+    type,
+    noindex,
+    hasArabicTranslation,
+    jsonLd,
+  });
+
+  const serializedJsonLd = safeJsonLdSerialize(meta.jsonLd);
+  const alternatesKey = JSON.stringify(meta.alternates);
 
   useEffect(() => {
-    if (title) {
-      document.title = title;
-      upsertMeta("property", "og:title", title);
-      upsertMeta("name", "twitter:title", title);
+    if (meta.title) {
+      document.title = meta.title;
+      upsertMeta("property", "og:title", meta.title);
+      upsertMeta("name", "twitter:title", meta.title);
     }
 
-    if (description) {
-      upsertMeta("name", "description", description);
-      upsertMeta("property", "og:description", description);
-      upsertMeta("name", "twitter:description", description);
+    if (meta.description) {
+      upsertMeta("name", "description", meta.description);
+      upsertMeta("property", "og:description", meta.description);
+      upsertMeta("name", "twitter:description", meta.description);
     }
 
     if (keywords) {
       upsertMeta("name", "keywords", keywords);
     }
 
-    upsertMeta("name", "robots", noindex ? "noindex, follow" : DEFAULT_ROBOTS);
-    upsertMeta("property", "og:type", type);
-    upsertMeta("property", "og:url", canonicalUrl);
-    upsertMeta("property", "og:image", absImage);
-    upsertMeta("name", "twitter:image", absImage);
+    upsertMeta("name", "robots", meta.robots);
+    upsertMeta("property", "og:type", meta.ogType);
+    upsertMeta("property", "og:locale", meta.ogLocale);
+    upsertMeta("property", "og:url", meta.canonicalUrl);
+    upsertMeta("property", "og:image", meta.image);
+    upsertMeta("name", "twitter:image", meta.image);
 
-    upsertLink("canonical", canonicalUrl);
-    upsertLink("alternate", canonicalUrl, "hreflang", "en");
-    upsertLink("alternate", canonicalUrl, "hreflang", "x-default");
+    upsertLink("canonical", meta.canonicalUrl);
+
+    // Clear stale hreflang links before writing accurate route alternates
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
+    if (!noindex) {
+      const alts = buildAlternates(meta.basePath, hasArabicTranslation);
+      for (const alt of alts) {
+        upsertLink("alternate", alt.href, "hreflang", alt.hreflang);
+      }
+    }
 
     let scriptEl = document.head.querySelector('script[data-seo-route="1"]');
     if (serializedJsonLd) {
@@ -93,7 +103,21 @@ export default function SeoHead({
     } else if (scriptEl) {
       scriptEl.remove();
     }
-  }, [title, description, keywords, type, noindex, canonicalUrl, absImage, serializedJsonLd]);
+  }, [
+    meta.title,
+    meta.description,
+    meta.robots,
+    meta.ogType,
+    meta.ogLocale,
+    meta.canonicalUrl,
+    meta.image,
+    meta.basePath,
+    keywords,
+    noindex,
+    hasArabicTranslation,
+    alternatesKey,
+    serializedJsonLd,
+  ]);
 
   return null;
 }

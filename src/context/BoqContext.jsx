@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { trackSeoEvent } from "../seo/core/analytics.js";
 
 const BoqContext = createContext(null);
 const STORAGE_KEY = "pnp_boq_items_v1";
@@ -26,6 +27,7 @@ export function BoqProvider({ children }) {
 
   const addItem = (entry) => {
     const key = entry.key || entry.id || entry.static_id || entry.name;
+    trackSeoEvent("add_to_boq", { itemKey: String(key), category: entry.category || "custom" });
     setItems((prev) => {
       const idx = prev.findIndex((i) => i.key === key);
       if (idx >= 0) {
@@ -54,6 +56,7 @@ export function BoqProvider({ children }) {
   };
 
   const removeItem = (key) => {
+    trackSeoEvent("remove_from_boq", { itemKey: String(key) });
     setItems((prev) => prev.filter((i) => i.key !== key));
   };
 

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { SiteLayout } from "./components/Layout.jsx";
 import { BoqProvider } from "./context/BoqContext.jsx";
 import { LanguageProvider } from "./context/LanguageContext.jsx";
@@ -11,6 +11,18 @@ const AboutPage = lazy(() =>
 const BrandsPage = lazy(() =>
   import("./pages/BrandsPage.jsx").then((m) => ({ default: m.BrandsPage }))
 );
+const BrandDetailPage = lazy(() =>
+  import("./pages/BrandDetailPage.jsx").then((m) => ({ default: m.BrandDetailPage }))
+);
+const CategoryDetailPage = lazy(() =>
+  import("./pages/CategoryDetailPage.jsx").then((m) => ({ default: m.CategoryDetailPage }))
+);
+const TopicLandingPage = lazy(() =>
+  import("./pages/TopicLandingPage.jsx").then((m) => ({ default: m.TopicLandingPage }))
+);
+const KnowledgePage = lazy(() =>
+  import("./pages/KnowledgePage.jsx").then((m) => ({ default: m.KnowledgePage }))
+);
 const ContactPage = lazy(() =>
   import("./pages/ContactPage.jsx").then((m) => ({ default: m.ContactPage }))
 );
@@ -19,6 +31,9 @@ const ProductsPage = lazy(() =>
 );
 const ProductDetailPage = lazy(() =>
   import("./pages/ProductDetailPage.jsx").then((m) => ({ default: m.ProductDetailPage }))
+);
+const NotFoundPage = lazy(() =>
+  import("./pages/NotFoundPage.jsx").then((m) => ({ default: m.NotFoundPage }))
 );
 
 function RouteFallback() {
@@ -29,6 +44,27 @@ function RouteFallback() {
   );
 }
 
+const ROUTE_DEFS = [
+  ["/", <HomePage />],
+  ["/about", <AboutPage />],
+  ["/brands", <BrandsPage />],
+  ["/brands/:slug", <BrandDetailPage />],
+  ["/categories", <CategoryDetailPage />],
+  ["/categories/:slug", <CategoryDetailPage />],
+  ["/products", <ProductsPage />],
+  ["/product", <ProductDetailPage />],
+  ["/product/:id", <ProductDetailPage />],
+  ["/industries", <TopicLandingPage group="industries" />],
+  ["/industries/:slug", <TopicLandingPage group="industries" />],
+  ["/solutions", <TopicLandingPage group="solutions" />],
+  ["/solutions/:slug", <TopicLandingPage group="solutions" />],
+  ["/sourcing", <TopicLandingPage group="sourcing" />],
+  ["/sourcing/:slug", <TopicLandingPage group="sourcing" />],
+  ["/knowledge", <KnowledgePage />],
+  ["/knowledge/:slug", <KnowledgePage />],
+  ["/contact", <ContactPage />],
+];
+
 export function App() {
   return (
     <BrowserRouter>
@@ -37,14 +73,16 @@ export function App() {
           <SiteLayout>
             <Suspense fallback={<RouteFallback />}>
               <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/brands" element={<BrandsPage />} />
-                <Route path="/products" element={<ProductsPage />} />
-                <Route path="/product" element={<ProductDetailPage />} />
-                <Route path="/product/:id" element={<ProductDetailPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
+                {ROUTE_DEFS.map(([path, element]) => (
+                  <React.Fragment key={path}>
+                    <Route path={path} element={element} />
+                    <Route
+                      path={path === "/" ? "/ar" : `/ar${path}`}
+                      element={element}
+                    />
+                  </React.Fragment>
+                ))}
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </SiteLayout>

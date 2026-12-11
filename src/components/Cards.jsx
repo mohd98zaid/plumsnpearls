@@ -2,13 +2,17 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check, Eye, Plus } from "lucide-react";
 import { CONTACT, resolveBrandLogo, resolveProductImg } from "../catalog.js";
+import { buildLocalizedPath } from "../seo/config/languages.config.js";
+import { slugify } from "../seo/config/site.config.js";
+import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 
 export function ProductCard({ product, compact = false, mobileRow = false }) {
   const { items, addItem, setQuickViewProduct } = useBoq();
-  const { t, tCat } = useLang();
-  const id = encodeURIComponent(product.id || product.static_id || "");
+  const { t, tCat, lang } = useLang();
+  const lp = (p) => buildLocalizedPath(p, lang === "ar" ? "ar" : "en");
+  const id = encodeURIComponent(product.static_id || product.id || "");
   const key = product.id || product.static_id || product.name;
   const inBoq = items.some((i) => i.key === key);
 
@@ -29,7 +33,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
       >
         <img
           src={resolveProductImg(product.image_path)}
-          alt={`${product.name} — ${product.brandRefs || "Plums and Pearls"}`}
+          alt={`${product.name} · ${product.brandRefs || "Plums and Pearls"}`}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           width={480}
           height={330}
@@ -63,7 +67,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
         </div>
 
         <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#16121d] sm:text-[15px]">
-          <Link to={`/product/${id}`} className="transition hover:text-[#5b1d48]">
+          <Link to={lp(`/product/${id}`)} className="transition hover:text-[#5b1d48]">
             {product.name}
           </Link>
         </h3>
@@ -74,7 +78,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
 
         <div className="mt-auto flex items-center gap-1.5 pt-1.5 sm:gap-2 sm:pt-3">
           <Link
-            to={`/product/${id}`}
+            to={lp(`/product/${id}`)}
             className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#16121d] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#5b1d48] sm:px-3.5 sm:py-2 sm:text-xs"
           >
             <span className="truncate">{t("catalog.viewDetails")}</span>
@@ -132,9 +136,12 @@ export function BrandVisual({ brand }) {
 }
 
 export function BrandTileCompact({ brand }) {
+  const { lang } = useLang();
+  const brandSlug = brand.slug || slugify(brand.name);
+  const to = buildLocalizedPath(`/brands/${brandSlug}`, lang === "ar" ? "ar" : "en");
   return (
     <Link
-      to={`/brands?q=${encodeURIComponent(brand.name)}`}
+      to={to}
       className="group flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-stone-200/80 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5b1d48]/30 hover:shadow-[0_14px_30px_rgba(24,14,32,0.06)]"
     >
       <div className="flex h-14 items-center justify-center rounded-xl bg-white p-1.5">
@@ -154,7 +161,9 @@ export function BrandTileCompact({ brand }) {
 
 export function BrandDirectoryCard({ brand }) {
   const { addItem, setDrawerOpen } = useBoq();
-  const { t, tDomain } = useLang();
+  const { t, tDomain, lang } = useLang();
+  const brandSlug = brand.slug || slugify(brand.name);
+  const brandHref = buildLocalizedPath(`/brands/${brandSlug}`, lang === "ar" ? "ar" : "en");
 
   const handleQuoteBrand = () => {
     addItem({
@@ -167,9 +176,12 @@ export function BrandDirectoryCard({ brand }) {
 
   return (
     <article className="flex flex-col gap-5 rounded-3xl border border-stone-200/80 bg-white p-6 transition hover:border-[#5b1d48]/30 hover:shadow-[0_18px_36px_rgba(24,14,32,0.06)] sm:flex-row sm:items-center">
-      <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-white p-3 sm:w-36">
+      <Link
+        to={brandHref}
+        className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-white p-3 sm:w-36"
+      >
         <BrandVisual brand={brand} />
-      </div>
+      </Link>
       <div className="min-w-0 flex-1">
         <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5b1d48]">
@@ -181,15 +193,26 @@ export function BrandDirectoryCard({ brand }) {
             </span>
           )}
         </div>
-        <h3 className="text-lg font-bold text-[#16121d]">{brand.name}</h3>
+        <h3 className="text-lg font-bold text-[#16121d]">
+          <Link to={brandHref} className="hover:text-[#5b1d48]">
+            {brand.name}
+          </Link>
+        </h3>
         <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
           {brand.specialty}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link
+            to={brandHref}
+            className="inline-flex items-center gap-1 rounded-full bg-[#16121d] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#5b1d48]"
+          >
+            View {brand.name} Lines
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
           <button
             type="button"
             onClick={handleQuoteBrand}
-            className="inline-flex items-center gap-1 rounded-full bg-[#16121d] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#5b1d48]"
+            className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#16121d] transition hover:border-[#5b1d48]"
           >
             <Plus className="h-3.5 w-3.5" />
             {t("brands.addToBoq")}
@@ -200,6 +223,7 @@ export function BrandDirectoryCard({ brand }) {
             )}`}
             target="_blank"
             rel="noopener"
+            onClick={() => trackSeoEvent("click_whatsapp", { brand: brand.name })}
             className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b1d48] hover:underline"
           >
             {t("brands.whatsappDesk")}

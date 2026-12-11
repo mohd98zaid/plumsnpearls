@@ -26,6 +26,8 @@ import {
   STATIC_PRODUCTS,
   resolveProductImg,
 } from "../catalog.js";
+import { buildLocalizedPath, stripLangPrefix } from "../seo/config/languages.config.js";
+import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 
@@ -122,7 +124,7 @@ function BoqDrawer() {
   const buildSummary = () => {
     const list = items.length
       ? items
-          .map((i, idx) => `${idx + 1}. ${i.name} (${i.subtitle}) — Qty: ${i.qty}`)
+          .map((i, idx) => `${idx + 1}. ${i.name} (${i.subtitle}) | Qty: ${i.qty}`)
           .join("\n")
       : "General Automation / IT Quote Inquiry";
     return [
@@ -143,6 +145,8 @@ function BoqDrawer() {
       return;
     }
     setError("");
+    trackSeoEvent("submit_rfq", { channel: "boq_whatsapp", count: totalCount });
+    trackSeoEvent("click_whatsapp", { source: "boq_drawer" });
     window.open(
       `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
         `Hello Plums & Pearls,\n${buildSummary()}`
@@ -158,6 +162,8 @@ function BoqDrawer() {
       return;
     }
     setError("");
+    trackSeoEvent("submit_rfq", { channel: "boq_email", count: totalCount });
+    trackSeoEvent("click_email", { source: "boq_drawer" });
     const subject = `BOQ Quote Request (${totalCount || 1} items) - ${company.trim() || name.trim()}`;
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
       subject
@@ -394,9 +400,11 @@ function QuickViewModal() {
 
 function QuickSearchModal() {
   const { searchOpen, setSearchOpen } = useBoq();
-  const { t, tDomain } = useLang();
+  const { t, tDomain, lang } = useLang();
   const [q, setQ] = useState("");
   const navigate = useNavigate();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -435,7 +443,8 @@ function QuickSearchModal() {
 
   const go = (path) => {
     setSearchOpen(false);
-    navigate(path);
+    if (term) trackSeoEvent("search_catalog", { queryLength: term.length });
+    navigate(lp(path));
   };
 
   return (
@@ -501,7 +510,7 @@ function QuickSearchModal() {
                 <button
                   key={b.id}
                   type="button"
-                  onClick={() => go(`/brands?q=${encodeURIComponent(b.name)}`)}
+                  onClick={() => go(`/brands/${b.slug}`)}
                   className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-stone-100"
                 >
                   <span className="font-semibold text-[#16121d]">{b.name}</span>
@@ -518,14 +527,16 @@ function QuickSearchModal() {
 
 export function SiteLayout({ children }) {
   const { totalCount, setDrawerOpen, setSearchOpen } = useBoq();
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const isProductsGroup = pathname.startsWith("/product");
+  const isProductsGroup = stripLangPrefix(pathname).basePath.startsWith("/product");
 
   return (
     <div className="min-h-screen bg-[#faf9f6] text-[#16121d]">
@@ -560,7 +571,7 @@ export function SiteLayout({ children }) {
                 return (
                   <li key={item.to}>
                     <NavLink
-                      to={item.to}
+                      to={lp(item.to)}
                       end={item.end}
                       className={({ isActive }) =>
                         `block whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
@@ -645,22 +656,25 @@ export function SiteLayout({ children }) {
             <div>
               <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.explore")}</h4>
               <ul className="space-y-2.5 text-xs">
-                <li><Link to="/" className="hover:text-white">{t("nav.home")}</Link></li>
-                <li><Link to="/about" className="hover:text-white">{t("nav.about")}</Link></li>
-                <li><Link to="/brands" className="hover:text-white">{t("nav.brands")} (28+)</Link></li>
-                <li><Link to="/products" className="hover:text-white">{t("nav.products")} ({STATIC_PRODUCTS.length}+)</Link></li>
-                <li><Link to="/contact" className="hover:text-white">{t("nav.contact")}</Link></li>
+                <li><Link to={lp("/")} className="hover:text-white">{t("nav.home")}</Link></li>
+                <li><Link to={lp("/about")} className="hover:text-white">{t("nav.about")}</Link></li>
+                <li><Link to={lp("/brands")} className="hover:text-white">{t("nav.brands")} ({STATIC_BRANDS.length}+)</Link></li>
+                <li><Link to={lp("/products")} className="hover:text-white">{t("nav.products")} ({STATIC_PRODUCTS.length}+)</Link></li>
+                <li><Link to={lp("/sourcing")} className="hover:text-white">{effectiveLang === "ar" ? "المنتجات حسب الطلب" : "Products on Request"}</Link></li>
+                <li><Link to={lp("/knowledge")} className="hover:text-white">{effectiveLang === "ar" ? "مركز المعرفة" : "Knowledge Center"}</Link></li>
+                <li><Link to={lp("/contact")} className="hover:text-white">{t("nav.contact")}</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.categories")}</h4>
               <ul className="space-y-2.5 text-xs">
-                <li><Link to="/products?category=Automation" className="hover:text-white">{t("footer.catAutomation")}</Link></li>
-                <li><Link to="/products?category=Control" className="hover:text-white">{t("footer.catControl")}</Link></li>
-                <li><Link to="/products?category=Motion" className="hover:text-white">{t("footer.catMotion")}</Link></li>
-                <li><Link to="/products?category=Switchgear" className="hover:text-white">{t("footer.catSwitchgear")}</Link></li>
-                <li><Link to="/products?category=Power" className="hover:text-white">{t("footer.catPower")}</Link></li>
+                <li><Link to={lp("/categories/knx-automation")} className="hover:text-white">{t("footer.catAutomation")}</Link></li>
+                <li><Link to={lp("/categories/industrial-plc")} className="hover:text-white">{t("footer.catControl")}</Link></li>
+                <li><Link to={lp("/categories/knx-actuators")} className="hover:text-white">{t("footer.catMotion")}</Link></li>
+                <li><Link to={lp("/categories/switchgear")} className="hover:text-white">{t("footer.catSwitchgear")}</Link></li>
+                <li><Link to={lp("/categories/din-rail-power-supplies")} className="hover:text-white">{t("footer.catPower")}</Link></li>
+                <li><Link to={lp("/categories")} className="text-amber-300 hover:text-white">{effectiveLang === "ar" ? "جميع الفئات" : "All Categories"}</Link></li>
               </ul>
             </div>
 
@@ -706,7 +720,7 @@ export function SiteLayout({ children }) {
             return (
               <NavLink
                 key={item.to}
-                to={item.to}
+                to={lp(item.to)}
                 end={item.end}
                 className={({ isActive }) => {
                   const active = isActive || forceProductsActive;

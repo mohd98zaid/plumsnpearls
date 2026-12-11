@@ -2,26 +2,29 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { RfqSection } from "../components/RfqSection.jsx";
 import SeoHead from "../components/SeoHead.jsx";
+import { buildLocalizedPath } from "../seo/config/languages.config.js";
 import { useLang } from "../context/LanguageContext.jsx";
 
 export function ContactPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const contactJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "ContactPage",
-        "@id": "https://plumsnpearls.com/contact#webpage",
-        url: "https://plumsnpearls.com/contact",
-        name: "Contact & RFQ | Plums and Pearls FZE LLC — Dubai, UAE",
+        "@id": `https://plumsnpearls.com${lp("/contact")}#webpage`,
+        url: `https://plumsnpearls.com${lp("/contact")}`,
+        name: "Contact & RFQ | Plums and Pearls FZE LLC · Dubai, UAE",
         isPartOf: { "@id": "https://plumsnpearls.com/#website" },
         mainEntity: { "@id": "https://plumsnpearls.com/#localbusiness" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://plumsnpearls.com/" },
-          { "@type": "ListItem", position: 2, name: "Contact & RFQ", item: "https://plumsnpearls.com/contact" },
+          { "@type": "ListItem", position: 1, name: "Home", item: `https://plumsnpearls.com${lp("/")}` },
+          { "@type": "ListItem", position: 2, name: "Contact & RFQ", item: `https://plumsnpearls.com${lp("/contact")}` },
         ],
       },
     ],
@@ -30,9 +33,14 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact & RFQ | Plums & Pearls FZE LLC — Deira, Dubai"
+        title={
+          effectiveLang === "ar"
+            ? "التواصل وطلب عروض الأسعار | بلومز آند بيرلز دبي"
+            : "Contact & RFQ | Plums & Pearls FZE LLC · Deira, Dubai"
+        }
         description="Contact Plums and Pearls FZE LLC in Deira, Dubai (+971 55 865 2898) for KNX automation, switchgear, PLC and IT BOQ quotes across UAE and GCC."
         path="/contact"
+        lang={effectiveLang}
         jsonLd={contactJsonLd}
       />
       <section className="bg-arch-grid border-b border-stone-200/80 py-14 sm:py-18">

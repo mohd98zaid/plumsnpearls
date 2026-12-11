@@ -9,7 +9,7 @@
     RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
     RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
 
-    # Legacy .html redirects to clean extensionless URLs (THE_REQUEST prevents internal rewrite loop)
+    # Legacy .html redirects to clean extensionless URLs (THE_REQUEST prevents loop)
     RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
     RewriteRule ^index\.html$ / [R=301,L]
     RewriteRule ^about\.html$ /about [R=301,L]
@@ -17,26 +17,39 @@
     RewriteRule ^products\.html$ /products [R=301,L]
     RewriteRule ^contact\.html$ /contact [R=301,L]
 
-    # Legacy product.html?id=X -> /product/X
+    # Legacy product query URLs -> canonical /product/ID (301 single-hop)
     RewriteCond %{QUERY_STRING} (?:^|&)id=([^&]+) [NC]
-    RewriteRule ^product\.html$ /product/%1? [R=301,L]
+    RewriteRule ^product(?:\.html)?$ /product/%1? [R=301,L]
     RewriteRule ^product\.html$ /products? [R=301,L]
 
-    # Remove trailing slash from non-directory routes to keep canonical URLs clean
+    # Remove trailing slash from non-directory routes
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} ^(.+)/$
     RewriteRule ^ %1 [R=301,L]
+
+    # Protect internal storage, migrations, scripts, and direct seo PHP includes
+    RewriteRule ^(storage|db|scripts|docs)(/|$) - [F,L]
+    RewriteRule ^api/services/ - [F,L]
+
+    # Dynamic SEO endpoints
+    RewriteRule ^robots\.txt$ /seo/robots.php [L]
+    RewriteRule ^llms\.txt$ /seo/llms.php [L]
+    RewriteRule ^sitemap\.xml$ /seo/sitemap.php?part=index [L]
+    RewriteRule ^sitemaps/([a-z0-9_-]+)\.xml$ /seo/sitemap.php?part=$1 [L,QSA]
+
+    # Homepage renders through SSR controller so DB stats & dynamic metadata apply immediately
+    RewriteRule ^$ /seo/render.php [L,QSA]
 
     # Serve existing files/folders and PHP backend/admin directly
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
-    RewriteCond %{REQUEST_URI} ^/(api|admin|bnd|prd|img|assets)/
+    RewriteCond %{REQUEST_URI} ^/(api|admin|bnd|prd|img|assets|seo)/
     RewriteRule ^ - [L]
 
-    # Route all other clean URLs (/about, /brands, /products, /product/s1, /contact) to React SPA
-    RewriteRule ^ /index.html [L]
+    # Route all other clean URLs & unmatched paths through PHP SSR controller (true 200 / 404 / 410)
+    RewriteRule ^ /seo/render.php [L,QSA]
 </IfModule>
 
 # Security Headers

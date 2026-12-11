@@ -3,6 +3,8 @@
 // and provides rich static catalog & SEO-ready data everywhere.
 
 import { ALL_STATIC_PRODUCTS } from "./data/products100.js";
+import { slugify } from "./seo/config/site.config.js";
+import { resolveSingleManufacturerName } from "./seo/core/schema.js";
 
 export const CONTACT = {
   company: "Plums and Pearls FZE LLC",
@@ -15,9 +17,51 @@ export const CONTACT = {
   mapsUrl: "https://maps.google.com/?q=Eternity+Hub+Business+Centre+Deira+Dubai",
 };
 
-export const STATIC_PRODUCTS = ALL_STATIC_PRODUCTS;
+export function enrichProduct(p, idx = 0) {
+  const match = ALL_STATIC_PRODUCTS.find(
+    (s) =>
+      (p.static_id && s.static_id === p.static_id) ||
+      s.name.toLowerCase() === String(p.name || "").toLowerCase()
+  );
+  const base = { ...(match || {}), ...p };
+  const stableId = base.static_id || (base.id !== undefined && base.id !== null ? String(base.id) : "");
+  const canonicalSlug = base.slug || slugify(base.name || stableId || `item-${idx + 1}`);
+  const manufacturerName = resolveSingleManufacturerName(base);
+  const productType =
+    base.product_type ||
+    (manufacturerName ? "oem_product" : "component_family");
 
-export const STATIC_BRANDS = [
+  return {
+    ...base,
+    slug: canonicalSlug,
+    product_type: productType,
+    manufacturer_name: manufacturerName,
+    code: base.code || base.sku || match?.code || `PNP-CAT-${String(idx + 1).padStart(2, "0")}`,
+    brandRefs: base.brandRefs || match?.brandRefs || "Multi-Brand OEM Sourcing",
+    protocols: base.protocols || match?.protocols || "OEM Spec · Industrial Grade",
+    specs: Array.isArray(base.specs)
+      ? base.specs
+      : typeof base.specifications === "string" && base.specifications.trim()
+        ? base.specifications.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+        : match?.specs || [
+            "Genuine OEM hardware sourcing via Dubai trade desk",
+            "UAE & MENA commercial procurement support",
+            "Available for project BOQ & RFQ pricing",
+          ],
+    applications: Array.isArray(base.applications)
+      ? base.applications
+      : typeof base.applications === "string" && base.applications.trim()
+        ? base.applications.split(",").map((s) => s.trim()).filter(Boolean)
+        : match?.applications || ["Commercial", "Residential", "Industrial"],
+    leadTime: base.lead_time || base.leadTime || match?.leadTime || "Available on Request · Dubai RFQ",
+    quote_only: base.quote_only === undefined ? true : Boolean(Number(base.quote_only)),
+    availability_status: base.availability_status || null,
+  };
+}
+
+export const STATIC_PRODUCTS = ALL_STATIC_PRODUCTS.map((p, idx) => enrichProduct(p, idx));
+
+const RAW_STATIC_BRANDS = [
   {
     id: "b1",
     name: "Weinzierl",
@@ -266,7 +310,286 @@ export const STATIC_BRANDS = [
     origin: "France",
     specialty: "Motorized curtain, roller blind, and exterior louver automation with KNX/RS485.",
   },
+  {
+    id: "b29",
+    name: "Honeywell",
+    logo_path: "b29.png",
+    domain: "Industrial & BMS",
+    origin: "USA",
+    specialty: "Building management controllers, HVAC motorized valves, actuators, and field sensors.",
+  },
+  {
+    id: "b30",
+    name: "Johnson Controls",
+    logo_path: "b30.png",
+    domain: "Industrial & BMS",
+    origin: "Ireland / USA",
+    specialty: "Metasys BMS field controllers, VAV box actuators, thermostats, and chiller telemetry.",
+  },
+  {
+    id: "b31",
+    name: "Danfoss",
+    logo_path: "b31.png",
+    domain: "Industrial & BMS",
+    origin: "Denmark",
+    specialty: "VLT variable frequency drives, pressure transmitters, and hydronic HVAC control valves.",
+  },
+  {
+    id: "b32",
+    name: "Belimo",
+    logo_path: "b32.png",
+    domain: "Motion & Shading",
+    origin: "Switzerland",
+    specialty: "HVAC damper actuators, pressure-independent control valves, and BACnet/Modbus flow meters.",
+  },
+  {
+    id: "b33",
+    name: "Mitsubishi Electric",
+    logo_path: "b33.png",
+    domain: "Industrial & BMS",
+    origin: "Japan",
+    specialty: "MELSEC iQ-R/FX PLCs, GOT HMIs, servo drives, and industrial molded-case switchgear.",
+  },
+  {
+    id: "b34",
+    name: "Rockwell Automation",
+    logo_path: "b34.png",
+    domain: "Industrial & BMS",
+    origin: "USA",
+    specialty: "Allen-Bradley CompactLogix/ControlLogix PLCs, PowerFlex VFDs, and safety controllers.",
+  },
+  {
+    id: "b35",
+    name: "Rittal",
+    logo_path: "b35.png",
+    domain: "Installation Systems",
+    origin: "Germany",
+    specialty: "IP66 industrial enclosures, VX25 panel cabinets, rack cooling units, and busbar distributions.",
+  },
+  {
+    id: "b36",
+    name: "Weidmüller",
+    logo_path: "b36.png",
+    domain: "Installation Systems",
+    origin: "Germany",
+    specialty: "Klippon Connect terminal blocks, managed industrial Ethernet switches, and DIN power supplies.",
+  },
+  {
+    id: "b37",
+    name: "Tridonic",
+    logo_path: "b37.svg",
+    domain: "Sensors & Lighting",
+    origin: "Austria",
+    specialty: "DALI-2 LED drivers, sceneCOM lighting controllers, emergency converters, and wireless modules.",
+  },
+  {
+    id: "b38",
+    name: "OSRAM",
+    logo_path: "b38.png",
+    domain: "Sensors & Lighting",
+    origin: "Germany",
+    specialty: "OPTOTRONIC DALI-2 and 0-10V constant-current/voltage LED drivers and lighting management units.",
+  },
+  {
+    id: "b39",
+    name: "Chint",
+    logo_path: "b39.png",
+    domain: "Switchgear & Power",
+    origin: "China",
+    specialty: "DIN-rail MCBs, NXM molded-case circuit breakers, AC contactors, and digital panel meters.",
+  },
+  {
+    id: "b40",
+    name: "DEHN",
+    logo_path: "b40.svg",
+    domain: "Switchgear & Power",
+    origin: "Germany",
+    specialty: "Type 1+2+3 DEHNventil/DEHNguard lightning arresters and KNX/PoE data-line surge protection.",
+  },
+  {
+    id: "b41",
+    name: "Eelectron",
+    logo_path: "b41.svg",
+    domain: "KNX & Smart Building",
+    origin: "Italy",
+    specialty: "Architectural Italian KNX glass keypads, hospitality GRMS interfaces, and DIN multifunction actuators.",
+  },
+  {
+    id: "b42",
+    name: "Lutron",
+    logo_path: "b42.svg",
+    domain: "Sensors & Lighting",
+    origin: "USA",
+    specialty: "Architectural dimming processors, luxury keypads, DALI/0-10V interfaces, and motorized shades.",
+  },
+  {
+    id: "b43",
+    name: "Cisco",
+    logo_path: "b43.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "Catalyst managed switches, ISR enterprise routers, Wi-Fi access points, and Meraki cloud hardware.",
+  },
+  {
+    id: "b44",
+    name: "HPE Aruba",
+    logo_path: "b44.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "Aruba CX campus/core PoE+ switches, Wi-Fi 6E/7 access points, and SD-Branch gateways.",
+  },
+  {
+    id: "b45",
+    name: "Ubiquiti",
+    logo_path: "b45.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "UniFi managed Layer-2/3 PoE switches, security gateways, Wi-Fi APs, and fiber distribution hardware.",
+  },
+  {
+    id: "b46",
+    name: "MikroTik",
+    logo_path: "b46.png",
+    domain: "IT & Networking",
+    origin: "Latvia",
+    specialty: "Cloud Core Routers (CCR), CRS managed SFP+ switches, and industrial DIN-rail LTE/RouterBOARDs.",
+  },
+  {
+    id: "b47",
+    name: "Fortinet",
+    logo_path: "b47.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "FortiGate next-generation firewalls, FortiSwitch PoE access switches, and rugged OT/BMS appliances.",
+  },
+  {
+    id: "b48",
+    name: "Dell Technologies",
+    logo_path: "b48.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "PowerEdge rack/tower servers, PowerSwitch data-center switching, storage arrays, and workstations.",
+  },
+  {
+    id: "b49",
+    name: "HPE",
+    logo_path: "b49.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "ProLiant Gen10/Gen11 enterprise servers, MSA SAN storage, smart array controllers, and server spares.",
+  },
+  {
+    id: "b50",
+    name: "Lenovo",
+    logo_path: "b50.png",
+    domain: "IT & Networking",
+    origin: "Hong Kong / USA",
+    specialty: "ThinkSystem enterprise servers, ThinkStation CAD/BIM workstations, and commercial endpoints.",
+  },
+  {
+    id: "b51",
+    name: "Synology",
+    logo_path: "b51.png",
+    domain: "IT & Networking",
+    origin: "Taiwan",
+    specialty: "RackStation & DiskStation NAS appliances, backup servers, and enterprise surveillance NVRs.",
+  },
+  {
+    id: "b52",
+    name: "APC by Schneider Electric",
+    logo_path: "b52.png",
+    domain: "IT & Networking",
+    origin: "USA / France",
+    specialty: "Smart-UPS online rackmount power backup, metered rack PDUs, and NetShelter server enclosures.",
+  },
+  {
+    id: "b53",
+    name: "Vertiv",
+    logo_path: "b53.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "Liebert online double-conversion UPS systems, precision rack cooling, and intelligent PDUs.",
+  },
+  {
+    id: "b54",
+    name: "Hikvision",
+    logo_path: "b54.png",
+    domain: "IT & Networking",
+    origin: "China",
+    specialty: "Enterprise IP surveillance cameras, NVR storage servers, ANPR systems, and biometric access terminals.",
+  },
+  {
+    id: "b55",
+    name: "Axis Communications",
+    logo_path: "b55.png",
+    domain: "IT & Networking",
+    origin: "Sweden",
+    specialty: "Network IP cameras, thermal perimeter analytics, PTZ domes, and SIP access/intercom units.",
+  },
+  {
+    id: "b56",
+    name: "TP-Link Omada",
+    logo_path: "b56.png",
+    domain: "IT & Networking",
+    origin: "Singapore",
+    specialty: "Omada JetStream managed PoE+ switches, multi-gigabit fiber uplinks, and commercial Wi-Fi APs.",
+  },
+  {
+    id: "b57",
+    name: "Juniper Networks",
+    logo_path: "b57.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "EX Series campus switches, SRX branch firewalls, and QFX high-density data-center fabrics.",
+  },
+  {
+    id: "b58",
+    name: "Netgear",
+    logo_path: "b58.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "AV Line and ProSAFE managed PoE+ switches engineered for IP-AV, BMS, and high-throughput VLANs.",
+  },
+  {
+    id: "b59",
+    name: "Panduit",
+    logo_path: "b59.png",
+    domain: "IT & Networking",
+    origin: "USA",
+    specialty: "Cat6A/Cat6 structured copper & fiber optic cabling, patch panels, and server rack management.",
+  },
+  {
+    id: "b60",
+    name: "Teltonika",
+    logo_path: "b60.png",
+    domain: "IT & Networking",
+    origin: "Lithuania",
+    specialty: "Industrial DIN-rail 4G/5G cellular routers, Modbus/MQTT telemetry gateways, and PoE switches.",
+  },
 ];
+
+export const STATIC_BRANDS = RAW_STATIC_BRANDS.map((b) => ({
+  ...b,
+  slug: slugify(b.name),
+  relationship_type: "supplier",
+}));
+
+export function resolveBrandBySlug(slugOrName) {
+  const clean = String(slugOrName || "").trim().toLowerCase();
+  return STATIC_BRANDS.find(
+    (b) => b.slug === clean || b.name.toLowerCase() === clean || String(b.id) === clean
+  ) || null;
+}
+
+export function resolveProductByIdOrSlug(list, idOrSlug) {
+  const clean = String(idOrSlug || "").trim().toLowerCase();
+  return (list || STATIC_PRODUCTS).find(
+    (p) =>
+      String(p.static_id || "").toLowerCase() === clean ||
+      String(p.id || "").toLowerCase() === clean ||
+      String(p.slug || "").toLowerCase() === clean
+  ) || null;
+}
 
 export const SECTOR_ARCHITECTURE = {
   residential: {
@@ -334,88 +657,143 @@ export function resolveBrandLogo(logoPath) {
   return logoPath.includes("/") ? `/${logoPath}` : `/bnd/${logoPath}`;
 }
 
-function enrichProduct(p, idx) {
-  const match = STATIC_PRODUCTS.find(
-    (s) =>
-      s.static_id === p.static_id ||
-      s.name.toLowerCase() === String(p.name || "").toLowerCase()
-  );
-  return {
-    ...(match || {}),
-    ...p,
-    code: p.code || match?.code || `PNP-CAT-${String(idx + 1).padStart(2, "0")}`,
-    brandRefs: p.brandRefs || match?.brandRefs || "Global Tier-1 OEMs",
-    protocols: p.protocols || match?.protocols || "OEM Spec · Industrial Grade",
-    specs: p.specs || match?.specs || [
-      "Genuine OEM manufacturer warranty",
-      "UAE & MENA technical support",
-      "Available for project BOQ pricing",
-    ],
-    applications: p.applications || match?.applications || [
-      "Commercial",
-      "Residential",
-      "Industrial",
-    ],
-    leadTime: p.leadTime || match?.leadTime || "Available on Request",
-  };
+let phpApiStatus = null; // null = unknown, true = active PHP/MySQL, false = static build host
+
+function isJsonResponse(res) {
+  return Boolean(res && (res.headers.get("content-type") || "").toLowerCase().includes("application/json"));
 }
 
 export async function fetchProducts() {
+  if (phpApiStatus === false) {
+    return STATIC_PRODUCTS;
+  }
   try {
+    const unifiedRes = await fetch("/api/catalog.php?type=products", {
+      headers: { Accept: "application/json" },
+    }).catch(() => null);
+
+    if (unifiedRes && unifiedRes.ok && isJsonResponse(unifiedRes)) {
+      phpApiStatus = true;
+      const payload = await unifiedRes.json();
+      if (payload && Array.isArray(payload.products)) {
+        return payload.products.map(enrichProduct);
+      }
+    }
+
+    if (unifiedRes && !isJsonResponse(unifiedRes)) {
+      phpApiStatus = false;
+      return STATIC_PRODUCTS;
+    }
+
     const res = await fetch("/api/products.php", {
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok || !isJsonResponse(res)) {
+      phpApiStatus = false;
+      return STATIC_PRODUCTS;
+    }
+    phpApiStatus = true;
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
-      return STATIC_PRODUCTS.map(enrichProduct);
+      return STATIC_PRODUCTS;
     }
     const merged = [...data];
     for (const sp of STATIC_PRODUCTS) {
       const exists = merged.some(
-        (m) => String(m.name || "").toLowerCase() === sp.name.toLowerCase()
+        (m) =>
+          (m.static_id && m.static_id === sp.static_id) ||
+          String(m.name || "").toLowerCase() === sp.name.toLowerCase()
       );
       if (!exists) merged.push(sp);
     }
     return merged.map(enrichProduct);
   } catch {
-    return STATIC_PRODUCTS.map(enrichProduct);
+    return STATIC_PRODUCTS;
   }
 }
 
-export async function fetchProductById(id) {
-  const cleanId = String(id || "").trim();
+export async function fetchProductById(idOrSlug) {
+  const cleanId = String(idOrSlug || "").trim();
   if (!cleanId) return null;
 
-  // Static IDs (e.g. "s11") live locally; only query MySQL for numeric DB IDs
-  if (/^\d+$/.test(cleanId)) {
+  if (phpApiStatus !== false) {
     try {
-      const res = await fetch(`/api/products.php?id=${encodeURIComponent(cleanId)}`, {
-        headers: { Accept: "application/json" },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && !data.error && data.name) {
-          return enrichProduct(data, 0);
+      const unifiedRes = await fetch(
+        `/api/catalog.php?type=product&id=${encodeURIComponent(cleanId)}`,
+        { headers: { Accept: "application/json" } }
+      ).catch(() => null);
+      if (unifiedRes && isJsonResponse(unifiedRes)) {
+        phpApiStatus = true;
+        if (unifiedRes.status === 404 || unifiedRes.status === 410) {
+          return null;
         }
+        if (unifiedRes.ok) {
+          const data = await unifiedRes.json();
+          if (data && data.product && data.product.name) {
+            return enrichProduct(data.product, 0);
+          }
+        }
+      } else if (unifiedRes && !isJsonResponse(unifiedRes)) {
+        phpApiStatus = false;
       }
     } catch {
-      // Fall back to static list
+      // Fall back gracefully when offline / static preview
+    }
+
+    if (phpApiStatus !== false && /^\d+$/.test(cleanId)) {
+      try {
+        const res = await fetch(`/api/products.php?id=${encodeURIComponent(cleanId)}`, {
+          headers: { Accept: "application/json" },
+        });
+        if (res.ok && isJsonResponse(res)) {
+          phpApiStatus = true;
+          const data = await res.json();
+          if (data && !data.error && data.name) {
+            return enrichProduct(data, 0);
+          }
+        }
+      } catch {
+        // Fall back to static list
+      }
     }
   }
 
-  const fallback = STATIC_PRODUCTS.find(
-    (p) => p.static_id === cleanId || String(p.id) === cleanId
-  );
-  return fallback ? enrichProduct(fallback, 0) : null;
+  return resolveProductByIdOrSlug(STATIC_PRODUCTS, cleanId);
 }
 
 export async function fetchBrands() {
+  if (phpApiStatus === false) {
+    return STATIC_BRANDS;
+  }
   try {
+    const unifiedRes = await fetch("/api/catalog.php?type=brands", {
+      headers: { Accept: "application/json" },
+    }).catch(() => null);
+    if (unifiedRes && unifiedRes.ok && isJsonResponse(unifiedRes)) {
+      phpApiStatus = true;
+      const payload = await unifiedRes.json();
+      if (payload && Array.isArray(payload.brands)) {
+        return payload.brands.map((b) => ({
+          ...b,
+          slug: b.slug || slugify(b.name),
+          relationship_type: b.relationship_type || "supplier",
+        }));
+      }
+    }
+
+    if (unifiedRes && !isJsonResponse(unifiedRes)) {
+      phpApiStatus = false;
+      return STATIC_BRANDS;
+    }
+
     const res = await fetch("/api/brands.php", {
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok || !isJsonResponse(res)) {
+      phpApiStatus = false;
+      return STATIC_BRANDS;
+    }
+    phpApiStatus = true;
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) {
       return STATIC_BRANDS;
@@ -433,6 +811,7 @@ export async function fetchBrands() {
           known?.specialty ||
           "Certified automation & electrical components supplied via Plums & Pearls Dubai.",
         ...b,
+        slug: b.slug || known?.slug || slugify(b.name),
       };
     });
     for (const sb of STATIC_BRANDS) {

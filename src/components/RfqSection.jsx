@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT } from "../catalog.js";
+import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useLang } from "../context/LanguageContext.jsx";
 
 export function RfqSection({ id = "contact", showMap = false }) {
@@ -33,6 +34,8 @@ export function RfqSection({ id = "contact", showMap = false }) {
 
   const dispatchWhatsApp = () => {
     if (!validate()) return;
+    trackSeoEvent("submit_rfq", { channel: "whatsapp", sector });
+    trackSeoEvent("click_whatsapp", { source: "rfq_form" });
     const lines = [
       "Hello Plums & Pearls Team,",
       `Name: ${name.trim()}`,
@@ -49,6 +52,8 @@ export function RfqSection({ id = "contact", showMap = false }) {
 
   const dispatchEmail = () => {
     if (!validate()) return;
+    trackSeoEvent("submit_rfq", { channel: "email", sector });
+    trackSeoEvent("click_email", { source: "rfq_form" });
     const subject = `RFQ Inquiry (${sector}) - ${company.trim() || name.trim()}`;
     const body = [
       `Name: ${name.trim()}`,
@@ -278,7 +283,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
         {showMap && (
           <div className="mt-10 overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-sm">
             <iframe
-              title="Plums and Pearls FZE LLC — Deira, Dubai Location Map"
+              title="Plums and Pearls FZE LLC · Deira, Dubai Location Map"
               src="https://maps.google.com/maps?q=Eternity%20Hub%20Business%20Centre%20Deira%20Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
               className="h-72 w-full border-0 sm:h-80"
               referrerPolicy="no-referrer-when-downgrade"

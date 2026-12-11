@@ -4,11 +4,14 @@ import { MessageCircle, Search } from "lucide-react";
 import { CONTACT, STATIC_BRANDS, fetchBrands } from "../catalog.js";
 import { BrandDirectoryCard } from "../components/Cards.jsx";
 import SeoHead from "../components/SeoHead.jsx";
+import { buildLocalizedPath } from "../seo/config/languages.config.js";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 
 export function BrandsPage() {
-  const { t, tDomain } = useLang();
+  const { t, tDomain, lang } = useLang();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const isMobile = useIsMobile();
   const [searchParams] = useSearchParams();
   const [brands, setBrands] = useState(STATIC_BRANDS);
@@ -47,16 +50,16 @@ export function BrandsPage() {
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": "https://plumsnpearls.com/brands#webpage",
-        url: "https://plumsnpearls.com/brands",
-        name: "28+ Global OEM Brand Partners | Plums and Pearls FZE LLC",
+        "@id": `https://plumsnpearls.com${lp("/brands")}#webpage`,
+        url: `https://plumsnpearls.com${lp("/brands")}`,
+        name: `${brands.length}+ Global OEM Brand Partners | Plums and Pearls FZE LLC`,
         isPartOf: { "@id": "https://plumsnpearls.com/#website" },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://plumsnpearls.com/" },
-          { "@type": "ListItem", position: 2, name: "Brands", item: "https://plumsnpearls.com/brands" },
+          { "@type": "ListItem", position: 1, name: "Home", item: `https://plumsnpearls.com${lp("/")}` },
+          { "@type": "ListItem", position: 2, name: "Brands", item: `https://plumsnpearls.com${lp("/brands")}` },
         ],
       },
     ],
@@ -65,15 +68,25 @@ export function BrandsPage() {
   return (
     <>
       <SeoHead
-        title="28+ Global OEM Automation & Switchgear Brands | Dubai"
-        description="Explore 28+ Tier-1 OEM brands supplied by Plums and Pearls Dubai: ABB, Siemens, Schneider Electric, JUNG, Zennio, Hager, STEINEL, WAGO & Mean Well."
+        title={
+          effectiveLang === "ar"
+            ? `${brands.length}+ علامة تجارية عالمية للأتمتة والكهرباء | بلومز آند بيرلز دبي`
+            : `${brands.length}+ Global OEM Automation & Switchgear Brands | Dubai`
+        }
+        description={
+          effectiveLang === "ar"
+            ? `استعرض ${brands.length}+ علامة تجارية عالمية للأتمتة والمفاتيح الذكية والقواطع الكهربائية المتوفرة عبر مكتب دبي.`
+            : `Explore ${brands.length}+ Tier-1 OEM brands supplied by Plums and Pearls Dubai: ABB, Siemens, Schneider Electric, JUNG, Zennio, Hager, STEINEL, WAGO & Mean Well.`
+        }
         path="/brands"
+        lang={effectiveLang}
+        noindex={Boolean(q)}
         jsonLd={brandsJsonLd}
       />
       <section className="bg-arch-grid border-b border-stone-200/80 py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-4 flex items-center gap-2 text-xs font-medium text-stone-500">
-            <Link to="/" className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
+            <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
             <span>/</span>
             <span className="font-semibold text-[#5b1d48]">{t("pages.brandsCrumb")}</span>
           </div>
@@ -120,19 +133,10 @@ export function BrandsPage() {
             </div>
           </div>
 
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-5">
             <p className="text-xs font-medium text-stone-500">
               {t("brands.showingCount", { shown: visibleBrands.length, filtered: filtered.length, total: brands.length })}
             </p>
-            {domain === "All" && !q && filtered.length > collapseLimit && (
-              <button
-                type="button"
-                onClick={() => setShowAll((v) => !v)}
-                className="text-xs font-semibold text-[#5b1d48] underline hover:text-[#16121d]"
-              >
-                {showAll ? t("pages.brandsCollapse") : t("pages.brandsShowAll", { count: filtered.length })}
-              </button>
-            )}
           </div>
 
           {visibleBrands.length ? (

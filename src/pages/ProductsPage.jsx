@@ -5,12 +5,17 @@ import { CONTACT, STATIC_BRANDS, STATIC_PRODUCTS, fetchProducts } from "../catal
 import { ProductCard } from "../components/Cards.jsx";
 import { OnRequestSection } from "../components/OnRequestSection.jsx";
 import SeoHead from "../components/SeoHead.jsx";
+import { buildLocalizedPath } from "../seo/config/languages.config.js";
+import { CATEGORY_TAXONOMY } from "../seo/config/taxonomy.config.js";
+import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useLang } from "../context/LanguageContext.jsx";
 
 const PAGE_SIZE = 24;
 
 export function ProductsPage() {
-  const { t, tCat } = useLang();
+  const { t, tCat, lang } = useLang();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState(STATIC_PRODUCTS);
   const [category, setCategory] = useState(() => searchParams.get("category") || "All");
@@ -65,18 +70,21 @@ export function ProductsPage() {
     window.scrollTo({ top: 180, behavior: "smooth" });
   };
 
+  const hasFacetFilter = activeCat !== "All" || brandFilter !== "All" || Boolean(q);
   const catalogTitle =
-    activeCat !== "All"
-      ? `${activeCat} Hardware Catalog | Plums & Pearls Dubai`
-      : "Automation, PLC & Switchgear Catalog (118+ SKUs) | Dubai";
+    effectiveLang === "ar"
+      ? `كتالوج معدات الأتمتة والكهرباء (${products.length}+ منتج) | بلومز آند بيرلز دبي`
+      : activeCat !== "All"
+        ? `${activeCat} Hardware Catalog | Plums & Pearls Dubai`
+        : `Automation, PLC & Switchgear Catalog (${products.length}+ Items) | Dubai`;
 
   const catalogJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": "https://plumsnpearls.com/products#webpage",
-        url: "https://plumsnpearls.com/products",
+        "@id": `https://plumsnpearls.com${lp("/products")}#webpage`,
+        url: `https://plumsnpearls.com${lp("/products")}`,
         name: catalogTitle,
         isPartOf: { "@id": "https://plumsnpearls.com/#website" },
         mainEntity: {
@@ -87,8 +95,8 @@ export function ProductsPage() {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://plumsnpearls.com/" },
-          { "@type": "ListItem", position: 2, name: "Products", item: "https://plumsnpearls.com/products" },
+          { "@type": "ListItem", position: 1, name: "Home", item: `https://plumsnpearls.com${lp("/")}` },
+          { "@type": "ListItem", position: 2, name: "Products", item: `https://plumsnpearls.com${lp("/products")}` },
         ],
       },
     ],
@@ -98,14 +106,16 @@ export function ProductsPage() {
     <>
       <SeoHead
         title={catalogTitle}
-        description="Search 118+ KNX automation modules, industrial PLCs, sensors, modular switchgear, DIN power supplies, and IT hardware on request in Dubai."
+        description={`Search ${products.length}+ KNX automation modules, industrial PLCs, sensors, modular switchgear, DIN power supplies, and IT hardware on request in Dubai.`}
         path="/products"
+        lang={effectiveLang}
+        noindex={hasFacetFilter}
         jsonLd={catalogJsonLd}
       />
       <section className="bg-arch-grid border-b border-stone-200/80 py-6 sm:py-9">
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-2 flex items-center gap-2 text-xs font-medium text-stone-500">
-            <Link to="/" className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
+            <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
             <span>/</span>
             <span className="font-semibold text-[#5b1d48]">{t("pages.productsCrumb")}</span>
           </div>
@@ -115,6 +125,17 @@ export function ProductsPage() {
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-stone-600 sm:text-sm">
             {t("pages.productsLead")}
           </p>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {CATEGORY_TAXONOMY.slice(0, 8).map((c) => (
+              <Link
+                key={c.slug}
+                to={lp(`/categories/${c.slug}`)}
+                className="rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#5b1d48] hover:border-[#5b1d48]"
+              >
+                {effectiveLang === "ar" ? c.arName || c.name : c.name}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

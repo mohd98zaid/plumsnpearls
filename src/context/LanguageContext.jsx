@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { LANGUAGES, TRANSLATIONS, interpolate } from "../data/translations.js";
+import { buildLocalizedPath, stripLangPrefix } from "../seo/config/languages.config.js";
 
 const LanguageContext = createContext(null);
 const STORAGE_KEY = "pnp_lang_v1";
@@ -9,8 +11,13 @@ function getByPath(obj, keys) {
 }
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const [lang, setLangState] = useState(() => {
     try {
+      const { lang: urlLang } = stripLangPrefix(window.location.pathname || "/");
+      if (urlLang === "ar") return "ar";
       const params = new URLSearchParams(window.location.search);
       const qLang = params.get("lang")?.trim().toLowerCase();
       if (qLang && LANGUAGES.some((l) => l.code === qLang)) return qLang;
@@ -21,6 +28,31 @@ export function LanguageProvider({ children }) {
     }
     return "en";
   });
+
+  // Sync URL language prefix (/ar/...) automatically on navigation
+  useEffect(() => {
+    const { lang: pathLang } = stripLangPrefix(location.pathname || "/");
+    if (pathLang === "ar" && lang !== "ar") {
+      setLangState("ar");
+    } else if (pathLang === "en" && lang === "ar") {
+      setLangState("en");
+    }
+  }, [location.pathname]);
+
+  const setLang = (nextCode) => {
+    if (!LANGUAGES.some((l) => l.code === nextCode)) return;
+    setLangState(nextCode);
+    const { basePath } = stripLangPrefix(location.pathname || "/");
+    if (nextCode === "ar") {
+      const target = buildLocalizedPath(basePath, "ar") + (location.search || "");
+      if (location.pathname + (location.search || "") !== target) {
+        navigate(target);
+      }
+    } else if ((location.pathname || "/").startsWith("/ar")) {
+      const target = buildLocalizedPath(basePath, "en") + (location.search || "");
+      navigate(target);
+    }
+  };
 
   const currentMeta = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
 

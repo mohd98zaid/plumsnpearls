@@ -28,6 +28,7 @@ import { BrandTileCompact, ProductCard } from "../components/Cards.jsx";
 import { OnRequestSection } from "../components/OnRequestSection.jsx";
 import { RfqSection } from "../components/RfqSection.jsx";
 import SeoHead from "../components/SeoHead.jsx";
+import { buildLocalizedPath } from "../seo/config/languages.config.js";
 import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
@@ -35,7 +36,7 @@ import { useIsMobile } from "../hooks/useIsMobile.js";
 const FAQS = [
   {
     q: "Do you supply complete KNX & DALI-2 building automation ecosystems?",
-    a: "Yes. We supply every core KNX and DALI-2 layer — including bus power supplies, IP Secure routers, dimming and switching actuators, glass touch screens, push-button sensors, True-Presence detectors, weather stations, and certified LSZH bus cables.",
+    a: "Yes. We supply every core KNX and DALI-2 layer, including bus power supplies, IP Secure routers, dimming and switching actuators, glass touch screens, push-button sensors, True-Presence detectors, weather stations, and certified LSZH bus cables.",
   },
   {
     q: "Can you source IT hardware, networking switches, or unlisted OEM parts?",
@@ -53,14 +54,15 @@ const FAQS = [
 
 export function HomePage() {
   const { setDrawerOpen } = useBoq();
-  const { t, tObj, tCat, tDomain } = useLang();
+  const { t, tObj, tCat, tDomain, lang } = useLang();
+  const effectiveLang = lang === "ar" ? "ar" : "en";
+  const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const isMobile = useIsMobile();
   const [sector, setSector] = useState("residential");
   const [products, setProducts] = useState(STATIC_PRODUCTS);
   const [brands, setBrands] = useState(STATIC_BRANDS);
   const [activeCat, setActiveCat] = useState("All");
   const [searchQ, setSearchQ] = useState("");
-  const [extraCount, setExtraCount] = useState(0);
   const [activeDomain, setActiveDomain] = useState("All");
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -87,8 +89,7 @@ export function HomePage() {
   });
 
   const baseProductLimit = isMobile ? 3 : 8;
-  const effectiveLimit = baseProductLimit + extraCount;
-  const visibleProducts = q ? filteredProducts.slice(0, isMobile ? 6 : 24) : filteredProducts.slice(0, effectiveLimit);
+  const visibleProducts = q ? filteredProducts.slice(0, isMobile ? 6 : 24) : filteredProducts.slice(0, baseProductLimit);
   const filteredBrands =
     activeDomain === "All" ? brands : brands.filter((b) => b.domain === activeDomain);
   const baseBrandCount = isMobile ? 3 : 8;
@@ -112,9 +113,18 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Plums & Pearls Dubai | KNX Automation, Switchgear & IT"
-        description="Dubai supplier of KNX building automation, industrial PLCs, modular switchgear, presence sensors, and IT hardware on request across UAE and MENA."
+        title={
+          effectiveLang === "ar"
+            ? "بلومز آند بيرلز دبي | أتمتة المباني KNX والقواطع وتقنية المعلومات"
+            : "Plums & Pearls Dubai | KNX Automation, Switchgear & IT"
+        }
+        description={
+          effectiveLang === "ar"
+            ? `مورد معتمد في دبي لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع الكهربائية، وأجهزة تقنية المعلومات حسب الطلب (${products.length}+ منتج، ${brands.length}+ علامة تجارية).`
+            : `Dubai supplier of ${products.length}+ KNX building automation, industrial PLC, modular switchgear, and sensor components across ${brands.length}+ global OEM brands plus IT hardware on request.`
+        }
         path="/"
+        lang={effectiveLang}
         jsonLd={homeJsonLd}
       />
       {/* 1. ARCHITECTURAL GALLERY HERO */}
@@ -162,7 +172,7 @@ export function HomePage() {
 
               <div className="mt-5 grid grid-cols-3 gap-3 border-t border-stone-200/90 pt-4 sm:mt-8 sm:gap-4 sm:pt-6">
                 <div>
-                  <div className="font-display text-xl font-bold text-[#16121d] sm:text-2xl">28+</div>
+                  <div className="font-display text-xl font-bold text-[#16121d] sm:text-2xl">{brands.length}+</div>
                   <div className="text-xs text-stone-500">{t("hero.statBrands")}</div>
                 </div>
                 <div>
@@ -203,7 +213,7 @@ export function HomePage() {
                       </p>
                     </div>
                     <Link
-                      to="/products"
+                      to={lp("/products")}
                       className="rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#16121d] transition hover:bg-amber-300"
                     >
                       {t("hero.bannerBtn")} &rarr;
@@ -370,7 +380,7 @@ export function HomePage() {
                     {t("sectors.dinDesc")}
                   </p>
                   <Link
-                    to="/products?category=Control"
+                    to={lp("/categories/industrial-plc")}
                     className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
                   >
                     {t("sectors.dinLink")} <ArrowRight className="h-3.5 w-3.5" />
@@ -399,7 +409,7 @@ export function HomePage() {
                     {t("sectors.swDesc")}
                   </p>
                   <Link
-                    to="/products?category=Switchgear"
+                    to={lp("/categories/switchgear")}
                     className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
                   >
                     {t("sectors.swLink")} <ArrowRight className="h-3.5 w-3.5" />
@@ -426,12 +436,6 @@ export function HomePage() {
                 {t("catalog.subtitle", { shown: visibleProducts.length, total: filteredProducts.length })}
               </p>
             </div>
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#faf9f6] px-4 py-2 text-xs font-bold text-[#16121d] transition hover:border-[#16121d]"
-            >
-              {t("catalog.fullCatalog", { count: products.length })} <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
 
           <div className="mb-5 flex flex-col gap-2.5 sm:mb-7 lg:flex-row lg:items-center lg:justify-between">
@@ -442,10 +446,7 @@ export function HomePage() {
                   type="button"
                   role="tab"
                   aria-selected={activeCat === cat}
-                  onClick={() => {
-                    setActiveCat(cat);
-                    setExtraCount(0);
-                  }}
+                  onClick={() => setActiveCat(cat)}
                   className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition sm:px-4 sm:py-1.5 ${
                     activeCat === cat
                       ? "bg-[#16121d] text-white"
@@ -475,18 +476,9 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-2.5 sm:mt-9 sm:gap-3">
-            {!q && effectiveLimit < filteredProducts.length && (
-              <button
-                type="button"
-                onClick={() => setExtraCount((v) => v + (isMobile ? 3 : 12))}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-bold text-[#16121d] transition hover:border-[#16121d] sm:px-6 sm:py-3"
-              >
-                {t("catalog.loadMore", { count: filteredProducts.length - effectiveLimit })}
-              </button>
-            )}
+          <div className="mt-6 flex justify-center sm:mt-9">
             <Link
-              to="/products"
+              to={lp("/products")}
               className="inline-flex items-center gap-2 rounded-full bg-[#5b1d48] px-6 py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#461537]"
             >
               {t("catalog.browseAll", { count: products.length })} <ArrowRight className="h-3.5 w-3.5" />
@@ -513,12 +505,6 @@ export function HomePage() {
                 {t("brands.subtitle")}
               </p>
             </div>
-            <Link
-              to="/brands"
-              className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#faf9f6] px-4 py-2 text-xs font-bold text-[#16121d] transition hover:border-[#16121d]"
-            >
-              {t("brands.directoryBtn")} <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
 
           <div className="no-scrollbar mb-5 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0" role="tablist">
@@ -562,7 +548,7 @@ export function HomePage() {
               </button>
             )}
             <Link
-              to="/brands"
+              to={lp("/brands")}
               className="inline-flex items-center gap-2 rounded-full bg-[#16121d] px-6 py-3 text-xs font-bold text-white transition hover:bg-[#5b1d48]"
             >
               {t("brands.directoryBtn")} <ArrowRight className="h-3.5 w-3.5" />
@@ -598,7 +584,7 @@ export function HomePage() {
               </div>
 
               <Link
-                to="/about"
+                to={lp("/about")}
                 className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#16121d] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#5b1d48] sm:mt-7 sm:px-6 sm:py-3"
               >
                 {t("why.profileBtn")} <ArrowRight className="h-4 w-4" />
