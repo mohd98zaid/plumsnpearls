@@ -53,8 +53,8 @@ const FAQS = [
 ];
 
 export function HomePage() {
-  const { setDrawerOpen } = useBoq();
-  const { t, tObj, tCat, tDomain, lang } = useLang();
+  const { setDrawerOpen, requestProduct } = useBoq();
+  const { t, tObj, tCat, tDomain, tProductName, tProductDesc, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const isMobile = useIsMobile();
@@ -79,12 +79,16 @@ export function HomePage() {
   const q = searchQ.trim().toLowerCase();
   const filteredProducts = products.filter((p) => {
     const catOk = activeCat === "All" || p.category === activeCat;
+    const locName = tProductName(p).toLowerCase();
+    const locDesc = tProductDesc(p).toLowerCase();
     const textOk =
       !q ||
       p.name.toLowerCase().includes(q) ||
+      locName.includes(q) ||
       (p.brandRefs || "").toLowerCase().includes(q) ||
       (p.protocols || "").toLowerCase().includes(q) ||
-      (p.description || "").toLowerCase().includes(q);
+      (p.description || "").toLowerCase().includes(q) ||
+      locDesc.includes(q);
     return catOk && textOk;
   });
 
@@ -229,9 +233,9 @@ export function HomePage() {
       {/* 2. CLEAN OEM MARQUEE */}
       <div className="border-b border-stone-200/80 bg-white py-3.5 sm:py-5" aria-label="Featured OEM Partners">
         <div className="marquee-mask overflow-hidden">
-          <div className="animate-marquee flex w-max items-center gap-14">
+          <div className="animate-marquee flex w-max items-center gap-8 sm:gap-11">
             {[...marqueeBrands, ...marqueeBrands].map((b, i) => (
-              <span key={`${b.name}-${i}`} className="flex h-10 shrink-0 items-center justify-center">
+              <span key={`${b.name}-${i}`} className="flex h-10 shrink-0 items-center justify-center px-1">
                 <img
                   src={resolveBrandLogo(b.logo_path)}
                   alt={`${b.name} OEM automation partner logo`}
@@ -239,7 +243,7 @@ export function HomePage() {
                   height={36}
                   loading="eager"
                   decoding="async"
-                  className="h-auto max-h-9 w-auto max-w-[136px] object-contain opacity-85 transition hover:opacity-100"
+                  className="h-7 w-auto max-w-[124px] shrink-0 object-contain opacity-85 transition hover:opacity-100 sm:h-8"
                 />
               </span>
             ))}
@@ -248,18 +252,18 @@ export function HomePage() {
       </div>
 
       {/* 3. INTERACTIVE SECTOR ARCHITECTURE & BENTO SHOWCASE */}
-      <section id="solutions" className="py-9 sm:py-16">
+      <section id="solutions" className="py-6 sm:py-16">
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-9">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-2.5 sm:mb-9 sm:gap-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48] sm:text-xs">
                 {t("sectors.eyebrow")}
               </span>
-              <h2 className="mt-1.5 text-xl font-bold text-[#16121d] sm:mt-2 sm:text-4xl">
+              <h2 className="mt-1 text-lg font-bold text-[#16121d] sm:mt-2 sm:text-4xl">
                 {t("sectors.title")}
               </h2>
             </div>
-            <div className="inline-flex rounded-full border border-stone-200 bg-white p-1 shadow-sm" role="tablist">
+            <div className="inline-flex rounded-full border border-stone-200 bg-white p-0.5 shadow-sm sm:p-1" role="tablist">
               {[
                 { key: "residential", label: t("sectors.tabRes") },
                 { key: "commercial", label: t("sectors.tabCom") },
@@ -271,7 +275,7 @@ export function HomePage() {
                   role="tab"
                   aria-selected={sector === tItem.key}
                   onClick={() => setSector(tItem.key)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:px-4 sm:py-2 ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition sm:px-4 sm:py-2 sm:text-xs ${
                     sector === tItem.key
                       ? "bg-[#16121d] text-white"
                       : "text-stone-600 hover:text-[#16121d]"
@@ -283,14 +287,14 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-12">
+          <div className="grid gap-3 sm:gap-6 lg:grid-cols-12">
             {/* Active Sector Spotlight Card */}
             <div
               role="tabpanel"
-              className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm sm:rounded-3xl sm:p-7 lg:col-span-5"
+              className="flex min-w-0 flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-3.5 shadow-sm sm:rounded-3xl sm:p-7 lg:col-span-5"
             >
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#b9893e]">
+              <div className="min-w-0">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#b9893e] sm:text-[11px]">
                   {t(
                     sector === "commercial"
                       ? "sectors.comBadge"
@@ -299,7 +303,7 @@ export function HomePage() {
                         : "sectors.resBadge"
                   )}
                 </span>
-                <h3 className="mt-2 text-2xl font-bold text-[#16121d]">
+                <h3 className="mt-1 text-base font-bold text-[#16121d] sm:mt-2 sm:text-2xl">
                   {t(
                     sector === "commercial"
                       ? "sectors.comTitle"
@@ -308,7 +312,7 @@ export function HomePage() {
                         : "sectors.resTitle"
                   )}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                <p className="mt-1.5 text-xs leading-snug text-stone-600 sm:mt-3 sm:text-sm sm:leading-relaxed">
                   {t(
                     sector === "commercial"
                       ? "sectors.comSummary"
@@ -318,18 +322,18 @@ export function HomePage() {
                   )}
                 </p>
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="no-scrollbar mt-3 flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 sm:mt-5 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0">
                   {sectorData.standards.map((s) => (
                     <span
                       key={s}
-                      className="rounded-full bg-stone-100 px-3 py-1 font-mono text-[11px] font-semibold text-stone-700"
+                      className="shrink-0 whitespace-nowrap rounded-full bg-stone-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-stone-700 sm:px-3 sm:py-1 sm:text-[11px]"
                     >
                       {s}
                     </span>
                   ))}
                 </div>
 
-                <ul className="mt-6 space-y-2 border-t border-stone-100 pt-5 text-sm text-stone-700">
+                <ul className="mt-3 space-y-1 border-t border-stone-100 pt-3 text-xs text-stone-700 sm:mt-6 sm:space-y-2 sm:pt-5 sm:text-sm">
                   {(tObj(
                     sector === "commercial"
                       ? "sectors.comComponents"
@@ -337,30 +341,30 @@ export function HomePage() {
                         ? "sectors.indComponents"
                         : "sectors.resComponents"
                   ) || sectorData.components).map((c) => (
-                    <li key={c} className="flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#5b1d48]" />
+                    <li key={c} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5b1d48]" />
                       <span>{c}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-6 space-y-4 pt-4">
-                <div className="flex flex-wrap gap-1.5">
+              <div className="mt-3.5 min-w-0 space-y-2.5 border-t border-stone-100 pt-3 sm:mt-6 sm:space-y-4 sm:border-t-0 sm:pt-4">
+                <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                   {sectorData.brands.map((b) => {
                     const matchedBrand = resolveBrandBySlug(b);
                     return matchedBrand ? (
                       <Link
                         key={b}
                         to={lp(`/brands/${matchedBrand.slug}`)}
-                        className="rounded-full bg-[#5b1d48]/10 px-3 py-1 text-xs font-semibold text-[#5b1d48] transition hover:bg-[#5b1d48] hover:text-white"
+                        className="shrink-0 whitespace-nowrap rounded-full bg-[#5b1d48]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#5b1d48] transition hover:bg-[#5b1d48] hover:text-white sm:px-3 sm:py-1 sm:text-xs"
                       >
                         {b}
                       </Link>
                     ) : (
                       <span
                         key={b}
-                        className="rounded-full bg-[#5b1d48]/10 px-3 py-1 text-xs font-semibold text-[#5b1d48]"
+                        className="shrink-0 whitespace-nowrap rounded-full bg-[#5b1d48]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#5b1d48] sm:px-3 sm:py-1 sm:text-xs"
                       >
                         {b}
                       </span>
@@ -379,15 +383,15 @@ export function HomePage() {
             </div>
 
             {/* Hardware Photography Bento Cards (updates per selected sector tab) */}
-            <div className="grid gap-4 sm:gap-5 lg:col-span-7">
+            <div className="grid min-w-0 gap-2.5 sm:gap-5 lg:col-span-7">
               {(sectorData.cards || []).map((card) => {
                 const titleText = t(card.titleKey);
                 return (
                   <article
                     key={`${sector}-${card.to}`}
-                    className="group grid overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition hover:shadow-md sm:grid-cols-2 sm:rounded-3xl"
+                    className="group grid grid-cols-[112px_1fr] overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition hover:shadow-md sm:grid-cols-2 sm:rounded-3xl"
                   >
-                    <div className="relative h-40 overflow-hidden bg-stone-100 sm:h-auto sm:min-h-[200px]">
+                    <div className="relative min-h-[104px] overflow-hidden bg-stone-100 sm:min-h-[200px]">
                       <img
                         src={resolveProductImg(card.imagePath)}
                         alt={titleText}
@@ -398,19 +402,20 @@ export function HomePage() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="flex flex-col justify-center gap-1.5 p-4 sm:gap-2.5 sm:p-6">
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
+                    <div className="flex min-w-0 flex-col justify-center gap-1 p-3 sm:gap-2.5 sm:p-6">
+                      <span className="truncate text-[10px] font-bold uppercase tracking-widest text-[#5b1d48] sm:text-[11px]">
                         {t(card.tagKey)}
                       </span>
-                      <h3 className="text-lg font-bold text-[#16121d] sm:text-xl">{titleText}</h3>
-                      <p className="text-xs leading-relaxed text-stone-600 sm:text-sm">
+                      <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#16121d] sm:text-xl">{titleText}</h3>
+                      <p className="line-clamp-2 text-[11px] leading-snug text-stone-600 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                         {t(card.descKey)}
                       </p>
                       <Link
                         to={lp(card.to)}
-                        className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
+                        className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#5b1d48] hover:underline sm:mt-1 sm:gap-1.5 sm:text-xs"
                       >
-                        {t(card.linkKey)} <ArrowRight className="h-3.5 w-3.5" />
+                        <span className="truncate">{t(card.linkKey)}</span>
+                        <ArrowRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                       </Link>
                     </div>
                   </article>
@@ -470,11 +475,44 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {visibleProducts.map((p) => (
-              <ProductCard key={p.id || p.static_id || p.name} product={p} compact mobileRow />
-            ))}
-          </div>
+          {visibleProducts.length ? (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {visibleProducts.map((p) => (
+                <ProductCard key={p.id || p.static_id || p.name} product={p} compact mobileRow />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-8 text-center">
+              <h3 className="text-base font-bold text-[#16121d] sm:text-lg">{t("catalog.noMatchTitle")}</h3>
+              <p className="mt-1.5 text-xs text-stone-600 sm:text-sm">
+                {t("catalog.searchRequestPrompt", { query: searchQ.trim() })}
+              </p>
+              <button
+                type="button"
+                onClick={() => requestProduct(searchQ.trim())}
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#5b1d48] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#461537]"
+              >
+                {t("catalog.requestCta", { query: searchQ.trim() })}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
+          {q && visibleProducts.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#5b1d48]/20 bg-[#faf9f6] px-4 py-3 sm:px-5">
+              <p className="text-xs font-medium text-stone-700 sm:text-sm">
+                {t("catalog.searchRequestPrompt", { query: searchQ.trim() })}
+              </p>
+              <button
+                type="button"
+                onClick={() => requestProduct(searchQ.trim())}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#16121d] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#5b1d48]"
+              >
+                {t("catalog.requestCta", { query: searchQ.trim() })}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
 
           <div className="mt-6 flex justify-center sm:mt-9">
             <Link

@@ -22,7 +22,7 @@ import { NotFoundPage } from "./NotFoundPage.jsx";
 
 export function BrandDetailPage() {
   const { slug } = useParams();
-  const { t, tDomain, tOrigin, lang } = useLang();
+  const { t, tDomain, tOrigin, tCategoryHub, tBrandSpecialty, lang } = useLang();
   const { addItem, setDrawerOpen } = useBoq();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
@@ -146,7 +146,7 @@ export function BrandDetailPage() {
               </h1>
 
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600 sm:text-base">
-                {brand.specialty} {t("brandDetail.supplyLeadSuffix")}
+                {tBrandSpecialty(brand)} {t("brandDetail.supplyLeadSuffix")}
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2.5">
@@ -239,7 +239,7 @@ export function BrandDetailPage() {
                     to={lp(`/categories/${c.slug}`)}
                     className="rounded-full border border-stone-200 bg-[#faf9f6] px-4 py-1.5 text-xs font-semibold text-[#16121d] hover:border-[#5b1d48] hover:text-[#5b1d48]"
                   >
-                    {effectiveLang === "ar" ? c.arName || c.name : c.name}
+                    {tCategoryHub(c.slug, c.name)}
                   </Link>
                 ))}
               </div>

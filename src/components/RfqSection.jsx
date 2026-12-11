@@ -258,21 +258,21 @@ export function RfqSection({ id = "contact", showMap = false }) {
                 </p>
               )}
 
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3">
                 <button
                   type="button"
                   onClick={dispatchWhatsApp}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-500 sm:flex-none"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-emerald-500 sm:px-6 sm:py-3 sm:text-sm"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   {t("rfq.sendWa")}
                 </button>
                 <button
                   type="button"
                   onClick={dispatchEmail}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#16121d] px-6 py-3 text-sm font-bold text-[#16121d] transition hover:bg-[#16121d] hover:text-white sm:flex-none"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#16121d] px-4 py-2.5 text-xs font-bold text-[#16121d] transition hover:bg-[#16121d] hover:text-white sm:px-6 sm:py-3 sm:text-sm"
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                   {t("rfq.sendEmail")}
                 </button>
               </div>

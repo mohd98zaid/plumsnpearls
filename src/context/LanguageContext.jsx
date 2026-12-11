@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LANGUAGES, TRANSLATIONS, interpolate } from "../data/translations.js";
+import { BRAND_SPECIALTIES } from "../data/brandTranslations.js";
+import { PRODUCT_TRANSLATIONS } from "../data/productTranslations.js";
 import { buildLocalizedPath, stripLangPrefix } from "../seo/config/languages.config.js";
 
 const LanguageContext = createContext(null);
@@ -100,6 +102,29 @@ export function LanguageProvider({ children }) {
     return (map && map[raw]) || raw;
   };
 
+  const tCategoryHub = (slug, fallback = "") => {
+    const map = tObj("categoryHubsMap");
+    return (map && map[slug]) || fallback || slug;
+  };
+
+  const tBrandSpecialty = (brand) => {
+    if (!brand) return "";
+    const slug = String(brand.slug || "").toLowerCase();
+    return BRAND_SPECIALTIES[slug]?.[lang] || brand.specialty || "";
+  };
+
+  const tProductName = (product) => {
+    if (!product) return "";
+    const pid = String(product.static_id || product.id || "");
+    return PRODUCT_TRANSLATIONS[pid]?.[lang]?.name || product.name || "";
+  };
+
+  const tProductDesc = (product) => {
+    if (!product) return "";
+    const pid = String(product.static_id || product.id || "");
+    return PRODUCT_TRANSLATIONS[pid]?.[lang]?.description || product.description || "";
+  };
+
   return (
     <LanguageContext.Provider
       value={{
@@ -113,6 +138,10 @@ export function LanguageProvider({ children }) {
         tCat,
         tDomain,
         tOrigin,
+        tCategoryHub,
+        tBrandSpecialty,
+        tProductName,
+        tProductDesc,
       }}
     >
       {children}

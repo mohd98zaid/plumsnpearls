@@ -144,7 +144,7 @@ export function AboutPage() {
                           {t("about.hqLabel")}
                         </p>
                         <p className="truncate text-xs font-bold text-white sm:text-sm">
-                          {CONTACT.addressLine1}, {t("about.hqCity")}
+                          {t("footer.addressLine1")}, {t("about.hqCity")}
                         </p>
                       </div>
                     </div>
@@ -273,7 +273,7 @@ export function AboutPage() {
                   {CONTACT.company} · {t("about.hqCity")}
                 </p>
                 <p className="text-[11px] text-stone-600 sm:text-xs">
-                  {CONTACT.addressLine1} · {CONTACT.phonePrimary} · {CONTACT.email}
+                  {t("footer.addressLine1")} · {CONTACT.phonePrimary} · {CONTACT.email}
                 </p>
               </div>
             </div>

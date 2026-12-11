@@ -9,7 +9,7 @@ import { useLang } from "../context/LanguageContext.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 
 export function BrandsPage() {
-  const { t, tDomain, lang } = useLang();
+  const { t, tDomain, tOrigin, tBrandSpecialty, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const isMobile = useIsMobile();
@@ -36,8 +36,11 @@ export function BrandsPage() {
       !q ||
       b.name.toLowerCase().includes(q) ||
       (b.domain || "").toLowerCase().includes(q) ||
+      tDomain(b.domain || "").toLowerCase().includes(q) ||
       (b.origin || "").toLowerCase().includes(q) ||
-      (b.specialty || "").toLowerCase().includes(q);
+      tOrigin(b.origin || "").toLowerCase().includes(q) ||
+      (b.specialty || "").toLowerCase().includes(q) ||
+      tBrandSpecialty(b).toLowerCase().includes(q);
     return domOk && txtOk;
   });
 

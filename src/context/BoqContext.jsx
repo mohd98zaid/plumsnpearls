@@ -16,6 +16,12 @@ export function BoqProvider({ children }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [requestPrefill, setRequestPrefill] = useState({ text: "", ts: 0 });
+
+  const requestProduct = (queryText = "") => {
+    setRequestPrefill({ text: String(queryText || "").trim(), ts: Date.now() });
+    setSearchOpen(false);
+  };
 
   useEffect(() => {
     try {
@@ -79,6 +85,8 @@ export function BoqProvider({ children }) {
         setQuickViewProduct,
         searchOpen,
         setSearchOpen,
+        requestPrefill,
+        requestProduct,
       }}
     >
       {children}

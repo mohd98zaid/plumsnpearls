@@ -30,7 +30,7 @@ export function ProductDetailPage() {
   const id = paramId || searchParams.get("id");
 
   const { addItem, setDrawerOpen } = useBoq();
-  const { t, tCat, lang } = useLang();
+  const { t, tCat, tCategoryHub, tProductName, tProductDesc, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
 
@@ -107,6 +107,8 @@ export function ProductDetailPage() {
     `Hello Plums & Pearls Team,\n\nPlease share availability and pricing for: ${product.name} (${product.category}).\n\nQuantity / Project Details:\n`
   )}`;
 
+  const displayName = tProductName(product);
+  const displayDesc = tProductDesc(product);
   const canonicalProductId = encodeURIComponent(product.static_id || product.id || id || "s1");
   const baseProductPath = `/product/${canonicalProductId}`;
   const productImgRel = resolveProductImg(product.image_path);
@@ -169,12 +171,12 @@ export function ProductDetailPage() {
             <>
               <span>/</span>
               <Link to={lp(`/categories/${matchingCategoryHub.slug}`)} className="hover:text-[#5b1d48]">
-                {matchingCategoryHub.name}
+                {tCategoryHub(matchingCategoryHub.slug, matchingCategoryHub.name)}
               </Link>
             </>
           )}
           <span>/</span>
-          <span className="truncate font-semibold text-[#5b1d48]">{product.name}</span>
+          <span className="truncate font-semibold text-[#5b1d48]">{displayName}</span>
         </div>
       </section>
 
@@ -210,7 +212,7 @@ export function ProductDetailPage() {
                   to={lp(`/categories/${matchingCategoryHub.slug}`)}
                   className="text-xs font-bold uppercase tracking-widest text-[#5b1d48] hover:underline"
                 >
-                  {matchingCategoryHub.name}
+                  {tCategoryHub(matchingCategoryHub.slug, matchingCategoryHub.name)}
                 </Link>
               ) : (
                 <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
@@ -224,7 +226,7 @@ export function ProductDetailPage() {
               )}
             </div>
 
-            <h1 className="mt-2 text-2xl font-bold text-[#16121d] sm:text-4xl">{product.name}</h1>
+            <h1 className="mt-2 text-2xl font-bold text-[#16121d] sm:text-4xl">{displayName}</h1>
 
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-stone-600 sm:text-sm">
               <span>
@@ -247,7 +249,7 @@ export function ProductDetailPage() {
             </div>
 
             <p className="mt-5 text-sm leading-relaxed text-stone-700 sm:text-base">
-              {product.description}
+              {displayDesc}
             </p>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">

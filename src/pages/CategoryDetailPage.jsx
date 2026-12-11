@@ -23,7 +23,7 @@ import { NotFoundPage } from "./NotFoundPage.jsx";
 
 export function CategoryDetailPage() {
   const { slug } = useParams();
-  const { t, lang } = useLang();
+  const { t, tCategoryHub, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const [products, setProducts] = useState(STATIC_PRODUCTS);
@@ -93,7 +93,7 @@ export function CategoryDetailPage() {
                       <span>{(cat.protocols || [])[0] || "OEM"}</span>
                     </div>
                     <h2 className="mt-2 text-lg font-bold text-[#16121d] group-hover:text-[#5b1d48]">
-                      {effectiveLang === "ar" ? cat.arName || cat.name : cat.name}
+                      {tCategoryHub(cat.slug, cat.name)}
                     </h2>
                     <p className="mt-2 text-xs leading-relaxed text-stone-600">
                       {effectiveLang === "ar" ? cat.arDescription || cat.description : cat.description}
@@ -118,7 +118,7 @@ export function CategoryDetailPage() {
   const matched = matchProductsToTaxonomy(products, category);
   const title = effectiveLang === "ar" ? category.arTitle || category.title : category.title;
   const description = effectiveLang === "ar" ? category.arDescription || category.description : category.description;
-  const heading = effectiveLang === "ar" ? category.arName || category.name : category.name;
+  const heading = tCategoryHub(category.slug, category.name);
   const overview = effectiveLang === "ar" ? category.arOverview || category.overview : category.overview;
   const basePath = `/categories/${category.slug}`;
 
@@ -231,7 +231,7 @@ export function CategoryDetailPage() {
                   to={lp(`/categories/${c.slug}`)}
                   className="rounded-full border border-stone-200 bg-[#faf9f6] px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:border-[#5b1d48] hover:text-[#5b1d48]"
                 >
-                  {effectiveLang === "ar" ? c.arName || c.name : c.name}
+                  {tCategoryHub(c.slug, c.name)}
                 </Link>
               ))}
             </div>

@@ -317,12 +317,14 @@ function BoqDrawer() {
 
 function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, addItem, setDrawerOpen } = useBoq();
-  const { t, tCat, lang } = useLang();
+  const { t, tCat, tProductName, tProductDesc, lang } = useLang();
   if (!quickViewProduct) return null;
 
   const p = quickViewProduct;
   const id = encodeURIComponent(p.id || p.static_id || "");
   const effectiveLang = lang === "ar" ? "ar" : "en";
+  const displayName = tProductName(p);
+  const displayDesc = tProductDesc(p);
 
   return (
     <div className="fixed inset-0 z-[1250] flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
@@ -340,7 +342,7 @@ function QuickViewModal() {
         <div className="relative bg-stone-100">
           <img
             src={resolveProductImg(p.image_path)}
-            alt={p.name}
+            alt={displayName}
             width={480}
             height={360}
             loading="lazy"
@@ -356,11 +358,11 @@ function QuickViewModal() {
           <span className="text-xs font-semibold uppercase tracking-widest text-[#5b1d48]">
             {tCat(p.category)}
           </span>
-          <h3 className="text-2xl font-bold text-[#16121d]">{p.name}</h3>
+          <h3 className="text-2xl font-bold text-[#16121d]">{displayName}</h3>
           <p className="text-xs font-semibold text-stone-500">
-            {t("quickView.oemPartners")} <span className="text-[#16121d]">{p.brandRefs || "Global Tier-1"}</span>
+            {t("quickView.oemPartners")} <span className="text-[#16121d]">{p.brandRefs || t("brands.oemPartner")}</span>
           </p>
-          <p className="text-sm leading-relaxed text-stone-600">{p.description}</p>
+          <p className="text-sm leading-relaxed text-stone-600">{displayDesc}</p>
 
           <ul className="space-y-1.5 border-t border-stone-100 pt-3 text-xs text-stone-700">
             {(p.specs || []).map((s, idx) => (
@@ -400,8 +402,8 @@ function QuickViewModal() {
 }
 
 function QuickSearchModal() {
-  const { searchOpen, setSearchOpen } = useBoq();
-  const { t, tDomain, lang } = useLang();
+  const { searchOpen, setSearchOpen, requestProduct } = useBoq();
+  const { t, tDomain, tProductName, lang } = useLang();
   const [q, setQ] = useState("");
   const navigate = useNavigate();
   const effectiveLang = lang === "ar" ? "ar" : "en";
@@ -427,6 +429,7 @@ function QuickSearchModal() {
     (p) =>
       !term ||
       p.name.toLowerCase().includes(term) ||
+      tProductName(p).toLowerCase().includes(term) ||
       (p.code || "").toLowerCase().includes(term) ||
       p.category.toLowerCase().includes(term) ||
       p.protocols.toLowerCase().includes(term) ||
@@ -446,6 +449,18 @@ function QuickSearchModal() {
     setSearchOpen(false);
     if (term) trackSeoEvent("search_catalog", { queryLength: term.length });
     navigate(lp(path));
+  };
+
+  const handleRequestFromSearch = () => {
+    const raw = q.trim();
+    if (!raw) return;
+    requestProduct(raw);
+    if (!document.getElementById("on-request")) {
+      navigate(lp("/"));
+      setTimeout(() => {
+        document.getElementById("on-request")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
   };
 
   return (
@@ -495,10 +510,15 @@ function QuickSearchModal() {
                   onClick={() => go(`/product/${p.static_id}`)}
                   className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-stone-100"
                 >
-                  <span className="truncate font-semibold text-[#16121d]">{p.name}</span>
+                  <span className="truncate font-semibold text-[#16121d]">{tProductName(p)}</span>
                   <span className="shrink-0 text-xs text-stone-500">{p.brandRefs}</span>
                 </button>
               ))}
+              {term && productMatches.length === 0 && (
+                <p className="rounded-xl bg-stone-50 px-3 py-2.5 text-xs text-stone-600">
+                  {t("searchModal.noMatches", { query: q.trim() })}
+                </p>
+              )}
             </div>
           </div>
 
@@ -520,6 +540,22 @@ function QuickSearchModal() {
               ))}
             </div>
           </div>
+
+          {term && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#5b1d48]/20 bg-[#faf9f6] p-3.5">
+              <span className="text-xs font-medium text-stone-700">
+                {t("searchModal.requestPrompt", { query: q.trim() })}
+              </span>
+              <button
+                type="button"
+                onClick={handleRequestFromSearch}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#5b1d48] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#461537]"
+              >
+                {t("searchModal.requestBtn", { query: q.trim() })}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -659,8 +695,8 @@ export function SiteLayout({ children }) {
               <ul className="space-y-2.5 text-xs">
                 <li><Link to={lp("/")} className="hover:text-white">{t("nav.home")}</Link></li>
                 <li><Link to={lp("/about")} className="hover:text-white">{t("nav.about")}</Link></li>
-                <li><Link to={lp("/brands")} className="hover:text-white">{t("nav.brands")} ({STATIC_BRANDS.length}+)</Link></li>
-                <li><Link to={lp("/products")} className="hover:text-white">{t("nav.products")} ({STATIC_PRODUCTS.length}+)</Link></li>
+                <li><Link to={lp("/brands")} className="hover:text-white">{t("nav.brands")}</Link></li>
+                <li><Link to={lp("/products")} className="hover:text-white">{t("nav.products")}</Link></li>
                 <li><Link to={lp("/sourcing")} className="hover:text-white">{t("footer.productsOnRequest")}</Link></li>
                 <li><Link to={lp("/knowledge")} className="hover:text-white">{t("footer.knowledgeCenter")}</Link></li>
                 <li><Link to={lp("/contact")} className="hover:text-white">{t("nav.contact")}</Link></li>
@@ -682,8 +718,8 @@ export function SiteLayout({ children }) {
             <div>
               <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.office")}</h4>
               <ul className="space-y-2.5 text-xs">
-                <li>{CONTACT.addressLine1}</li>
-                <li>{CONTACT.addressLine2}</li>
+                <li>{t("footer.addressLine1")}</li>
+                <li>{t("footer.addressLine2")}</li>
                 <li>
                   <a href="tel:+971558652898" className="text-stone-200 hover:text-amber-300">
                     +971 55 865 2898

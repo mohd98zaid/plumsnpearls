@@ -71,7 +71,7 @@
 }
 
 .animate-marquee {
-  animation: marquee-scroll 42s linear infinite;
+  animation: marquee-scroll 95s linear infinite;
 }
 
 .animate-marquee:hover {

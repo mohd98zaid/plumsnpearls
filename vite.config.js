@@ -15,7 +15,12 @@ export default defineConfig({
           if (id.includes("node_modules/lucide-react")) {
             return "vendor-icons";
           }
-          if (id.includes("src/data/products100") || id.includes("src/data/translations")) {
+          if (
+            id.includes("src/data/products100") ||
+            id.includes("src/data/translations") ||
+            id.includes("src/data/brandTranslations") ||
+            id.includes("src/data/productTranslations")
+          ) {
             return "catalog-i18n";
           }
         },

@@ -8,12 +8,14 @@ import SeoHead from "../components/SeoHead.jsx";
 import { buildLocalizedPath } from "../seo/config/languages.config.js";
 import { CATEGORY_TAXONOMY } from "../seo/config/taxonomy.config.js";
 import { trackSeoEvent } from "../seo/core/analytics.js";
+import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 
 const PAGE_SIZE = 24;
 
 export function ProductsPage() {
-  const { t, tCat, lang } = useLang();
+  const { requestProduct } = useBoq();
+  const { t, tCat, tCategoryHub, tProductName, tProductDesc, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const [searchParams] = useSearchParams();
@@ -51,11 +53,13 @@ export function ProductsPage() {
     const textOk =
       !q ||
       p.name.toLowerCase().includes(q) ||
+      tProductName(p).toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
       (p.code || "").toLowerCase().includes(q) ||
       (p.brandRefs || "").toLowerCase().includes(q) ||
       (p.protocols || "").toLowerCase().includes(q) ||
-      (p.description || "").toLowerCase().includes(q);
+      (p.description || "").toLowerCase().includes(q) ||
+      tProductDesc(p).toLowerCase().includes(q);
     return catOk && brandOk && textOk;
   });
 
@@ -132,7 +136,7 @@ export function ProductsPage() {
                 to={lp(`/categories/${c.slug}`)}
                 className="rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#5b1d48] hover:border-[#5b1d48]"
               >
-                {effectiveLang === "ar" ? c.arName || c.name : c.name}
+                {tCategoryHub(c.slug, c.name)}
               </Link>
             ))}
           </div>
@@ -222,6 +226,21 @@ export function ProductsPage() {
                 ))}
               </div>
 
+              {q && (
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#5b1d48]/20 bg-[#faf9f6] px-4 py-3.5 sm:px-5">
+                  <p className="text-xs font-medium text-stone-700 sm:text-sm">
+                    {t("catalog.searchRequestPrompt", { query: query.trim() })}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => requestProduct(query.trim())}
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#5b1d48] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#461537]"
+                  >
+                    {t("catalog.requestCta", { query: query.trim() })}
+                  </button>
+                </div>
+              )}
+
               {!showAll && totalPages > 1 && (
                 <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
                   <button
@@ -263,16 +282,27 @@ export function ProductsPage() {
             <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-10 text-center">
               <h3 className="text-lg font-bold text-[#16121d]">{t("catalog.noMatchTitle")}</h3>
               <p className="mt-2 text-sm text-stone-600">
-                {t("catalog.noMatchDesc")}
+                {q ? t("catalog.searchRequestPrompt", { query: query.trim() }) : t("catalog.noMatchDesc")}
               </p>
-              <a
-                href={`https://wa.me/${CONTACT.whatsappNumber}`}
-                target="_blank"
-                rel="noopener"
-                className="mt-4 inline-flex rounded-full bg-[#16121d] px-6 py-2.5 text-xs font-bold text-white"
-              >
-                {t("catalog.whatsappDeskCta")}
-              </a>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                {q && (
+                  <button
+                    type="button"
+                    onClick={() => requestProduct(query.trim())}
+                    className="inline-flex rounded-full bg-[#5b1d48] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#461537]"
+                  >
+                    {t("catalog.requestCta", { query: query.trim() })}
+                  </button>
+                )}
+                <a
+                  href={`https://wa.me/${CONTACT.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex rounded-full bg-[#16121d] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-600"
+                >
+                  {t("catalog.whatsappDeskCta")}
+                </a>
+              </div>
             </div>
           )}
         </div>

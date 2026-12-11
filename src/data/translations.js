@@ -166,7 +166,7 @@ export const TRANSLATIONS = {
       "quote": "Quote",
       "added": "Added",
       "allLabel": "All",
-      "allOemBrands": "All OEM Brands (84)",
+      "allOemBrands": "All OEM Brands",
       "showingLine": "Showing {shown} of {filtered} matching items ({total} total catalog SKUs)",
       "viewAllAtOnce": "View All {count} Items at Once",
       "paginatePage": "Paginate ({size}/page)",
@@ -174,7 +174,9 @@ export const TRANSLATIONS = {
       "next": "Next",
       "noMatchTitle": "No matching components found",
       "noMatchDesc": "Try clearing your filter or request any custom IT or automation part below.",
-      "whatsappDeskCta": "Ask WhatsApp Desk"
+      "whatsappDeskCta": "Ask WhatsApp Desk",
+      "requestCta": "Request \"{query}\"",
+      "searchRequestPrompt": "Not finding \"{query}\" in our listed catalog? Submit it directly to Products on Request."
     },
     "onRequest": {
       "badge": "Products Available on Request",
@@ -283,11 +285,10 @@ export const TRANSLATIONS = {
       "s3Title": "Dubai Dispatch & Export",
       "s3Desc": "Prompt collection or insured freight across the UAE and MENA markets.",
       "countries": [
-        "AE · UAE",
-        "SA · Saudi Arabia",
-        "QA · Qatar",
-        "OM · Oman",
-        "JO · Jordan"
+        "UAE · All 7 Emirates",
+        "Saudi Arabia & GCC",
+        "MENA Region",
+        "Worldwide Export"
       ],
       "faqs": [
         {
@@ -369,7 +370,10 @@ export const TRANSLATIONS = {
       "placeholder": "Search {count}+ hardware SKUs, 84 OEM brands, KNX, DALI-2...",
       "hardwareSkus": "Hardware SKUs ({count} matches)",
       "viewAll": "View all {count}",
-      "oemPartners": "OEM Brand Partners"
+      "oemPartners": "OEM Brand Partners",
+      "noMatches": "No listed item matched \"{query}\".",
+      "requestPrompt": "Need \"{query}\"? Request custom sourcing",
+      "requestBtn": "Request \"{query}\""
     },
     "about": {
       "whoEyebrow": "Who We Are",
@@ -459,10 +463,12 @@ export const TRANSLATIONS = {
       "catPower": "Power Supplies & Metering",
       "office": "Dubai Office",
       "rights": "Plums and Pearls FZE LLC. All Rights Reserved.",
-      "serving": "Serving UAE · Saudi Arabia · Qatar · Oman · Jordan",
+      "serving": "Serving UAE · GCC · MENA · Worldwide",
       "productsOnRequest": "Products on Request",
       "knowledgeCenter": "Knowledge Center",
-      "allCategories": "All Categories"
+      "allCategories": "All Categories",
+      "addressLine1": "Eternity Hub, Business Centre",
+      "addressLine2": "Deira, Dubai, United Arab Emirates"
     },
     "notFound": {
       "badge": "Error 404 · Route Not Found",
@@ -556,6 +562,23 @@ export const TRANSLATIONS = {
       "procurementHeading": "Ready to request BOQ pricing from Dubai?",
       "browseHardware": "Browse Related Hardware",
       "submitRfq": "Submit RFQ"
+    },
+    "categoryHubsMap": {
+      "knx-automation": "KNX Building Automation",
+      "industrial-plc": "Industrial PLCs & Remote I/O",
+      "building-automation": "Building Automation & BMS Gateways",
+      "switchgear": "Modular Switchgear & Circuit Protection",
+      "presence-sensors": "Presence, Occupancy & Environmental Sensors",
+      "din-rail-power-supplies": "DIN-Rail Power Supplies & Energy Meters",
+      "knx-actuators": "KNX Switching, Dimming & Blind Actuators",
+      "lighting-control": "DALI-2 & Architectural Lighting Control",
+      "grms": "Hospitality GRMS Keypads & Card Holders",
+      "industrial-control": "Industrial Control & Operator Consoles",
+      "curtain-motors": "Motorized Curtain & Blind Drives",
+      "cables-connectors": "KNX Bus Cables & DIN Terminal Blocks",
+      "electrical-enclosures": "Flush Back Boxes & IP65 Electrical Enclosures",
+      "switches-sockets": "Architectural Switches, Dimmers & Sockets",
+      "hmi-touch-panels": "KNX Touch Screens & Visualization Panels"
     }
   },
   "ar": {
@@ -686,7 +709,7 @@ export const TRANSLATIONS = {
       "quote": "طلب سعر",
       "added": "أُضيف",
       "allLabel": "الكل",
-      "allOemBrands": "كل العلامات (84)",
+      "allOemBrands": "جميع العلامات التجارية",
       "showingLine": "عرض {shown} من {filtered} منتجاً ({total} إجمالي الكتالوج)",
       "viewAllAtOnce": "عرض الكل دفعة واحدة ({count})",
       "paginatePage": "تصفح بالصفحة ({size})",
@@ -694,7 +717,9 @@ export const TRANSLATIONS = {
       "next": "التالي",
       "noMatchTitle": "لا توجد منتجات مطابقة لبحثك",
       "noMatchDesc": "جرّب مسح الفلاتر أو اطلب أي قطعة IT أو أتمتة خاصة من النموذج أدناه.",
-      "whatsappDeskCta": "اسأل مبيعات واتساب"
+      "whatsappDeskCta": "اسأل مبيعات واتساب",
+      "requestCta": "اطلب \"{query}\"",
+      "searchRequestPrompt": "لم تجد \"{query}\" في الكتالوج المدرج؟ أرسله مباشرة إلى نموذج الطلبات الخاصة."
     },
     "onRequest": {
       "badge": "منتجات متوفرة حسب الطلب",
@@ -803,11 +828,10 @@ export const TRANSLATIONS = {
       "s3Title": "الشحن والتسليم",
       "s3Desc": "تسليم فوري في دبي أو شحن مؤمّن إلى دول الخليج والشرق الأوسط.",
       "countries": [
-        "الإمارات · دبي وأبوظبي",
-        "السعودية · الرياض وجدة",
-        "قطر · الدوحة",
-        "عُمان · مسقط",
-        "الأردن · عمّان"
+        "الإمارات العربية المتحدة",
+        "السعودية ودول الخليج GCC",
+        "الشرق الأوسط وشمال أفريقيا MENA",
+        "الشحن والتصدير العالمي"
       ],
       "faqs": [
         {
@@ -889,7 +913,10 @@ export const TRANSLATIONS = {
       "placeholder": "ابحث في {count}+ منتجاً، 84 علامة OEM، KNX، DALI-2...",
       "hardwareSkus": "المنتجات المتطابقة ({count})",
       "viewAll": "عرض الكل ({count})",
-      "oemPartners": "العلامات التجارية المعتمدة"
+      "oemPartners": "العلامات التجارية المعتمدة",
+      "noMatches": "لا توجد عناصر مطابقة لـ \"{query}\" في الكتالوج المدرج.",
+      "requestPrompt": "هل تحتاج \"{query}\"؟ اطلب توريداً خاصاً",
+      "requestBtn": "اطلب \"{query}\""
     },
     "about": {
       "whoEyebrow": "من نحن",
@@ -979,10 +1006,12 @@ export const TRANSLATIONS = {
       "catPower": "مزودات الطاقة وعدادات القياس",
       "office": "مكتب دبي",
       "rights": "Plums & Pearls ذ.م.م. جميع الحقوق محفوظة.",
-      "serving": "نخدم الإمارات · السعودية · قطر · عُمان · الأردن",
+      "serving": "نخدم الإمارات · الخليج · الشرق الأوسط والعالم",
       "productsOnRequest": "منتجات حسب الطلب",
       "knowledgeCenter": "مركز المعرفة",
-      "allCategories": "جميع الفئات"
+      "allCategories": "جميع الفئات",
+      "addressLine1": "مركز أعمال Eternity Hub",
+      "addressLine2": "ديرة، دبي، الإمارات العربية المتحدة"
     },
     "notFound": {
       "badge": "خطأ 404 · الصفحة غير موجودة",
@@ -1076,6 +1105,23 @@ export const TRANSLATIONS = {
       "procurementHeading": "هل أنت جاهز لطلب تسعير BOQ من دبي؟",
       "browseHardware": "تصفح المعدات ذات الصلة",
       "submitRfq": "إرسال طلب تسعير"
+    },
+    "categoryHubsMap": {
+      "knx-automation": "أنظمة أتمتة المباني KNX",
+      "industrial-plc": "وحدات PLC الصناعية ودخل/خرج",
+      "building-automation": "أتمتة المباني وبوابات BMS",
+      "switchgear": "القواطع الكهربائية ولوحات الحماية",
+      "presence-sensors": "مستشعرات التواجد والحركة والمناخ",
+      "din-rail-power-supplies": "مزودات الطاقة DIN وعدادات القياس",
+      "knx-actuators": "مشغلات التبديل والتعتيم والستائر KNX",
+      "lighting-control": "التحكم بالإضاءة DALI-2 والإنارة المعمارية",
+      "grms": "أنظمة إدارة الغرف الفندقية GRMS",
+      "industrial-control": "التحكم الصناعي ولوحات التشغيل",
+      "curtain-motors": "محركات الستائر والمظلات الكهربائية",
+      "cables-connectors": "كابلات KNX وموصلات الربط الطرفية",
+      "electrical-enclosures": "علب التأسيس والحاويات الكهربائية IP65",
+      "switches-sockets": "المفاتيح والمآخذ الكهربائية المعمارية",
+      "hmi-touch-panels": "شاشات اللمس ولوحات العرض الذكية KNX"
     }
   },
   "fr": {
@@ -1206,7 +1252,7 @@ export const TRANSLATIONS = {
       "quote": "Devis",
       "added": "Ajouté",
       "allLabel": "Tous",
-      "allOemBrands": "Toutes les marques OEM (84)",
+      "allOemBrands": "Toutes les marques OEM",
       "showingLine": "{shown} sur {filtered} articles ({total} références catalogue)",
       "viewAllAtOnce": "Afficher les {count} articles",
       "paginatePage": "Paginer ({size}/page)",
@@ -1214,7 +1260,9 @@ export const TRANSLATIONS = {
       "next": "Suiv.",
       "noMatchTitle": "Aucun composant correspondant",
       "noMatchDesc": "Réinitialisez les filtres ou demandez n'importe quelle référence IT ou OEM ci-dessous.",
-      "whatsappDeskCta": "Bureau WhatsApp"
+      "whatsappDeskCta": "Bureau WhatsApp",
+      "requestCta": "Demander \"{query}\"",
+      "searchRequestPrompt": "Introuvable pour \"{query}\" dans notre catalogue ? Soumettez-le directement sur Produits sur demande."
     },
     "onRequest": {
       "badge": "Produits Disponibles sur Demande",
@@ -1323,11 +1371,10 @@ export const TRANSLATIONS = {
       "s3Title": "Expédition Dubaï & MENA",
       "s3Desc": "Retrait rapide ou fret assuré vers tout le Golfe.",
       "countries": [
-        "EAU · Émirats Arabes Unis",
-        "SA · Arabie Saoudite",
-        "QA · Qatar",
-        "OM · Oman",
-        "JO · Jordanie"
+        "Émirats arabes unis",
+        "Arabie saoudite & CCG",
+        "Région MENA",
+        "Export international"
       ],
       "faqs": [
         {
@@ -1409,7 +1456,10 @@ export const TRANSLATIONS = {
       "placeholder": "Rechercher {count}+ références, 84 marques OEM, KNX, DALI-2...",
       "hardwareSkus": "Références Matériel ({count} résultats)",
       "viewAll": "Voir tout ({count})",
-      "oemPartners": "Partenaires OEM"
+      "oemPartners": "Partenaires OEM",
+      "noMatches": "Aucun article répertorié ne correspond à \"{query}\".",
+      "requestPrompt": "Besoin de \"{query}\" ? Demander ce produit",
+      "requestBtn": "Demander \"{query}\""
     },
     "about": {
       "whoEyebrow": "Qui Sommes-Nous",
@@ -1499,10 +1549,12 @@ export const TRANSLATIONS = {
       "catPower": "Alimentations & Compteurs",
       "office": "Bureau de Dubaï",
       "rights": "Plums and Pearls FZE LLC. Tous droits réservés.",
-      "serving": "EAU · Arabie Saoudite · Qatar · Oman · Jordanie",
+      "serving": "EAU · CCG · MENA · Livraison mondiale",
       "productsOnRequest": "Produits sur demande",
       "knowledgeCenter": "Centre de connaissances",
-      "allCategories": "Toutes les catégories"
+      "allCategories": "Toutes les catégories",
+      "addressLine1": "Eternity Hub, Business Centre",
+      "addressLine2": "Deira, Dubaï, Émirats arabes unis"
     },
     "notFound": {
       "badge": "Erreur 404 · Page Introuvable",
@@ -1596,6 +1648,23 @@ export const TRANSLATIONS = {
       "procurementHeading": "Prêt à demander un devis DQE depuis Dubaï ?",
       "browseHardware": "Voir le matériel associé",
       "submitRfq": "Envoyer un RFQ"
+    },
+    "categoryHubsMap": {
+      "knx-automation": "Automatisation du bâtiment KNX",
+      "industrial-plc": "Automates PLC & E/S déportées",
+      "building-automation": "GTB & passerelles BMS",
+      "switchgear": "Appareillage modulaire & protection",
+      "presence-sensors": "Détecteurs de présence & climat",
+      "din-rail-power-supplies": "Alimentations DIN & compteurs d'énergie",
+      "knx-actuators": "Actionneurs KNX commutation & volets",
+      "lighting-control": "Contrôle d'éclairage DALI-2",
+      "grms": "Systèmes hôteliers GRMS & lecteurs",
+      "industrial-control": "Contrôle industriel & pupitres",
+      "curtain-motors": "Motorisation de rideaux & stores",
+      "cables-connectors": "Câbles bus KNX & borniers DIN",
+      "electrical-enclosures": "Boîtiers encastrés & armoires IP65",
+      "switches-sockets": "Interrupteurs, variateurs & prises",
+      "hmi-touch-panels": "Écrans tactiles & supervision KNX"
     }
   },
   "de": {
@@ -1726,7 +1795,7 @@ export const TRANSLATIONS = {
       "quote": "Merken",
       "added": "Gemerkt",
       "allLabel": "Alle",
-      "allOemBrands": "Alle OEM-Marken (84)",
+      "allOemBrands": "Alle OEM-Marken",
       "showingLine": "{shown} von {filtered} passenden Artikeln ({total} gesamt)",
       "viewAllAtOnce": "Alle {count} Artikel anzeigen",
       "paginatePage": "Seitenweise ({size}/Seite)",
@@ -1734,7 +1803,9 @@ export const TRANSLATIONS = {
       "next": "Weiter",
       "noMatchTitle": "Keine passenden Komponenten gefunden",
       "noMatchDesc": "Filter zurücksetzen oder beliebige IT- oder OEM-Teilenummer unten anfragen.",
-      "whatsappDeskCta": "WhatsApp-Vertrieb"
+      "whatsappDeskCta": "WhatsApp-Vertrieb",
+      "requestCta": "\"{query}\" anfragen",
+      "searchRequestPrompt": "\"{query}\" nicht im Katalog gefunden? Direkt über Produkte auf Anfrage anfragen."
     },
     "onRequest": {
       "badge": "Produkte auf Anfrage",
@@ -1843,11 +1914,10 @@ export const TRANSLATIONS = {
       "s3Title": "Versand ab Dubai",
       "s3Desc": "Zuverlässige Auslieferung in die VAE und den GCC-Raum.",
       "countries": [
-        "VAE · Vereinigte Arab. Emirate",
-        "SA · Saudi-Arabien",
-        "QA · Katar",
-        "OM · Oman",
-        "JO · Jordanien"
+        "Vereinigte Arabische Emirate",
+        "Saudi-Arabien & GCC",
+        "MENA-Region",
+        "Weltweiter Export"
       ],
       "faqs": [
         {
@@ -1929,7 +1999,10 @@ export const TRANSLATIONS = {
       "placeholder": "{count}+ Artikel, 84 OEM-Marken, KNX, DALI-2 suchen...",
       "hardwareSkus": "Passende Artikel ({count})",
       "viewAll": "Alle {count} zeigen",
-      "oemPartners": "OEM-Markenpartner"
+      "oemPartners": "OEM-Markenpartner",
+      "noMatches": "Kein Katalogartikel passt zu \"{query}\".",
+      "requestPrompt": "Benötigen Sie \"{query}\"? Produkt direkt anfragen",
+      "requestBtn": "\"{query}\" anfragen"
     },
     "about": {
       "whoEyebrow": "Über Uns",
@@ -2019,10 +2092,12 @@ export const TRANSLATIONS = {
       "catPower": "Netzteile & Energiezähler",
       "office": "Büro Dubai",
       "rights": "Plums and Pearls FZE LLC. Alle Rechte vorbehalten.",
-      "serving": "VAE · Saudi-Arabien · Katar · Oman · Jordanien",
+      "serving": "VAE · GCC · MENA · Weltweit",
       "productsOnRequest": "Produkte auf Anfrage",
       "knowledgeCenter": "Wissenszentrum",
-      "allCategories": "Alle Kategorien"
+      "allCategories": "Alle Kategorien",
+      "addressLine1": "Eternity Hub, Business Centre",
+      "addressLine2": "Deira, Dubai, Vereinigte Arabische Emirate"
     },
     "notFound": {
       "badge": "Fehler 404 · Seite nicht gefunden",
@@ -2116,6 +2191,23 @@ export const TRANSLATIONS = {
       "procurementHeading": "Bereit für eine LV-Preisanfrage aus Dubai?",
       "browseHardware": "Passende Hardware ansehen",
       "submitRfq": "RFQ senden"
+    },
+    "categoryHubsMap": {
+      "knx-automation": "KNX-Gebäudeautomation",
+      "industrial-plc": "Industrie-SPS & Remote I/O",
+      "building-automation": "Gebäudeautomation & BMS-Gateways",
+      "switchgear": "Reiheneinbau-Schaltgeräte & Schutz",
+      "presence-sensors": "Präsenz-, Bewegungs- & Klimasensoren",
+      "din-rail-power-supplies": "Hutschienen-Netzteile & Energiezähler",
+      "knx-actuators": "KNX Schalt-, Dimm- & Jalousieaktoren",
+      "lighting-control": "DALI-2 Lichtsteuerung",
+      "grms": "Hotel-GRMS Taster & Kartenleser",
+      "industrial-control": "Industriesteuerung & Bedienfelder",
+      "curtain-motors": "Vorhang- & Rollladenantriebe",
+      "cables-connectors": "KNX-Busleitungen & Reihenklemmen",
+      "electrical-enclosures": "Unterputzdosen & IP65-Schaltschränke",
+      "switches-sockets": "Schalter, Dimmer & Steckdosen",
+      "hmi-touch-panels": "KNX Touchpanels & Visualisierung"
     }
   },
   "es": {
@@ -2246,7 +2338,7 @@ export const TRANSLATIONS = {
       "quote": "Cotizar",
       "added": "Añadido",
       "allLabel": "Todos",
-      "allOemBrands": "Todas las marcas OEM (84)",
+      "allOemBrands": "Todas las marcas OEM",
       "showingLine": "Mostrando {shown} de {filtered} artículos ({total} en catálogo)",
       "viewAllAtOnce": "Ver todos los {count} artículos",
       "paginatePage": "Paginar ({size}/pág.)",
@@ -2254,7 +2346,9 @@ export const TRANSLATIONS = {
       "next": "Sig.",
       "noMatchTitle": "No se encontraron componentes",
       "noMatchDesc": "Borra los filtros o solicita cualquier pieza IT o de automatización abajo.",
-      "whatsappDeskCta": "Consultar por WhatsApp"
+      "whatsappDeskCta": "Consultar por WhatsApp",
+      "requestCta": "Solicitar \"{query}\"",
+      "searchRequestPrompt": "¿No encuentra \"{query}\" en nuestro catálogo? Solicítelo directamente en Productos bajo pedido."
     },
     "onRequest": {
       "badge": "Productos Disponibles Bajo Pedido",
@@ -2363,11 +2457,10 @@ export const TRANSLATIONS = {
       "s3Title": "Despacho desde Dubái",
       "s3Desc": "Entrega local o envío asegurado a toda la región MENA.",
       "countries": [
-        "EAU · Emiratos Árabes",
-        "SA · Arabia Saudita",
-        "QA · Catar",
-        "OM · Omán",
-        "JO · Jordania"
+        "Emiratos Árabes Unidos",
+        "Arabia Saudita y CCG",
+        "Región MENA",
+        "Exportación mundial"
       ],
       "faqs": [
         {
@@ -2449,7 +2542,10 @@ export const TRANSLATIONS = {
       "placeholder": "Buscar {count}+ artículos, 84 marcas OEM, KNX, DALI-2...",
       "hardwareSkus": "Equipos en Catálogo ({count} resultados)",
       "viewAll": "Ver todos ({count})",
-      "oemPartners": "Marcas OEM Asociadas"
+      "oemPartners": "Marcas OEM Asociadas",
+      "noMatches": "No hay artículos en el catálogo que coincidan con \"{query}\".",
+      "requestPrompt": "¿Necesita \"{query}\"? Solicitar cotización",
+      "requestBtn": "Solicitar \"{query}\""
     },
     "about": {
       "whoEyebrow": "Quiénes Somos",
@@ -2539,10 +2635,12 @@ export const TRANSLATIONS = {
       "catPower": "Fuentes y Medición",
       "office": "Oficina Dubái",
       "rights": "Plums and Pearls FZE LLC. Todos los derechos reservados.",
-      "serving": "EAU · Arabia Saudita · Catar · Omán · Jordania",
+      "serving": "EAU · CCG · MENA · Envíos mundiales",
       "productsOnRequest": "Productos bajo pedido",
       "knowledgeCenter": "Centro de conocimiento",
-      "allCategories": "Todas las categorías"
+      "allCategories": "Todas las categorías",
+      "addressLine1": "Eternity Hub, Business Centre",
+      "addressLine2": "Deira, Dubái, Emiratos Árabes Unidos"
     },
     "notFound": {
       "badge": "Error 404 · Página no encontrada",
@@ -2636,6 +2734,23 @@ export const TRANSLATIONS = {
       "procurementHeading": "¿Listo para solicitar cotización BOQ desde Dubái?",
       "browseHardware": "Ver hardware relacionado",
       "submitRfq": "Enviar RFQ"
+    },
+    "categoryHubsMap": {
+      "knx-automation": "Automatización de edificios KNX",
+      "industrial-plc": "PLC industriales y E/S remotas",
+      "building-automation": "Control de edificios y pasarelas BMS",
+      "switchgear": "Aparamenta modular y protección",
+      "presence-sensors": "Sensores de presencia y clima",
+      "din-rail-power-supplies": "Fuentes DIN y medidores de energía",
+      "knx-actuators": "Actuadores KNX de conmutación y persianas",
+      "lighting-control": "Control de iluminación DALI-2",
+      "grms": "Sistemas hoteleros GRMS y tarjeteros",
+      "industrial-control": "Control industrial y consolas",
+      "curtain-motors": "Motores para cortinas y persianas",
+      "cables-connectors": "Cables bus KNX y bornas DIN",
+      "electrical-enclosures": "Cajas de empotrar y armarios IP65",
+      "switches-sockets": "Interruptores, reguladores y bases",
+      "hmi-touch-panels": "Pantallas táctiles y visualización KNX"
     }
   },
   "hi": {
@@ -2766,7 +2881,7 @@ export const TRANSLATIONS = {
       "quote": "कोटेशन",
       "added": "जुड़ा",
       "allLabel": "सभी",
-      "allOemBrands": "सभी OEM ब्रांड्स (84)",
+      "allOemBrands": "सभी OEM ब्रांड्स",
       "showingLine": "{filtered} में से {shown} उत्पाद दिख रहे हैं (कुल {total})",
       "viewAllAtOnce": "सभी {count} एक साथ देखें",
       "paginatePage": "पेज अनुसार ({size}/पेज)",
@@ -2774,7 +2889,9 @@ export const TRANSLATIONS = {
       "next": "अगला",
       "noMatchTitle": "कोई मिलता-जुलता उत्पाद नहीं मिला",
       "noMatchDesc": "फ़िल्टर साफ़ करें या नीचे से किसी भी IT या कस्टम OEM पार्ट का अनुरोध करें।",
-      "whatsappDeskCta": "व्हाट्सएप पर पूछें"
+      "whatsappDeskCta": "व्हाट्सएप पर पूछें",
+      "requestCta": "\"{query}\" का अनुरोध करें",
+      "searchRequestPrompt": "सूचीबद्ध कैटलॉग में \"{query}\" नहीं मिला? सीधे अनुरोध पर उत्पाद फ़ॉर्म में भेजें।"
     },
     "onRequest": {
       "badge": "मांग पर उपलब्ध उत्पाद",
@@ -2883,11 +3000,10 @@ export const TRANSLATIONS = {
       "s3Title": "दुबई डिस्पैच व एक्सपोर्ट",
       "s3Desc": "यूएई और MENA बाजारों में सुरक्षित डिलीवरी।",
       "countries": [
-        "यूएई · दुबई व अबू धाबी",
-        "सऊदी अरब",
-        "कतर",
-        "ओमान",
-        "जॉर्डन"
+        "संयुक्त अरब अमीरात (UAE)",
+        "सऊदी अरब और GCC देश",
+        "MENA क्षेत्र",
+        "विश्वव्यापी निर्यात"
       ],
       "faqs": [
         {
@@ -2969,7 +3085,10 @@ export const TRANSLATIONS = {
       "placeholder": "{count}+ हार्डवेयर SKU, 84 OEM ब्रांड्स, KNX, DALI-2 खोजें...",
       "hardwareSkus": "कैटलॉग उत्पाद ({count} परिणाम)",
       "viewAll": "सभी {count} देखें",
-      "oemPartners": "OEM ब्रांड पार्टनर्स"
+      "oemPartners": "OEM ब्रांड पार्टनर्स",
+      "noMatches": "\"{query}\" से कोई सूचीबद्ध आइटम नहीं मिला।",
+      "requestPrompt": "क्या आपको \"{query}\" चाहिए? कस्टम सोर्सिंग का अनुरोध करें",
+      "requestBtn": "\"{query}\" का अनुरोध करें"
     },
     "about": {
       "whoEyebrow": "हम कौन हैं",
@@ -3059,10 +3178,12 @@ export const TRANSLATIONS = {
       "catPower": "पावर सप्लाई और एनर्जी मीटर",
       "office": "दुबई ऑफिस",
       "rights": "Plums and Pearls FZE LLC. सर्वाधिकार सुरक्षित।",
-      "serving": "यूएई · सऊदी अरब · कतर · ओमान · जॉर्डन",
+      "serving": "यूएई · GCC · MENA · विश्वव्यापी आपूर्ति",
       "productsOnRequest": "अनुरोध पर उत्पाद",
       "knowledgeCenter": "ज्ञान केंद्र",
-      "allCategories": "सभी श्रेणियाँ"
+      "allCategories": "सभी श्रेणियाँ",
+      "addressLine1": "Eternity Hub, बिजनेस सेंटर",
+      "addressLine2": "डेरा, दुबई, संयुक्त अरब अमीरात"
     },
     "notFound": {
       "badge": "त्रुटि 404 · पेज नहीं मिला",
@@ -3156,6 +3277,23 @@ export const TRANSLATIONS = {
       "procurementHeading": "दुबई से BOQ कोटेशन मंगाने के लिए तैयार हैं?",
       "browseHardware": "संबंधित हार्डवेयर देखें",
       "submitRfq": "RFQ भेजें"
+    },
+    "categoryHubsMap": {
+      "knx-automation": "KNX बिल्डिंग ऑटोमेशन",
+      "industrial-plc": "इंडस्ट्रियल PLC और रिमोट I/O",
+      "building-automation": "बिल्डिंग ऑटोमेशन और BMS गेटवे",
+      "switchgear": "मॉड्यूलर स्विचगियर और सर्किट सुरक्षा",
+      "presence-sensors": "प्रजेंस, मोशन और पर्यावरण सेंसर",
+      "din-rail-power-supplies": "DIN-रेल पावर सप्लाई और ऊर्जा मीटर",
+      "knx-actuators": "KNX स्विचिंग, डिमिंग और ब्लाइंड एक्ट्यूएटर्स",
+      "lighting-control": "DALI-2 और आर्किटेक्चरल लाइटिंग कंट्रोल",
+      "grms": "होटल GRMS कीपैड और कार्ड होल्डर",
+      "industrial-control": "इंडस्ट्रियल कंट्रोल और ऑपरेटर कंसोल",
+      "curtain-motors": "मोटराइज्ड पर्दा और ब्लाइंड ड्राइव्स",
+      "cables-connectors": "KNX बस केबल और DIN टर्मिनल ब्लॉक्स",
+      "electrical-enclosures": "फ्लश बैक बॉक्स और IP65 एनक्लोज़र",
+      "switches-sockets": "आर्किटेक्चरल स्विच, डिमर और सॉकेट्स",
+      "hmi-touch-panels": "KNX टच स्क्रीन और विज़ुअलाइज़ेशन पैनल"
     }
   }
 };

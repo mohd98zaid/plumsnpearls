@@ -10,11 +10,13 @@ import { useLang } from "../context/LanguageContext.jsx";
 
 export function ProductCard({ product, compact = false, mobileRow = false }) {
   const { items, addItem, setQuickViewProduct } = useBoq();
-  const { t, tCat, lang } = useLang();
+  const { t, tCat, tProductName, tProductDesc, lang } = useLang();
   const lp = (p) => buildLocalizedPath(p, lang === "ar" ? "ar" : "en");
   const id = encodeURIComponent(product.static_id || product.id || "");
   const key = product.id || product.static_id || product.name;
   const inBoq = items.some((i) => i.key === key);
+  const displayName = tProductName(product);
+  const displayDesc = tProductDesc(product);
 
   return (
     <article
@@ -33,7 +35,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
       >
         <img
           src={resolveProductImg(product.image_path)}
-          alt={`${product.name} · ${product.brandRefs || "Plums and Pearls"}`}
+          alt={`${displayName} · ${product.brandRefs || "Plums and Pearls"}`}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           width={480}
           height={330}
@@ -49,7 +51,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
           className={`absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-[#16121d]/85 px-2 py-1 text-[10px] font-semibold text-white opacity-95 backdrop-blur-md transition hover:bg-[#5b1d48] sm:bottom-3 sm:right-3 sm:px-2.5 sm:text-[11px] ${
             mobileRow ? "hidden sm:inline-flex" : ""
           }`}
-          aria-label={`Quick view ${product.name}`}
+          aria-label={`Quick view ${displayName}`}
         >
           <Eye className="h-3 w-3" />
           <span className="hidden sm:inline">{t("catalog.quickView")}</span>
@@ -68,12 +70,12 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
 
         <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#16121d] sm:text-[15px]">
           <Link to={lp(`/product/${id}`)} className="transition hover:text-[#5b1d48]">
-            {product.name}
+            {displayName}
           </Link>
         </h3>
 
         <p className="line-clamp-1 text-[11px] leading-relaxed text-stone-600 sm:line-clamp-2 sm:text-xs">
-          {product.description}
+          {displayDesc}
         </p>
 
         <div className="mt-auto flex items-center gap-1.5 pt-1.5 sm:gap-2 sm:pt-3">
@@ -161,7 +163,7 @@ export function BrandTileCompact({ brand }) {
 
 export function BrandDirectoryCard({ brand }) {
   const { addItem, setDrawerOpen } = useBoq();
-  const { t, tDomain, tOrigin, lang } = useLang();
+  const { t, tDomain, tOrigin, tBrandSpecialty, lang } = useLang();
   const brandSlug = brand.slug || slugify(brand.name);
   const brandHref = buildLocalizedPath(`/brands/${brandSlug}`, lang === "ar" ? "ar" : "en");
 
@@ -199,7 +201,7 @@ export function BrandDirectoryCard({ brand }) {
           </Link>
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
-          {brand.specialty}
+          {tBrandSpecialty(brand)}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link

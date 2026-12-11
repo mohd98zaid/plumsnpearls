@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Camera,
   Check,
@@ -18,8 +18,9 @@ import { useLang } from "../context/LanguageContext.jsx";
 const LANE_ICONS = [Network, Server, Camera, Cpu];
 
 export function OnRequestSection({ compact = false }) {
-  const { addItem, setDrawerOpen } = useBoq();
+  const { addItem, setDrawerOpen, requestPrefill } = useBoq();
   const { t, tObj } = useLang();
+  const partInputRef = useRef(null);
   const options = tObj("onRequest.options") || [];
   const lanes = (tObj("onRequest.lanes") || []).map((l, idx) => ({
     ...l,
@@ -30,6 +31,20 @@ export function OnRequestSection({ compact = false }) {
   const [partText, setPartText] = useState("");
   const [addedMsg, setAddedMsg] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (requestPrefill?.ts && requestPrefill.text) {
+      setPartText(requestPrefill.text);
+      setError("");
+      const targetEl = document.getElementById("on-request");
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTimeout(() => {
+        partInputRef.current?.focus();
+      }, 280);
+    }
+  }, [requestPrefill?.ts, requestPrefill?.text]);
 
   const validate = () => {
     if (!partText.trim()) {
@@ -161,6 +176,7 @@ export function OnRequestSection({ compact = false }) {
                   {t("onRequest.partLabel")}
                 </label>
                 <input
+                  ref={partInputRef}
                   id={compact ? "req-part-compact" : "req-part-home"}
                   type="text"
                   value={partText}
@@ -170,30 +186,30 @@ export function OnRequestSection({ compact = false }) {
                 />
               </div>
 
-              <div className="flex flex-wrap gap-2.5 lg:col-span-4">
+              <div className="flex flex-wrap gap-2 lg:col-span-4">
                 <button
                   type="button"
                   onClick={handleAddToBoq}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-amber-300 px-4 py-3 text-xs font-bold text-[#16121d] transition hover:bg-amber-200"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber-300 px-3.5 py-2.5 text-xs font-bold text-[#16121d] transition hover:bg-amber-200 sm:px-4 sm:py-3"
                 >
-                  {addedMsg ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                  {addedMsg ? <Check className="h-4 w-4 shrink-0" /> : <Plus className="h-4 w-4 shrink-0" />}
                   {addedMsg ? t("onRequest.added") : t("onRequest.addBoq")}
                 </button>
                 <button
                   type="button"
                   onClick={handleWhatsApp}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-4 py-3 text-xs font-bold text-white transition hover:bg-emerald-500"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-500 sm:px-4 sm:py-3"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 shrink-0" />
                   {t("onRequest.whatsapp")}
                 </button>
                 <button
                   type="button"
                   onClick={handleEmail}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 px-4 py-3 text-xs font-semibold text-white transition hover:border-amber-300"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:border-amber-300 sm:px-4 sm:py-3"
                   aria-label={t("onRequest.emailBtn")}
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4 shrink-0" />
                 </button>
               </div>
             </div>
