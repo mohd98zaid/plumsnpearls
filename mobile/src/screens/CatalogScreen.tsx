@@ -14,29 +14,21 @@ import { Colors } from '../theme/colors';
 import { Header } from '../components/Header';
 import { CategoryPills } from '../components/CategoryPills';
 import { ProductCard } from '../components/ProductCard';
-import { DeleteModal } from '../components/DeleteModal';
-import { Product, fetchProducts, deleteProduct } from '../api/products';
-import { useAuth } from '../context/AuthContext';
+import { Product, fetchProducts } from '../api/products';
 
 interface CatalogScreenProps {
   navigation: any;
 }
 
 export const CatalogScreen: React.FC<CatalogScreenProps> = ({ navigation }) => {
-  const { isAuthenticated, stats } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
 
-  // Available categories: dynamic from stats + standard defaults
-  const categories = stats?.categories && stats.categories.length > 0
-    ? stats.categories
-    : ['Automation', 'Control', 'Motion', 'Power', 'Security', 'Accessories'];
+  const categories = ['Automation', 'Control', 'Motion', 'Power', 'Security', 'Switchgear', 'Lighting', 'Accessories', 'Enclosures'];
 
   const loadProducts = useCallback(async () => {
     try {
@@ -58,20 +50,6 @@ export const CatalogScreen: React.FC<CatalogScreenProps> = ({ navigation }) => {
   const onRefresh = () => {
     setRefreshing(true);
     loadProducts();
-  };
-
-  const handleDeleteConfirm = async () => {
-    if (!deleteTarget) return;
-    setIsDeleting(true);
-    try {
-      await deleteProduct(deleteTarget.id);
-      setDeleteTarget(null);
-      loadProducts();
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete');
-    } finally {
-      setIsDeleting(false);
-    }
   };
 
   return (
@@ -159,33 +137,10 @@ export const CatalogScreen: React.FC<CatalogScreenProps> = ({ navigation }) => {
             <ProductCard
               product={item}
               onPress={() => navigation.navigate('ProductDetail', { productId: item.id })}
-              onEdit={() => navigation.navigate('AddEditProduct', { product: item })}
-              onDelete={() => setDeleteTarget(item)}
             />
           )}
         />
       )}
-
-      {/* Admin Floating Add Button */}
-      {isAuthenticated && (
-        <TouchableOpacity
-          style={styles.fab}
-          onPress={() => navigation.navigate('AddEditProduct')}
-          activeOpacity={0.85}
-        >
-          <Ionicons name="add" size={28} color="#ffffff" />
-        </TouchableOpacity>
-      )}
-
-      {/* Delete Confirmation Modal */}
-      <DeleteModal
-        visible={!!deleteTarget}
-        title="Delete Product"
-        itemTitle={deleteTarget?.name}
-        isDeleting={isDeleting}
-        onConfirm={handleDeleteConfirm}
-        onCancel={() => setDeleteTarget(null)}
-      />
     </View>
   );
 };
@@ -290,21 +245,5 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 13,
     fontWeight: '700',
-  },
-  fab: {
-    position: 'absolute',
-    bottom: 24,
-    right: 20,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: Colors.brandCoral,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: Colors.brandCoral,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.45,
-    shadowRadius: 12,
-    elevation: 8,
   },
 });

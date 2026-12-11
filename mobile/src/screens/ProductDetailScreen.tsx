@@ -12,10 +12,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../theme/colors';
-import { Product, fetchProductById, deleteProduct } from '../api/products';
+import { Product, fetchProductById } from '../api/products';
 import { resolveProductImageUrl } from '../api/config';
-import { useAuth } from '../context/AuthContext';
-import { DeleteModal } from '../components/DeleteModal';
 
 interface ProductDetailScreenProps {
   route: any;
@@ -24,11 +22,8 @@ interface ProductDetailScreenProps {
 
 export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({ route, navigation }) => {
   const { productId } = route.params;
-  const { isAuthenticated } = useAuth();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -61,25 +56,11 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({ route,
     if (!product) return;
     try {
       await Share.share({
-        message: `Check out ${product.name} at Plums & Pearls FZE LLC: https://plumsnpearls.com/product.html?id=${product.id}`,
+        message: `Check out ${product.name} at Plums & Pearls FZE LLC: https://plumsnpearls.com/product/${product.id}`,
         title: product.name,
       });
     } catch {
       // ignore
-    }
-  };
-
-  const handleDelete = async () => {
-    if (!product) return;
-    setIsDeleting(true);
-    try {
-      await deleteProduct(product.id);
-      setShowDeleteModal(false);
-      navigation.goBack();
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete product');
-    } finally {
-      setIsDeleting(false);
     }
   };
 
@@ -158,35 +139,6 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({ route,
               'High precision automation component manufactured under rigorous quality standards. Engineered for smooth system integration, fault-tolerant operations, and extensive operational longevity in industrial environments.'}
           </Text>
 
-          {/* Admin Management Card */}
-          {isAuthenticated && (
-            <View style={styles.adminCard}>
-              <View style={styles.adminHeader}>
-                <Ionicons name="cog-outline" size={18} color={Colors.brandCoral} />
-                <Text style={styles.adminTitle}>Admin Controls</Text>
-              </View>
-              <View style={styles.adminActionRow}>
-                <TouchableOpacity
-                  style={styles.editBtn}
-                  onPress={() => navigation.navigate('AddEditProduct', { product })}
-                  activeOpacity={0.8}
-                >
-                  <Ionicons name="pencil" size={16} color="#ffffff" />
-                  <Text style={styles.editBtnText}>Edit Product</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.deleteBtn}
-                  onPress={() => setShowDeleteModal(true)}
-                  activeOpacity={0.8}
-                >
-                  <Ionicons name="trash-outline" size={16} color="#ffffff" />
-                  <Text style={styles.deleteBtnText}>Delete</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
-
           {/* Inquiries & CTAs */}
           <View style={styles.ctaCard}>
             <Text style={styles.ctaHeading}>Direct Engineering Inquiries</Text>
@@ -214,16 +166,6 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({ route,
           </View>
         </View>
       </ScrollView>
-
-      {/* Delete Modal */}
-      <DeleteModal
-        visible={showDeleteModal}
-        title="Delete Product"
-        itemTitle={product.name}
-        isDeleting={isDeleting}
-        onConfirm={handleDelete}
-        onCancel={() => setShowDeleteModal(false)}
-      />
     </View>
   );
 };
@@ -352,59 +294,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 22,
     marginBottom: 24,
-  },
-  adminCard: {
-    backgroundColor: 'rgba(255, 111, 97, 0.08)',
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 111, 97, 0.25)',
-    padding: 16,
-    marginBottom: 24,
-  },
-  adminHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 12,
-  },
-  adminTitle: {
-    color: Colors.brandCoral,
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  adminActionRow: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  editBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#2563eb',
-    paddingVertical: 10,
-    borderRadius: 12,
-    gap: 6,
-  },
-  editBtnText: {
-    color: '#ffffff',
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  deleteBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Colors.danger,
-    paddingVertical: 10,
-    borderRadius: 12,
-    gap: 6,
-  },
-  deleteBtnText: {
-    color: '#ffffff',
-    fontSize: 13,
-    fontWeight: '700',
   },
   ctaCard: {
     backgroundColor: Colors.surface,

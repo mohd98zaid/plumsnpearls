@@ -75,20 +75,24 @@ test("sitemap.xml contains core pages and all catalog product URLs", () => {
   }
 });
 
-test("PHP security regressions remain closed", () => {
+test("admin login portals are removed and public PHP endpoints remain read-only", () => {
+  assert.equal(fs.existsSync("admin/login.php"), false);
+  assert.equal(fs.existsSync("admin/dashboard.php"), false);
+  assert.equal(fs.existsSync("admin/seo_panel.php"), false);
+  assert.equal(fs.existsSync("api/auth.php"), false);
+  assert.equal(fs.existsSync("api/upload.php"), false);
   assert.equal(fs.existsSync("api/reset_admin.php_not_use_anymore_until_reset"), false);
+  assert.equal(fs.existsSync("mobile/src/screens/LoginScreen.tsx"), false);
+  assert.equal(fs.existsSync("mobile/src/context/AuthContext.tsx"), false);
   assert.equal(fs.existsSync("api/config.example.php"), true);
 
-  const dbPhp = fs.readFileSync("api/db.php", "utf8");
-  assert.match(dbPhp, /HTTP_X_CSRF_TOKEN/);
-  assert.match(dbPhp, /isLoginThrottled/);
+  const productsPhp = fs.readFileSync("api/products.php", "utf8");
+  assert.match(productsPhp, /if \(\$method !== 'GET'\)/);
+  assert.match(productsPhp, /403/);
 
-  const loginPhp = fs.readFileSync("admin/login.php", "utf8");
-  assert.match(loginPhp, /session_regenerate_id\(true\)/);
-
-  const dashPhp = fs.readFileSync("admin/dashboard.php", "utf8");
-  assert.ok(!dashPhp.includes("addslashes("), "unsafe inline JS addslashes found in admin/dashboard.php");
-  assert.match(dashPhp, /data-description/);
+  const brandsPhp = fs.readFileSync("api/brands.php", "utf8");
+  assert.match(brandsPhp, /if \(\$method !== 'GET'\)/);
+  assert.match(brandsPhp, /403/);
 });
 
 test("front UI copy contains zero long em-dash characters", () => {

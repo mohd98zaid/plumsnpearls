@@ -4,22 +4,16 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../theme/colors';
 import { Product } from '../api/products';
 import { resolveProductImageUrl } from '../api/config';
-import { useAuth } from '../context/AuthContext';
 
 interface ProductCardProps {
   product: Product;
   onPress: () => void;
-  onEdit?: () => void;
-  onDelete?: () => void;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onPress,
-  onEdit,
-  onDelete,
 }) => {
-  const { isAuthenticated } = useAuth();
 
   const handleWhatsApp = () => {
     const phone = '971501234567'; // Plums and Pearls official line
@@ -44,35 +38,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <View style={styles.categoryBadge}>
           <Text style={styles.categoryBadgeText}>{product.category}</Text>
         </View>
-
-        {isAuthenticated && (
-          <View style={styles.adminActionRow}>
-            {onEdit && (
-              <TouchableOpacity
-                style={[styles.adminBtn, styles.editBtn]}
-                onPress={(e) => {
-                  e.stopPropagation?.();
-                  onEdit();
-                }}
-                activeOpacity={0.7}
-              >
-                <Ionicons name="pencil" size={14} color="#ffffff" />
-              </TouchableOpacity>
-            )}
-            {onDelete && (
-              <TouchableOpacity
-                style={[styles.adminBtn, styles.deleteBtn]}
-                onPress={(e) => {
-                  e.stopPropagation?.();
-                  onDelete();
-                }}
-                activeOpacity={0.7}
-              >
-                <Ionicons name="trash-outline" size={14} color="#ffffff" />
-              </TouchableOpacity>
-            )}
-          </View>
-        )}
       </View>
 
       <View style={styles.content}>
@@ -145,31 +110,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.5,
-  },
-  adminActionRow: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    flexDirection: 'row',
-    gap: 8,
-  },
-  adminBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  editBtn: {
-    backgroundColor: '#3b82f6',
-  },
-  deleteBtn: {
-    backgroundColor: Colors.danger,
   },
   content: {
     padding: 16,

@@ -14,34 +14,34 @@ import { Colors } from '../theme/colors';
 import { Header } from '../components/Header';
 import { BrandCarousel } from '../components/BrandCarousel';
 import { ProductCard } from '../components/ProductCard';
-import { Product, fetchProducts, deleteProduct } from '../api/products';
-import { useAuth } from '../context/AuthContext';
-import { DeleteModal } from '../components/DeleteModal';
+import { Product, fetchProducts } from '../api/products';
+import { fetchBrands } from '../api/brands';
 
 interface HomeScreenProps {
   navigation: any;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
-  const { isAuthenticated, stats, refreshStats } = useAuth();
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [productCount, setProductCount] = useState<number>(118);
+  const [brandCount, setBrandCount] = useState<number>(60);
   const [refreshing, setRefreshing] = useState(false);
-  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadData = useCallback(async () => {
     try {
-      const data = await fetchProducts();
+      const [data, brands] = await Promise.all([
+        fetchProducts(),
+        fetchBrands().catch(() => []),
+      ]);
       setFeaturedProducts(data.slice(0, 5));
-      await refreshStats();
+      if (data.length > 0) setProductCount(data.length);
+      if (brands.length > 0) setBrandCount(brands.length);
     } catch (e) {
       console.warn('Error loading home data:', e);
     } finally {
-      setLoading(false);
       setRefreshing(false);
     }
-  }, [refreshStats]);
+  }, []);
 
   useEffect(() => {
     loadData();
@@ -50,20 +50,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const onRefresh = () => {
     setRefreshing(true);
     loadData();
-  };
-
-  const handleDeleteConfirm = async () => {
-    if (!deleteTarget) return;
-    setIsDeleting(true);
-    try {
-      await deleteProduct(deleteTarget.id);
-      setDeleteTarget(null);
-      loadData();
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete');
-    } finally {
-      setIsDeleting(false);
-    }
   };
 
   return (
@@ -95,12 +81,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           {/* Quick Metrics Bar */}
           <View style={styles.metricsRow}>
             <View style={styles.metricItem}>
-              <Text style={styles.metricNumber}>{stats?.total_products ?? featuredProducts.length}+</Text>
+              <Text style={styles.metricNumber}>{productCount}+</Text>
               <Text style={styles.metricLabel}>Products</Text>
             </View>
             <View style={styles.metricDivider} />
             <View style={styles.metricItem}>
-              <Text style={styles.metricNumber}>{stats?.total_brands ?? 16}+</Text>
+              <Text style={styles.metricNumber}>{brandCount}+</Text>
               <Text style={styles.metricLabel}>Brands</Text>
             </View>
             <View style={styles.metricDivider} />
@@ -114,32 +100,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           <View style={styles.ctaRow}>
             <TouchableOpacity
               style={styles.primaryCta}
-              onPress={() => navigation.navigate('Catalog')}
+              onPress={() => navigation.navigate('CatalogTab')}
               activeOpacity={0.8}
             >
               <Text style={styles.primaryCtaText}>Browse Catalog</Text>
               <Ionicons name="arrow-forward" size={16} color="#ffffff" />
             </TouchableOpacity>
-
-            {isAuthenticated ? (
-              <TouchableOpacity
-                style={styles.adminCta}
-                onPress={() => navigation.navigate('AddEditProduct')}
-                activeOpacity={0.8}
-              >
-                <Ionicons name="add-circle" size={18} color={Colors.brandCoral} />
-                <Text style={styles.adminCtaText}>Add Product</Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity
-                style={styles.secondaryCta}
-                onPress={() => navigation.navigate('AdminTab')}
-                activeOpacity={0.8}
-              >
-                <Ionicons name="lock-closed-outline" size={16} color={Colors.textSecondary} />
-                <Text style={styles.secondaryCtaText}>Admin Login</Text>
-              </TouchableOpacity>
-            )}
           </View>
         </View>
 
@@ -166,22 +132,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               key={product.id}
               product={product}
               onPress={() => navigation.navigate('ProductDetail', { productId: product.id })}
-              onEdit={() => navigation.navigate('AddEditProduct', { product })}
-              onDelete={() => setDeleteTarget(product)}
             />
           ))}
         </View>
       </ScrollView>
-
-      {/* Delete Confirmation Modal */}
-      <DeleteModal
-        visible={!!deleteTarget}
-        title="Delete Product"
-        itemTitle={deleteTarget?.name}
-        isDeleting={isDeleting}
-        onConfirm={handleDeleteConfirm}
-        onCancel={() => setDeleteTarget(null)}
-      />
     </View>
   );
 };
@@ -292,38 +246,6 @@ const styles = StyleSheet.create({
   primaryCtaText: {
     color: '#ffffff',
     fontSize: 14,
-    fontWeight: '700',
-  },
-  secondaryCta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    gap: 6,
-  },
-  secondaryCtaText: {
-    color: Colors.textSecondary,
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  adminCta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 111, 97, 0.15)',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: Colors.brandCoral,
-    gap: 6,
-  },
-  adminCtaText: {
-    color: Colors.brandCoral,
-    fontSize: 13,
     fontWeight: '700',
   },
   sectionHeader: {
