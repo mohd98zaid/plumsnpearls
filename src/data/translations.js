@@ -315,7 +315,7 @@ export const TRANSLATIONS = {
       "subtitle": "Reach our Deira, Dubai trade desk directly or compose an instant RFQ for WhatsApp or email dispatch.",
       "phoneTitle": "Phone / Direct Line",
       "waTitle": "WhatsApp Trade Desk",
-      "waLink": "+971 55 865 2898 · Instant Chat →",
+      "waLink": "+971 55 865 2898 · Instant Chat",
       "emailTitle": "Email / BOQ Submissions",
       "hqTitle": "Dubai Headquarters",
       "openMaps": "Open in Google Maps →",

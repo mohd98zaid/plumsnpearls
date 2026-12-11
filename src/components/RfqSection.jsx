@@ -1,17 +1,23 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT } from "../catalog.js";
 import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useLang } from "../context/LanguageContext.jsx";
 
 export function RfqSection({ id = "contact", showMap = false }) {
-  const { t } = useLang();
+  const { t, tObj, lang } = useLang();
+  const [copiedKey, setCopiedKey] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [sector, setSector] = useState("Residential & Smart Villa");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [copiedKey, setCopiedKey] = useState("");
+  useEffect(() => {
+    const sectors = tObj("rfq.sectors");
+    if (Array.isArray(sectors) && sectors.length && !sectors.includes(sector)) {
+      setSector(sectors[0]);
+    }
+  }, [lang]);
 
   const copyText = async (key, value) => {
     try {
@@ -69,23 +75,23 @@ export function RfqSection({ id = "contact", showMap = false }) {
   };
 
   return (
-    <section id={id} className="border-t border-stone-200 bg-white py-9 text-[#16121d] sm:py-16">
+    <section id={id} className="border-t border-stone-200 bg-white py-7 text-[#16121d] sm:py-16">
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-        <div className="mb-6 max-w-2xl sm:mb-9">
+        <div className="mb-5 max-w-2xl sm:mb-9">
           <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
             {t("rfq.eyebrow")}
           </span>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#16121d] sm:text-4xl">
+          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#16121d] sm:mt-2 sm:text-4xl">
             {t("rfq.title")}
           </h2>
-          <p className="mt-3 text-sm text-stone-600 sm:text-base">
+          <p className="mt-2 text-xs text-stone-600 sm:mt-3 sm:text-base">
             {t("rfq.subtitle")}
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="grid min-w-0 gap-3.5 lg:col-span-5">
-            <div className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 sm:p-5">
+        <div className="grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid min-w-0 gap-2.5 sm:gap-3.5 lg:col-span-5">
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
               <div className="flex min-w-0 gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5b1d48]/10 text-[#5b1d48]">
                   <Phone className="h-5 w-5" />
@@ -103,14 +109,14 @@ export function RfqSection({ id = "contact", showMap = false }) {
               <button
                 type="button"
                 onClick={() => copyText("phone", CONTACT.phonePrimary)}
-                className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-[#5b1d48]"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-[#5b1d48]"
               >
                 {copiedKey === "phone" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
                 {copiedKey === "phone" ? t("rfq.copied") : t("rfq.copy")}
               </button>
             </div>
 
-            <div className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 sm:p-5">
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
               <div className="flex min-w-0 gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700">
                   <MessageCircle className="h-5 w-5" />
@@ -121,7 +127,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
                     href={`https://wa.me/${CONTACT.whatsappNumber}`}
                     target="_blank"
                     rel="noopener"
-                    className="mt-1 block text-sm font-medium text-emerald-700 hover:underline"
+                    className="mt-1 block truncate text-xs font-medium text-emerald-700 hover:underline sm:text-sm"
                   >
                     {t("rfq.waLink")}
                   </a>
@@ -131,13 +137,13 @@ export function RfqSection({ id = "contact", showMap = false }) {
                 href={`https://wa.me/${CONTACT.whatsappNumber}`}
                 target="_blank"
                 rel="noopener"
-                className="rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500"
+                className="shrink-0 whitespace-nowrap rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500"
               >
                 {t("rfq.open")}
               </a>
             </div>
 
-            <div className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 sm:p-5">
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
               <div className="flex min-w-0 gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5b1d48]/10 text-[#5b1d48]">
                   <Mail className="h-5 w-5" />
@@ -159,14 +165,14 @@ export function RfqSection({ id = "contact", showMap = false }) {
               </button>
             </div>
 
-            <div className="flex gap-3.5 rounded-2xl border border-stone-200 bg-[#faf9f6] p-5">
+            <div className="flex gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:gap-3.5 sm:p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
                 <MapPin className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-bold text-[#16121d]">{t("rfq.hqTitle")}</h3>
-                <p className="mt-1 text-sm text-stone-700">{CONTACT.addressLine1}</p>
-                <p className="text-sm text-stone-500">{CONTACT.addressLine2}</p>
+                <p className="mt-1 text-xs text-stone-700 sm:text-sm">{t("footer.addressLine1")}</p>
+                <p className="text-xs text-stone-500 sm:text-sm">{t("footer.addressLine2")}</p>
                 <a
                   href={CONTACT.mapsUrl}
                   target="_blank"
@@ -179,7 +185,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
             </div>
           </div>
 
-          <div className="min-w-0 rounded-3xl border border-stone-200 bg-[#faf9f6] p-6 shadow-sm sm:p-8 lg:col-span-7">
+          <div className="min-w-0 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 shadow-sm sm:rounded-3xl sm:p-8 lg:col-span-7">
             <h3 className="text-xl font-bold text-[#16121d] sm:text-2xl">{t("rfq.formTitle")}</h3>
             <p className="mt-1 text-sm text-stone-600">
               {t("rfq.formSub")}
