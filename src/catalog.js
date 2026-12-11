@@ -604,7 +604,26 @@ export const SECTOR_ARCHITECTURE = {
       "Blind & Dimming Actuators",
       "Weather & Presence Sensors",
     ],
-    brands: ["JUNG", "Zennio", "Gira", "MDT", "Somfy"],
+    brands: ["JUNG", "Zennio", "Gira", "MDT Technologies", "Somfy"],
+    industryPath: "/industries/residential-automation",
+    cards: [
+      {
+        imagePath: "touch_screen.jpg",
+        tagKey: "sectors.resCard1Tag",
+        titleKey: "sectors.resCard1Title",
+        descKey: "sectors.resCard1Desc",
+        linkKey: "sectors.resCard1Link",
+        to: "/categories/knx-automation",
+      },
+      {
+        imagePath: "curtain_motors.jpg",
+        tagKey: "sectors.resCard2Tag",
+        titleKey: "sectors.resCard2Title",
+        descKey: "sectors.resCard2Desc",
+        linkKey: "sectors.resCard2Link",
+        to: "/categories/curtain-motors",
+      },
+    ],
   },
   commercial: {
     badge: "COMMERCIAL TOWERS & HOSPITALITY",
@@ -618,7 +637,26 @@ export const SECTOR_ARCHITECTURE = {
       "KNX IP Routers & Metering Gateways",
       "High-Channel DIN Relay Actuators",
     ],
-    brands: ["STEINEL", "ESYLUX", "B.E.G.", "Weinzierl", "Schneider Electric"],
+    brands: ["STEINEL", "ESYLUX", "B.E.G. Luxomat", "Weinzierl", "Schneider Electric"],
+    industryPath: "/industries/commercial-buildings",
+    cards: [
+      {
+        imagePath: "grms_keypad.jpg",
+        tagKey: "sectors.comCard1Tag",
+        titleKey: "sectors.comCard1Title",
+        descKey: "sectors.comCard1Desc",
+        linkKey: "sectors.comCard1Link",
+        to: "/categories/grms",
+      },
+      {
+        imagePath: "presence_thermostat.jpg",
+        tagKey: "sectors.comCard2Tag",
+        titleKey: "sectors.comCard2Title",
+        descKey: "sectors.comCard2Desc",
+        linkKey: "sectors.comCard2Link",
+        to: "/categories/lighting-control",
+      },
+    ],
   },
   industrial: {
     badge: "INDUSTRIAL PANELS & INFRASTRUCTURE",
@@ -633,6 +671,25 @@ export const SECTOR_ARCHITECTURE = {
       "LSZH Bus Cables & Lever Connectors",
     ],
     brands: ["Siemens", "Beckhoff", "WAGO", "Phoenix Contact", "ABB"],
+    industryPath: "/industries/industrial-infrastructure",
+    cards: [
+      {
+        imagePath: "knx_din_modules.jpg",
+        tagKey: "sectors.dinTag",
+        titleKey: "sectors.dinTitle",
+        descKey: "sectors.dinDesc",
+        linkKey: "sectors.dinLink",
+        to: "/categories/industrial-plc",
+      },
+      {
+        imagePath: "industrial_switchgear.jpg",
+        tagKey: "sectors.swTag",
+        titleKey: "sectors.swTitle",
+        descKey: "sectors.swDesc",
+        linkKey: "sectors.swLink",
+        to: "/categories/switchgear",
+      },
+    ],
   },
 };
 

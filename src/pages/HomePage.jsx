@@ -14,15 +14,15 @@ import {
   Zap,
 } from "lucide-react";
 import heroImg from "../../img/hero_automation.jpg";
-import dinImg from "../../prd/knx_din_modules.jpg";
-import switchgearImg from "../../prd/industrial_switchgear.jpg";
 import {
   SECTOR_ARCHITECTURE,
   STATIC_BRANDS,
   STATIC_PRODUCTS,
   fetchBrands,
   fetchProducts,
+  resolveBrandBySlug,
   resolveBrandLogo,
+  resolveProductImg,
 } from "../catalog.js";
 import { BrandTileCompact, ProductCard } from "../components/Cards.jsx";
 import { OnRequestSection } from "../components/OnRequestSection.jsx";
@@ -345,77 +345,77 @@ export function HomePage() {
                 </ul>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-1.5 pt-4">
-                {sectorData.brands.map((b) => (
-                  <span
-                    key={b}
-                    className="rounded-full bg-[#5b1d48]/10 px-3 py-1 text-xs font-semibold text-[#5b1d48]"
+              <div className="mt-6 space-y-4 pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {sectorData.brands.map((b) => {
+                    const matchedBrand = resolveBrandBySlug(b);
+                    return matchedBrand ? (
+                      <Link
+                        key={b}
+                        to={lp(`/brands/${matchedBrand.slug}`)}
+                        className="rounded-full bg-[#5b1d48]/10 px-3 py-1 text-xs font-semibold text-[#5b1d48] transition hover:bg-[#5b1d48] hover:text-white"
+                      >
+                        {b}
+                      </Link>
+                    ) : (
+                      <span
+                        key={b}
+                        className="rounded-full bg-[#5b1d48]/10 px-3 py-1 text-xs font-semibold text-[#5b1d48]"
+                      >
+                        {b}
+                      </span>
+                    );
+                  })}
+                </div>
+                {sectorData.industryPath && (
+                  <Link
+                    to={lp(sectorData.industryPath)}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16121d] transition hover:text-[#5b1d48]"
                   >
-                    {b}
-                  </span>
-                ))}
+                    {t("sectors.exploreSector")} <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
               </div>
             </div>
 
-            {/* Hardware Photography Bento Cards */}
+            {/* Hardware Photography Bento Cards (updates per selected sector tab) */}
             <div className="grid gap-4 sm:gap-5 lg:col-span-7">
-              <article className="group grid overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition hover:shadow-md sm:grid-cols-2 sm:rounded-3xl">
-                <div className="relative h-40 overflow-hidden bg-stone-100 sm:h-auto sm:min-h-[200px]">
-                  <img
-                    src={dinImg}
-                    alt="KNX DIN-rail bus power supply, switching actuator, IP router and energy meter"
-                    width={600}
-                    height={440}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-col justify-center gap-1.5 p-4 sm:gap-2.5 sm:p-6">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
-                    {t("sectors.dinTag")}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#16121d] sm:text-xl">{t("sectors.dinTitle")}</h3>
-                  <p className="text-xs leading-relaxed text-stone-600 sm:text-sm">
-                    {t("sectors.dinDesc")}
-                  </p>
-                  <Link
-                    to={lp("/categories/industrial-plc")}
-                    className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
+              {(sectorData.cards || []).map((card) => {
+                const titleText = t(card.titleKey);
+                return (
+                  <article
+                    key={`${sector}-${card.to}`}
+                    className="group grid overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition hover:shadow-md sm:grid-cols-2 sm:rounded-3xl"
                   >
-                    {t("sectors.dinLink")} <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </article>
-
-              <article className="group grid overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition hover:shadow-md sm:grid-cols-2 sm:rounded-3xl">
-                <div className="relative h-40 overflow-hidden bg-stone-100 sm:h-auto sm:min-h-[200px]">
-                  <img
-                    src={switchgearImg}
-                    alt="Industrial MCBs, surge protection, contactors, and lever terminal connectors"
-                    width={600}
-                    height={440}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-col justify-center gap-1.5 p-4 sm:gap-2.5 sm:p-6">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#b9893e]">
-                    {t("sectors.swTag")}
-                  </span>
-                  <h3 className="text-lg font-bold text-[#16121d] sm:text-xl">{t("sectors.swTitle")}</h3>
-                  <p className="text-xs leading-relaxed text-stone-600 sm:text-sm">
-                    {t("sectors.swDesc")}
-                  </p>
-                  <Link
-                    to={lp("/categories/switchgear")}
-                    className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
-                  >
-                    {t("sectors.swLink")} <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </article>
+                    <div className="relative h-40 overflow-hidden bg-stone-100 sm:h-auto sm:min-h-[200px]">
+                      <img
+                        src={resolveProductImg(card.imagePath)}
+                        alt={titleText}
+                        width={600}
+                        height={440}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-center gap-1.5 p-4 sm:gap-2.5 sm:p-6">
+                      <span className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
+                        {t(card.tagKey)}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#16121d] sm:text-xl">{titleText}</h3>
+                      <p className="text-xs leading-relaxed text-stone-600 sm:text-sm">
+                        {t(card.descKey)}
+                      </p>
+                      <Link
+                        to={lp(card.to)}
+                        className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
+                      >
+                        {t(card.linkKey)} <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>
