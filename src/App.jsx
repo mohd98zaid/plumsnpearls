@@ -65,9 +65,13 @@ const ROUTE_DEFS = [
   ["/contact", <ContactPage />],
 ];
 
+const rawBase =
+  (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.BASE_URL) || "/";
+const routerBase = rawBase !== "/" ? rawBase.replace(/\/+$/, "") : undefined;
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBase}>
       <LanguageProvider>
         <BoqProvider>
           <SiteLayout>

@@ -16,7 +16,7 @@ export function LanguageProvider({ children }) {
 
   const [lang, setLangState] = useState(() => {
     try {
-      const { lang: urlLang } = stripLangPrefix(window.location.pathname || "/");
+      const { lang: urlLang } = stripLangPrefix(location.pathname || "/");
       if (urlLang === "ar") return "ar";
       const params = new URLSearchParams(window.location.search);
       const qLang = params.get("lang")?.trim().toLowerCase();

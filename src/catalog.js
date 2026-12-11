@@ -645,19 +645,35 @@ export function escHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+export function withBaseUrl(relPath) {
+  const base =
+    (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.BASE_URL) || "/";
+  if (!relPath) return base;
+  if (/^https?:\/\//i.test(relPath)) return relPath;
+  const cleanBase = base.endsWith("/") ? base : `${base}/`;
+  const cleanRel = String(relPath).replace(/^\/+/, "");
+  return `${cleanBase}${cleanRel}`;
+}
+
 export function resolveProductImg(imagePath) {
-  if (!imagePath) return "/prd/controllers.jpg";
-  if (imagePath.startsWith("http") || imagePath.startsWith("/")) return imagePath;
-  return imagePath.includes("/") ? `/${imagePath}` : `/prd/${imagePath}`;
+  if (!imagePath) return withBaseUrl("prd/controllers.jpg");
+  if (imagePath.startsWith("http")) return imagePath;
+  if (imagePath.startsWith("/")) return withBaseUrl(imagePath);
+  return withBaseUrl(imagePath.includes("/") ? imagePath : `prd/${imagePath}`);
 }
 
 export function resolveBrandLogo(logoPath) {
   if (!logoPath) return null;
-  if (logoPath.startsWith("http") || logoPath.startsWith("/")) return logoPath;
-  return logoPath.includes("/") ? `/${logoPath}` : `/bnd/${logoPath}`;
+  if (logoPath.startsWith("http")) return logoPath;
+  if (logoPath.startsWith("/")) return withBaseUrl(logoPath);
+  return withBaseUrl(logoPath.includes("/") ? logoPath : `bnd/${logoPath}`);
 }
 
-let phpApiStatus = null; // null = unknown, true = active PHP/MySQL, false = static build host
+const isStaticOnlyHost =
+  (typeof window !== "undefined" && /\.github\.io$/i.test(window.location.hostname || "")) ||
+  (typeof import.meta !== "undefined" && Boolean(import.meta.env?.VITE_STATIC_ONLY === "1"));
+
+let phpApiStatus = isStaticOnlyHost ? false : null; // null = unknown, true = active PHP/MySQL, false = static build host
 
 function isJsonResponse(res) {
   return Boolean(res && (res.headers.get("content-type") || "").toLowerCase().includes("application/json"));

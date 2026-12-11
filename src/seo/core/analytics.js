@@ -50,8 +50,11 @@ export function trackSeoEvent(eventName, metadata = {}) {
   }
 
   try {
-    const body = JSON.stringify(payload);
-    if (navigator.sendBeacon) {
+    const isStaticHost =
+      /\.github\.io$/i.test(window.location.hostname || "") ||
+      (typeof import.meta !== "undefined" && import.meta.env?.VITE_STATIC_ONLY === "1");
+    if (!isStaticHost && navigator.sendBeacon) {
+      const body = JSON.stringify(payload);
       const blob = new Blob([body], { type: "application/json" });
       navigator.sendBeacon("/api/seo.php?action=event", blob);
     }
