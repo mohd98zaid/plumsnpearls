@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT } from "../catalog.js";
 import { trackSeoEvent } from "../seo/core/analytics.js";
@@ -7,6 +7,23 @@ import { useLang } from "../context/LanguageContext.jsx";
 export function RfqSection({ id = "contact", showMap = false }) {
   const { t, tObj, lang } = useLang();
   const [copiedKey, setCopiedKey] = useState("");
+  const mapContainerRef = useRef(null);
+  const [mapRenderKey, setMapRenderKey] = useState(0);
+
+  useEffect(() => {
+    if (!showMap || !mapContainerRef.current) return;
+    let lastBucket = Math.round(mapContainerRef.current.clientWidth / 120);
+    const onResize = () => {
+      if (!mapContainerRef.current) return;
+      const nextBucket = Math.round(mapContainerRef.current.clientWidth / 120);
+      if (nextBucket !== lastBucket) {
+        lastBucket = nextBucket;
+        setMapRenderKey((k) => k + 1);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [showMap]);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [sector, setSector] = useState("Residential & Smart Villa");
@@ -287,11 +304,18 @@ export function RfqSection({ id = "contact", showMap = false }) {
         </div>
 
         {showMap && (
-          <div className="mt-10 overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-sm">
+          <div
+            ref={mapContainerRef}
+            className="mt-6 h-64 w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-sm sm:mt-10 sm:h-80 sm:rounded-3xl"
+          >
             <iframe
+              key={mapRenderKey}
               title="Plums and Pearls FZE LLC · Deira, Dubai Location Map"
               src="https://maps.google.com/maps?q=Eternity%20Hub%20Business%20Centre%20Deira%20Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
-              className="h-72 w-full border-0 sm:h-80"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              className="block h-full w-full border-0"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
