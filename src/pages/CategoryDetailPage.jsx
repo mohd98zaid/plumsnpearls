@@ -23,7 +23,7 @@ import { NotFoundPage } from "./NotFoundPage.jsx";
 
 export function CategoryDetailPage() {
   const { slug } = useParams();
-  const { lang } = useLang();
+  const { t, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const [products, setProducts] = useState(STATIC_PRODUCTS);
@@ -60,12 +60,12 @@ export function CategoryDetailPage() {
         <SeoHead title={idxTitle} description={idxDesc} path="/categories" lang={effectiveLang} jsonLd={idxGraph} />
         <section className="bg-arch-grid border-b border-stone-200/80 py-9 sm:py-12">
           <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-            <Breadcrumbs lang={effectiveLang} items={[{ label: effectiveLang === "ar" ? "الفئات" : "Categories" }]} />
+            <Breadcrumbs lang={effectiveLang} items={[{ label: t("categoryDetail.crumb") }]} />
             <h1 className="text-2xl font-bold text-[#16121d] sm:text-4xl">
-              {effectiveLang === "ar" ? "فئات الأجهزة والمكونات الهندسية" : "Engineering Component Categories"}
+              {t("categoryDetail.indexTitle")}
             </h1>
             <p className="mt-2 max-w-2xl text-xs text-stone-600 sm:text-sm">
-              Dedicated landing hubs organized by protocol, control layer, and procurement family.
+              {t("categoryDetail.indexLead")}
             </p>
           </div>
         </section>
@@ -82,7 +82,7 @@ export function CategoryDetailPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#5b1d48]">
-                      <span>{count} Components</span>
+                      <span>{t("categoryDetail.componentsCount", { count })}</span>
                       <span>{(cat.protocols || [])[0] || "OEM"}</span>
                     </div>
                     <h2 className="mt-2 text-lg font-bold text-[#16121d] group-hover:text-[#5b1d48]">
@@ -93,7 +93,7 @@ export function CategoryDetailPage() {
                     </p>
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#5b1d48]">
-                    Explore Category <ArrowRight className="h-3.5 w-3.5" />
+                    {t("categoryDetail.exploreCta")} <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>
               );
@@ -156,7 +156,7 @@ export function CategoryDetailPage() {
           <Breadcrumbs
             lang={effectiveLang}
             items={[
-              { label: effectiveLang === "ar" ? "الفئات" : "Categories", to: "/categories" },
+              { label: t("categoryDetail.crumb"), to: "/categories" },
               { label: heading },
             ]}
           />
@@ -181,7 +181,7 @@ export function CategoryDetailPage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           {(category.guidance || []).length > 0 && (
             <div className="mb-8 rounded-3xl border border-stone-200 bg-[#faf9f6] p-6">
-              <h2 className="text-base font-bold text-[#16121d]">Procurement &amp; Selection Guidance</h2>
+              <h2 className="text-base font-bold text-[#16121d]">{t("categoryDetail.guidanceTitle")}</h2>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {category.guidance.map((g) => (
                   <li key={g} className="flex items-start gap-2 text-xs leading-relaxed text-stone-700 sm:text-sm">
@@ -195,10 +195,10 @@ export function CategoryDetailPage() {
 
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-bold text-[#16121d]">
-              {heading} Hardware ({matched.length} Items)
+              {t("categoryDetail.hardwareTitle", { name: heading, count: matched.length })}
             </h2>
             <Link to={lp("/products")} className="inline-flex items-center gap-1 text-xs font-bold text-[#5b1d48] hover:underline">
-              Open Full Searchable Catalog <ArrowRight className="h-3.5 w-3.5" />
+              {t("categoryDetail.openFullCatalog")} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -210,7 +210,7 @@ export function CategoryDetailPage() {
 
           {(category.faqs || []).length > 0 && (
             <div className="mt-10 border-t border-stone-200 pt-8">
-              <h2 className="text-lg font-bold text-[#16121d]">Technical FAQs</h2>
+              <h2 className="text-lg font-bold text-[#16121d]">{t("categoryDetail.faqTitle")}</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {category.faqs.map((faq) => (
                   <article key={faq.q} className="rounded-2xl border border-stone-200 bg-[#faf9f6] p-5">
@@ -223,7 +223,7 @@ export function CategoryDetailPage() {
           )}
 
           <div className="mt-10 border-t border-stone-200 pt-6">
-            <h2 className="text-sm font-bold text-[#16121d]">Related Categories</h2>
+            <h2 className="text-sm font-bold text-[#16121d]">{t("categoryDetail.relatedTitle")}</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {CATEGORY_TAXONOMY.filter((c) => c.slug !== category.slug).slice(0, 6).map((c) => (
                 <Link

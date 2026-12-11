@@ -166,7 +166,7 @@ export function ProductsPage() {
 
             <div className="grid grid-cols-2 gap-2 sm:flex sm:w-auto">
               <select
-                aria-label="Filter by OEM Brand"
+                aria-label={t("catalog.allOemBrands")}
                 value={brandFilter}
                 onChange={(e) => {
                   setBrandFilter(e.target.value);

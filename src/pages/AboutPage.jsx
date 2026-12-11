@@ -73,7 +73,7 @@ export function AboutPage() {
 
         <div className="relative mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-3 flex items-center gap-2 text-xs font-medium text-stone-500">
-            <Link to="/" className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
+            <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
             <span>/</span>
             <span className="font-semibold text-[#5b1d48]">{t("pages.aboutCrumb")}</span>
           </div>
@@ -107,14 +107,14 @@ export function AboutPage() {
 
               <div className="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
                 <Link
-                  to="/products"
+                  to={lp("/products")}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#16121d] px-4 py-2.5 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#5b1d48] sm:flex-none sm:px-6 sm:py-3 sm:text-xs"
                 >
                   {t("about.browseCta")}
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </Link>
                 <Link
-                  to="/contact"
+                  to={lp("/contact")}
                   className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold text-[#16121d] transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:px-6 sm:py-3 sm:text-xs"
                 >
                   {t("about.reqQuote")}
@@ -238,7 +238,7 @@ export function AboutPage() {
               </h2>
             </div>
             <Link
-              to="/brands"
+              to={lp("/brands")}
               className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-[#faf9f6] px-4 py-2 text-xs font-bold text-[#16121d] transition hover:border-[#5b1d48] hover:text-[#5b1d48]"
             >
               {t("about.brandsCta")} <ArrowRight className="h-3.5 w-3.5" />
@@ -278,7 +278,7 @@ export function AboutPage() {
               </div>
             </div>
             <Link
-              to="/contact"
+              to={lp("/contact")}
               className="inline-flex items-center gap-2 rounded-full bg-[#5b1d48] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#461537]"
             >
               {t("about.reqQuote")} <ArrowRight className="h-3.5 w-3.5" />

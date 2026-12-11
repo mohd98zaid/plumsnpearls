@@ -95,6 +95,11 @@ export function LanguageProvider({ children }) {
     return (map && map[raw]) || raw;
   };
 
+  const tOrigin = (raw) => {
+    const map = tObj("originsMap");
+    return (map && map[raw]) || raw;
+  };
+
   return (
     <LanguageContext.Provider
       value={{
@@ -107,6 +112,7 @@ export function LanguageProvider({ children }) {
         tObj,
         tCat,
         tDomain,
+        tOrigin,
       }}
     >
       {children}

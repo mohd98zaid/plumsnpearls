@@ -19,7 +19,7 @@ import { NotFoundPage } from "./NotFoundPage.jsx";
 
 export function TopicLandingPage({ group }) {
   const { slug } = useParams();
-  const { lang } = useLang();
+  const { t, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
 
@@ -32,10 +32,10 @@ export function TopicLandingPage({ group }) {
 
   const groupLabel =
     group === "industries"
-      ? effectiveLang === "ar" ? "القطاعات" : "Industries"
+      ? t("topicLanding.industriesCrumb")
       : group === "solutions"
-        ? effectiveLang === "ar" ? "الحلول" : "Solutions"
-        : effectiveLang === "ar" ? "التوريد والمنتجات حسب الطلب" : "Sourcing";
+        ? t("topicLanding.solutionsCrumb")
+        : t("topicLanding.sourcingCrumb");
 
   const activeSlug = slug || (group === "sourcing" ? "index" : null);
 
@@ -60,8 +60,12 @@ export function TopicLandingPage({ group }) {
         <section className="bg-arch-grid border-b border-stone-200/80 py-9 sm:py-12">
           <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
             <Breadcrumbs lang={effectiveLang} items={[{ label: groupLabel }]} />
-            <h1 className="text-2xl font-bold text-[#16121d] sm:text-4xl">{groupLabel} Component Supply</h1>
-            <p className="mt-2 max-w-2xl text-xs text-stone-600 sm:text-sm">{idxDesc}</p>
+            <h1 className="text-2xl font-bold text-[#16121d] sm:text-4xl">
+              {t("topicLanding.supplyTitle", { label: groupLabel })}
+            </h1>
+            <p className="mt-2 max-w-2xl text-xs text-stone-600 sm:text-sm">
+              {t("topicLanding.indexDesc")}
+            </p>
           </div>
         </section>
 
@@ -83,7 +87,7 @@ export function TopicLandingPage({ group }) {
                   {effectiveLang === "ar" ? item.arSummary || item.summary : item.summary}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#5b1d48]">
-                  Explore Scope <ArrowRight className="h-3.5 w-3.5" />
+                  {t("topicLanding.exploreScope")} <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             ))}
@@ -148,7 +152,7 @@ export function TopicLandingPage({ group }) {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-6">
-              <h2 className="text-base font-bold text-[#16121d]">Supported Supply Scope</h2>
+              <h2 className="text-base font-bold text-[#16121d]">{t("topicLanding.supportedScope")}</h2>
               <ul className="mt-3 space-y-2.5">
                 {(item.highlights || []).map((h) => (
                   <li key={h} className="flex items-start gap-2 text-xs leading-relaxed text-stone-700 sm:text-sm">
@@ -160,7 +164,7 @@ export function TopicLandingPage({ group }) {
             </div>
 
             <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-6">
-              <h2 className="text-base font-bold text-[#16121d]">Categories &amp; OEM Manufacturers</h2>
+              <h2 className="text-base font-bold text-[#16121d]">{t("topicLanding.catsAndBrands")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {(item.categorySlugs || []).map((cSlug) => (
                   <Link
@@ -193,13 +197,13 @@ export function TopicLandingPage({ group }) {
                   className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  WhatsApp Procurement Desk
+                  {t("topicLanding.whatsappDesk")}
                 </a>
                 <Link
                   to={lp("/contact")}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#16121d] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#5b1d48]"
                 >
-                  Open RFQ Form
+                  {t("topicLanding.openRfq")}
                 </Link>
               </div>
             </div>
@@ -207,7 +211,7 @@ export function TopicLandingPage({ group }) {
 
           {group === "sourcing" && (
             <div className="border-t border-stone-200 pt-6">
-              <h2 className="mb-3 text-sm font-bold text-[#16121d]">All Sourcing Services</h2>
+              <h2 className="mb-3 text-sm font-bold text-[#16121d]">{t("topicLanding.allSourcing")}</h2>
               <div className="flex flex-wrap gap-2">
                 {SOURCING_PAGES.map((s) => (
                   <Link

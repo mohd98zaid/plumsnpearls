@@ -317,11 +317,12 @@ function BoqDrawer() {
 
 function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, addItem, setDrawerOpen } = useBoq();
-  const { t, tCat } = useLang();
+  const { t, tCat, lang } = useLang();
   if (!quickViewProduct) return null;
 
   const p = quickViewProduct;
   const id = encodeURIComponent(p.id || p.static_id || "");
+  const effectiveLang = lang === "ar" ? "ar" : "en";
 
   return (
     <div className="fixed inset-0 z-[1250] flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
@@ -384,7 +385,7 @@ function QuickViewModal() {
               {t("quickView.addBoq")}
             </button>
             <Link
-              to={`/product/${id}`}
+              to={buildLocalizedPath(`/product/${id}`, effectiveLang)}
               onClick={() => setQuickViewProduct(null)}
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-stone-300 px-4 py-2.5 text-xs font-semibold text-[#16121d] transition hover:border-[#16121d]"
             >
@@ -550,7 +551,7 @@ export function SiteLayout({ children }) {
       {/* Clean Frosted Editorial Navbar */}
       <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#faf9f6]/88 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[74px] sm:gap-2.5 sm:px-6 lg:px-8">
-          <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link to={lp("/")} className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white p-1 shadow-sm sm:h-10 sm:w-10">
               <img src={logoImg} alt="Plums and Pearls FZE LLC Logo" width={40} height={40} loading="eager" className="h-full w-full object-contain" />
             </div>
@@ -637,7 +638,7 @@ export function SiteLayout({ children }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <Link to="/" className="flex items-center gap-3">
+              <Link to={lp("/")} className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1">
                   <img src={logoImg} alt="Plums and Pearls Logo" width={40} height={40} loading="lazy" className="h-full w-full object-contain" />
                 </div>
@@ -660,8 +661,8 @@ export function SiteLayout({ children }) {
                 <li><Link to={lp("/about")} className="hover:text-white">{t("nav.about")}</Link></li>
                 <li><Link to={lp("/brands")} className="hover:text-white">{t("nav.brands")} ({STATIC_BRANDS.length}+)</Link></li>
                 <li><Link to={lp("/products")} className="hover:text-white">{t("nav.products")} ({STATIC_PRODUCTS.length}+)</Link></li>
-                <li><Link to={lp("/sourcing")} className="hover:text-white">{effectiveLang === "ar" ? "المنتجات حسب الطلب" : "Products on Request"}</Link></li>
-                <li><Link to={lp("/knowledge")} className="hover:text-white">{effectiveLang === "ar" ? "مركز المعرفة" : "Knowledge Center"}</Link></li>
+                <li><Link to={lp("/sourcing")} className="hover:text-white">{t("footer.productsOnRequest")}</Link></li>
+                <li><Link to={lp("/knowledge")} className="hover:text-white">{t("footer.knowledgeCenter")}</Link></li>
                 <li><Link to={lp("/contact")} className="hover:text-white">{t("nav.contact")}</Link></li>
               </ul>
             </div>
@@ -674,7 +675,7 @@ export function SiteLayout({ children }) {
                 <li><Link to={lp("/categories/knx-actuators")} className="hover:text-white">{t("footer.catMotion")}</Link></li>
                 <li><Link to={lp("/categories/switchgear")} className="hover:text-white">{t("footer.catSwitchgear")}</Link></li>
                 <li><Link to={lp("/categories/din-rail-power-supplies")} className="hover:text-white">{t("footer.catPower")}</Link></li>
-                <li><Link to={lp("/categories")} className="text-amber-300 hover:text-white">{effectiveLang === "ar" ? "جميع الفئات" : "All Categories"}</Link></li>
+                <li><Link to={lp("/categories")} className="text-amber-300 hover:text-white">{t("footer.allCategories")}</Link></li>
               </ul>
             </div>
 

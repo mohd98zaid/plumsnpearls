@@ -16,37 +16,33 @@ import { NotFoundPage } from "./NotFoundPage.jsx";
 
 export function KnowledgePage() {
   const { slug } = useParams();
-  const { lang } = useLang();
+  const { t, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
 
   if (!slug) {
-    const title =
-      effectiveLang === "ar"
-        ? "مركز المعرفة الهندسية لأتمتة المباني والصناعة | بلومز آند بيرلز"
-        : "Engineering Knowledge Center: KNX, PLC, DALI-2 & BOQ Guides | Plums & Pearls";
-    const desc =
-      "Practical procurement and engineering guides covering KNX topology, BACnet vs Modbus, DALI-2 tunable white lighting, hospitality GRMS, PLC sizing, and OEM part identification.";
+    const title = t("knowledge.indexTitle");
+    const desc = t("knowledge.indexDesc");
 
     return (
       <>
         <SeoHead
-          title={title}
+          title={`${title} | Plums & Pearls`}
           description={desc}
           path="/knowledge"
           lang={effectiveLang}
           jsonLd={wrapGraph([
             buildBreadcrumbSchema([
-              { name: "Home", path: lp("/") },
-              { name: "Knowledge Center", path: lp("/knowledge") },
+              { name: t("nav.home"), path: lp("/") },
+              { name: t("knowledge.crumb"), path: lp("/knowledge") },
             ]),
           ])}
         />
         <section className="bg-arch-grid border-b border-stone-200/80 py-9 sm:py-12">
           <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-            <Breadcrumbs lang={effectiveLang} items={[{ label: effectiveLang === "ar" ? "مركز المعرفة" : "Knowledge Center" }]} />
+            <Breadcrumbs lang={effectiveLang} items={[{ label: t("knowledge.crumb") }]} />
             <h1 className="text-2xl font-bold text-[#16121d] sm:text-4xl">
-              {effectiveLang === "ar" ? "مركز المعرفة التقنية الهندسية" : "Technical Automation & Procurement Knowledge Center"}
+              {t("knowledge.indexTitle")}
             </h1>
             <p className="mt-2 max-w-2xl text-xs leading-relaxed text-stone-600 sm:text-sm">{desc}</p>
           </div>
@@ -63,10 +59,10 @@ export function KnowledgePage() {
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5b1d48]">
                     <span className="inline-flex items-center gap-1">
-                      <BookOpen className="h-3.5 w-3.5" /> Technical Guide
+                      <BookOpen className="h-3.5 w-3.5" /> {t("knowledge.guideTag")}
                     </span>
                     <span className="inline-flex items-center gap-1 text-stone-500">
-                      <Clock className="h-3 w-3" /> {a.readMinutes} min
+                      <Clock className="h-3 w-3" /> {a.readMinutes} {t("knowledge.minShort")}
                     </span>
                   </div>
                   <h2 className="mt-2 text-base font-bold text-[#16121d] group-hover:text-[#5b1d48]">
@@ -77,7 +73,7 @@ export function KnowledgePage() {
                   </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#5b1d48]">
-                  Read Guide <ArrowRight className="h-3.5 w-3.5" />
+                  {t("knowledge.readGuide")} <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             ))}
@@ -123,17 +119,17 @@ export function KnowledgePage() {
           <Breadcrumbs
             lang={effectiveLang}
             items={[
-              { label: effectiveLang === "ar" ? "مركز المعرفة" : "Knowledge Center", to: "/knowledge" },
+              { label: t("knowledge.crumb"), to: "/knowledge" },
               { label: title },
             ]}
           />
 
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-stone-500">
-            <span>By Plums and Pearls FZE LLC Engineering Supply Desk</span>
+            <span>{t("knowledge.authorLabel")}</span>
             <span>·</span>
-            <time dateTime={art.updatedAt}>Updated {art.updatedAt}</time>
+            <time dateTime={art.updatedAt}>{t("knowledge.updatedPrefix")} {art.updatedAt}</time>
             <span>·</span>
-            <span>{art.readMinutes} min read</span>
+            <span>{art.readMinutes} {t("knowledge.minReadSuffix")}</span>
           </div>
 
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16121d] sm:text-4xl">
@@ -142,7 +138,7 @@ export function KnowledgePage() {
 
           <div className="mt-6 rounded-3xl border border-[#5b1d48]/20 bg-[#faf9f6] p-5 sm:p-6">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
-              Direct Summary
+              {t("knowledge.summaryTitle")}
             </p>
             <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#16121d] sm:text-base">
               {directAnswer}
@@ -183,7 +179,7 @@ export function KnowledgePage() {
 
           {(art.faqs || []).length > 0 && (
             <div className="mt-8 border-t border-stone-200 pt-7">
-              <h2 className="text-lg font-bold text-[#16121d]">Frequently Asked Questions</h2>
+              <h2 className="text-lg font-bold text-[#16121d]">{t("knowledge.faqTitle")}</h2>
               <div className="mt-3 space-y-3">
                 {art.faqs.map((f) => (
                   <div key={f.q} className="rounded-2xl border border-stone-200 bg-[#faf9f6] p-4">
@@ -197,8 +193,8 @@ export function KnowledgePage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#16101f] p-6 text-white">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Hardware Procurement</p>
-              <p className="mt-1 text-base font-bold">Ready to request BOQ pricing from Dubai?</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-amber-300">{t("knowledge.procurementEyebrow")}</p>
+              <p className="mt-1 text-base font-bold">{t("knowledge.procurementHeading")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {art.categorySlug && (
@@ -206,14 +202,14 @@ export function KnowledgePage() {
                   to={lp(`/categories/${art.categorySlug}`)}
                   className="rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold text-[#16121d]"
                 >
-                  Browse Related Hardware
+                  {t("knowledge.browseHardware")}
                 </Link>
               )}
               <Link
                 to={lp("/contact")}
                 className="rounded-full border border-white/25 px-5 py-2.5 text-xs font-bold text-white hover:border-amber-300"
               >
-                Submit RFQ
+                {t("knowledge.submitRfq")}
               </Link>
             </div>
           </div>

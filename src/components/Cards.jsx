@@ -59,7 +59,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-2.5 sm:gap-2 sm:p-4">
         <div className="flex items-center justify-between gap-1.5 text-[10px] font-medium text-stone-500 sm:text-[11px]">
           <span className="truncate font-semibold text-[#5b1d48]">
-            {product.brandRefs || "Global Tier-1 OEM"}
+            {product.brandRefs || t("brands.oemPartner")}
           </span>
           <span className="hidden shrink-0 font-mono text-[10px] text-stone-400 sm:inline">
             {product.code || "SPEC"}
@@ -136,7 +136,7 @@ export function BrandVisual({ brand }) {
 }
 
 export function BrandTileCompact({ brand }) {
-  const { lang } = useLang();
+  const { lang, tOrigin } = useLang();
   const brandSlug = brand.slug || slugify(brand.name);
   const to = buildLocalizedPath(`/brands/${brandSlug}`, lang === "ar" ? "ar" : "en");
   return (
@@ -152,7 +152,7 @@ export function BrandTileCompact({ brand }) {
           {brand.name}
         </span>
         <span className="hidden shrink-0 text-[11px] font-medium text-stone-400 sm:inline">
-          {brand.origin || "OEM"}
+          {tOrigin(brand.origin || "OEM")}
         </span>
       </div>
     </Link>
@@ -161,7 +161,7 @@ export function BrandTileCompact({ brand }) {
 
 export function BrandDirectoryCard({ brand }) {
   const { addItem, setDrawerOpen } = useBoq();
-  const { t, tDomain, lang } = useLang();
+  const { t, tDomain, tOrigin, lang } = useLang();
   const brandSlug = brand.slug || slugify(brand.name);
   const brandHref = buildLocalizedPath(`/brands/${brandSlug}`, lang === "ar" ? "ar" : "en");
 
@@ -189,7 +189,7 @@ export function BrandDirectoryCard({ brand }) {
           </span>
           {brand.origin && (
             <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-medium text-stone-600">
-              {brand.origin}
+              {tOrigin(brand.origin)}
             </span>
           )}
         </div>
@@ -206,7 +206,7 @@ export function BrandDirectoryCard({ brand }) {
             to={brandHref}
             className="inline-flex items-center gap-1 rounded-full bg-[#16121d] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#5b1d48]"
           >
-            View {brand.name} Lines
+            {t("brands.viewLines", { name: brand.name })}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
           <button

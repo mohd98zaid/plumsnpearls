@@ -46,7 +46,7 @@ export function ContactPage() {
       <section className="bg-arch-grid border-b border-stone-200/80 py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-4 flex items-center gap-2 text-xs font-medium text-stone-500">
-            <Link to="/" className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
+            <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
             <span>/</span>
             <span className="font-semibold text-[#5b1d48]">{t("pages.contactCrumb")}</span>
           </div>

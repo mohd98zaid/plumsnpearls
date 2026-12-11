@@ -126,8 +126,8 @@ export function ProductDetailPage() {
   const productJsonLd = wrapGraph([
     buildProductSchema(product, lp(baseProductPath), productImgAbs),
     buildBreadcrumbSchema([
-      { name: effectiveLang === "ar" ? "الرئيسية" : "Home", path: lp("/") },
-      { name: effectiveLang === "ar" ? "الكتالوج" : "Products", path: lp("/products") },
+      { name: t("nav.home"), path: lp("/") },
+      { name: t("nav.products"), path: lp("/products") },
       ...(matchingCategoryHub
         ? [
             {
@@ -195,7 +195,7 @@ export function ProductDetailPage() {
               <span className="font-mono text-xs font-semibold text-amber-300">
                 {product.manufacturer_part_number
                   ? `MPN: ${product.manufacturer_part_number}`
-                  : `Ref: ${product.code || "OEM SPEC"}`}
+                  : `${t("productDetail.refPrefix")}: ${product.code || "OEM SPEC"}`}
               </span>
               <span className="font-mono text-xs text-emerald-400">
                 {product.leadTime || t("productDetail.available")}
@@ -219,7 +219,7 @@ export function ProductDetailPage() {
               )}
               {product.product_type === "component_family" && (
                 <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-600">
-                  Sourcing Family
+                  {t("productDetail.sourcingFamily")}
                 </span>
               )}
             </div>
@@ -232,7 +232,7 @@ export function ProductDetailPage() {
                 <strong className="text-[#16121d]">{product.protocols}</strong>
               </span>
               <span>
-                {manufacturer ? "OEM Manufacturer:" : t("productDetail.recommendedOems")}{" "}
+                {manufacturer ? t("productDetail.oemManufacturer") : t("productDetail.recommendedOems")}{" "}
                 {matchingBrand ? (
                   <Link
                     to={lp(`/brands/${matchingBrand.slug || slugify(matchingBrand.name)}`)}
@@ -282,7 +282,7 @@ export function ProductDetailPage() {
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#5b1d48] hover:underline"
                   >
-                    OEM Reference Datasheet <ExternalLink className="h-3.5 w-3.5" />
+                    {t("productDetail.refDatasheet")} <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>

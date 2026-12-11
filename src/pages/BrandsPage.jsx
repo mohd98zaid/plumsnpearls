@@ -194,7 +194,7 @@ export function BrandsPage() {
                 {t("brands.ctaWaBtn")}
               </a>
               <Link
-                to="/contact"
+                to={lp("/contact")}
                 className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-xs font-bold text-[#16121d] hover:bg-amber-200"
               >
                 {t("brands.ctaRfqBtn")}

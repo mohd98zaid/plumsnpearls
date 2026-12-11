@@ -1,13 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { buildLocalizedPath } from "../config/languages.config.js";
+import { useLang } from "../../context/LanguageContext.jsx";
 
 export function Breadcrumbs({ items = [], lang = "en" }) {
+  const { t } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   return (
     <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-medium text-stone-500">
       <Link to={buildLocalizedPath("/", effectiveLang)} className="hover:text-[#5b1d48]">
-        {effectiveLang === "ar" ? "الرئيسية" : "Home"}
+        {t("nav.home")}
       </Link>
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
