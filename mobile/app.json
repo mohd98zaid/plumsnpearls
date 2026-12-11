@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Plums & Pearls",
+    "slug": "plums-pearls-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f182b"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.plumsnpearls.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0f182b"
+      },
+      "package": "com.plumsnpearls.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Plums & Pearls needs access to your photos to upload product images.",
+          "cameraPermission": "Plums & Pearls needs camera access to photograph new products."
+        }
+      ]
+    ]
+  }
+}

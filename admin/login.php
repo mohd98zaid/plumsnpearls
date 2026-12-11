@@ -17,21 +17,35 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = trim($_POST['password'] ?? '');
+    $throttleKey = 'web_login_' . strtolower($username ?: 'anon');
+    $wait = isLoginThrottled($throttleKey);
 
-    if ($username && $password) {
-        $db   = getDB();
-        $stmt = $db->prepare('SELECT id, password_hash FROM admin_users WHERE username = ?');
-        $stmt->execute([$username]);
-        $user = $stmt->fetch();
+    if ($wait > 0) {
+        $error = "Too many failed login attempts. Please wait {$wait} seconds.";
+    } elseif ($username && $password) {
+        try {
+            $db   = getDB();
+            $stmt = $db->prepare('SELECT id, password_hash FROM admin_users WHERE username = ?');
+            $stmt->execute([$username]);
+            $user = $stmt->fetch();
 
-        if ($user && password_verify($password, $user['password_hash'])) {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_id']        = $user['id'];
-            header('Location: dashboard.php');
-            exit;
+            if ($user && password_verify($password, $user['password_hash'])) {
+                clearLoginThrottle($throttleKey);
+                session_regenerate_id(true);
+                $_SESSION['admin_logged_in'] = true;
+                $_SESSION['admin_id']        = $user['id'];
+                header('Location: dashboard.php');
+                exit;
+            }
+            recordLoginFailure($throttleKey);
+            $error = 'Invalid username or password.';
+        } catch (\PDOException $e) {
+            error_log('admin/login.php DB error: ' . $e->getMessage());
+            $error = 'Service temporarily unavailable. Please try again.';
         }
+    } else {
+        $error = 'Invalid username or password.';
     }
-    $error = 'Invalid username or password.';
 }
 ?>
 <!DOCTYPE html>

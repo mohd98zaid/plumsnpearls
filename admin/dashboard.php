@@ -61,9 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
         $row->execute([$id]);
         $r = $row->fetch();
         if ($r) {
-            $f = __DIR__ . '/../prd/' . basename($r['image_path']);
-            if (file_exists($f)) unlink($f);
             $db->prepare('DELETE FROM products WHERE id = ?')->execute([$id]);
+            deleteAssetFile(UPLOAD_DIR_PRODUCTS, $r['image_path']);
         }
     }
 
@@ -73,9 +72,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
         $row->execute([$id]);
         $r = $row->fetch();
         if ($r) {
-            $f = __DIR__ . '/../bnd/' . basename($r['logo_path']);
-            if (file_exists($f)) unlink($f);
             $db->prepare('DELETE FROM brands WHERE id = ?')->execute([$id]);
+            deleteAssetFile(UPLOAD_DIR_BRANDS, $r['logo_path']);
         }
     }
 
@@ -105,25 +103,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
         $description = trim($_POST['description'] ?? '');
 
         if ($name && $category) {
-            // Check if a new image was uploaded
+            // Upload new image and commit DB first before deleting old file
             if (!empty($_FILES['image']['tmp_name'])) {
                 require_once __DIR__ . '/../api/upload.php';
-                
-                // Fetch old image to delete it
+
                 $stmt = $db->prepare('SELECT image_path FROM products WHERE id = ?');
                 $stmt->execute([$id]);
                 $old_img = $stmt->fetchColumn();
-                if ($old_img) {
-                    $old_file = __DIR__ . '/../prd/' . basename($old_img);
-                    if (file_exists($old_file)) unlink($old_file);
-                }
 
                 $img = handleUpload($_FILES['image'], UPLOAD_DIR_PRODUCTS);
                 $db->prepare(
                     'UPDATE products SET name = ?, category = ?, description = ?, image_path = ? WHERE id = ?'
                 )->execute([$name, $category, $description, $img, $id]);
+
+                if ($old_img && $old_img !== $img) {
+                    deleteAssetFile(UPLOAD_DIR_PRODUCTS, (string)$old_img);
+                }
             } else {
-                // Update without changing image
                 $db->prepare(
                     'UPDATE products SET name = ?, category = ?, description = ? WHERE id = ?'
                 )->execute([$name, $category, $description, $id]);
@@ -152,25 +148,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_action'])) {
 
     // ─── Change password
     if ($action === 'change_password') {
-        $currentPw  = $_POST['current_password']  ?? '';
-        $newPw      = $_POST['new_password']       ?? '';
-        $confirmPw  = $_POST['confirm_password']   ?? '';
+        $currentPw = $_POST['current_password'] ?? '';
+        $newPw     = $_POST['new_password']     ?? '';
+        $confirmPw = $_POST['confirm_password'] ?? '';
 
-        $adminId = $_SESSION['admin_id'] ?? 0;
-        $stmt    = $db->prepare('SELECT password_hash FROM admin_users WHERE id = ?');
-        $stmt->execute([$adminId]);
-        $admin = $stmt->fetch();
-
-        if (!$admin || !password_verify($currentPw, $admin['password_hash'])) {
-            $errorMsg = 'Current password is incorrect.';
-        } elseif (strlen($newPw) < 8) {
-            $errorMsg = 'New password must be at least 8 characters.';
-        } elseif ($newPw !== $confirmPw) {
+        if ($newPw !== $confirmPw) {
             $errorMsg = 'New passwords do not match.';
         } else {
-            $hash = password_hash($newPw, PASSWORD_BCRYPT, ['cost' => 12]);
-            $db->prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?')->execute([$hash, $adminId]);
-            $successMsg = 'Password changed successfully.';
+            $res = updateAdminPassword($db, (int)($_SESSION['admin_id'] ?? 0), (string)$currentPw, (string)$newPw);
+            if ($res['ok']) {
+                $successMsg = 'Password changed successfully.';
+            } else {
+                $errorMsg = $res['error'] . '.';
+            }
         }
     }
 
@@ -524,7 +514,15 @@ if (!$successMsg && !empty($_GET['msg'])) {
                     <td><?= date('d M Y', strtotime($p['created_at'])) ?></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
-                            <button class="btn-edit" onclick="openEditModal(<?= $p['id'] ?>, '<?= htmlspecialchars(addslashes($p['name'])) ?>', '<?= htmlspecialchars(addslashes($p['category'])) ?>', '<?= htmlspecialchars(addslashes($p['description'])) ?>')">Edit</button>
+                            <button
+                                type="button"
+                                class="btn-edit"
+                                data-id="<?= (int)$p['id'] ?>"
+                                data-name="<?= htmlspecialchars((string)$p['name'], ENT_QUOTES, 'UTF-8') ?>"
+                                data-category="<?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?>"
+                                data-description="<?= htmlspecialchars((string)$p['description'], ENT_QUOTES, 'UTF-8') ?>"
+                                onclick="openEditModal(this)"
+                            >Edit</button>
                             <form method="POST" onsubmit="return confirm('Delete this product?')">
                                 <input type="hidden" name="_action" value="delete_product">
                                 <input type="hidden" name="id" value="<?= $p['id'] ?>">
@@ -670,11 +668,12 @@ if (!$successMsg && !empty($_GET['msg'])) {
         localStorage.setItem('adminTab', tabId);
     }
 
-    function openEditModal(id, name, category, description) {
-        document.getElementById('edit_id').value = id;
-        document.getElementById('edit_name').value = name;
-        document.getElementById('edit_category').value = category;
-        document.getElementById('edit_description').value = description;
+    function openEditModal(btn) {
+        const d = btn.dataset;
+        document.getElementById('edit_id').value = d.id || '';
+        document.getElementById('edit_name').value = d.name || '';
+        document.getElementById('edit_category').value = d.category || '';
+        document.getElementById('edit_description').value = d.description || '';
         document.getElementById('editModal').style.display = 'flex';
     }
 

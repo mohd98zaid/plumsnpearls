@@ -30,7 +30,6 @@ CREATE TABLE IF NOT EXISTS admin_users (
     created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- ── Default Admin Account ───────────────────────────────────
--- Username: admin  |  Password: Admin@1234  (CHANGE THIS after first login!)
-INSERT INTO admin_users (username, password_hash)
-VALUES ('admin', '$2y$12$7QwAZ9bvIvnEqkqHbGBNxeehhsBSgJiNvGXA9dv8fxzJR8SWQX1Mm');
+-- ── Initial Admin Account ──────────────────────────────────
+-- Generate your bcrypt hash via PHP: php -r "echo password_hash('YOUR_STRONG_PASSWORD', PASSWORD_BCRYPT, ['cost'=>12]);"
+-- INSERT INTO admin_users (username, password_hash) VALUES ('admin', '<YOUR_BCRYPT_HASH>');

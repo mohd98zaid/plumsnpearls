@@ -1,48 +1,22 @@
-# Plums and Pearls - Industrial Automation Solutions
+# Plums and Pearls FZE LLC — Web, PHP API & Mobile Platform
 
-Plums and Pearls FZE LLC offers innovative automation solutions for industrial, commercial, and residential sectors. This platform showcases premium components from globally renowned manufacturers, providing a seamless experience for clients to explore products and partners.
+Dubai-based wholesale engineering supply platform for KNX building automation, industrial PLCs, modular switchgear, presence sensors, DIN-rail power supplies, and enterprise IT hardware on request across the UAE & MENA region.
 
-## 🚀 Features
+## Architecture
 
-- **Dynamic Product Showcase**: Real-time product fetching from a PHP API with fallback to static content.
-- **Partner Brands Carousel**: Highlights trusted global partners and brands.
-- **Responsive Design**: Optimized for mobile, tablet, and desktop with a premium glassmorphic UI.
-- **Admin Portal**: A dedicated interface for managing product listings and brand partnerships.
-- **Interactive Elements**: Smooth scroll animations, touch-friendly carousels, and WhatsApp integration.
+- **Public Web App (`src/`):** React 19 + Vite 7 + Tailwind CSS v4 + React Router v7 with 118+ automation SKUs, 28 OEM brand partners, interactive BOQ quote basket, Products on Request sourcing, and 6-language switcher (`EN`, `AR`, `FR`, `DE`, `ES`, `HI`).
+- **Backend & Admin (`api/`, `admin/`, `db/`):** PHP 8 REST API + PDO MySQL admin dashboard with CSRF protection, Bearer-token authentication, login throttling, and safe image upload validation.
+- **Mobile Admin (`mobile/`):** Expo React Native app connecting to `/api/*.php`.
 
-## 🛠️ Tech Stack
+## Setup & Commands
 
-- **Frontend**: Vite, Vanilla JavaScript, CSS3 (Custom Variables, Flexbox/Grid)
-- **Backend**: PHP 8.x (RESTful API endpoints)
-- **Database**: MySQL (Product and Brand management)
-- **Tooling**: Git for version control
-
-## 📂 Project Structure
-
-- `/admin`: PHP-based administration panel.
-- `/api`: Backend REST API layers for brands and products.
-- `/db`: SQL schema and database configuration.
-- `/img`: Core website assets and logos.
-- `/prd` & `/bnd`: Dynamic product and brand image storage.
-- `index.html`: Main landing page with dynamic hydration.
-- `style.css`: Comprehensive design system and layout rules.
-
-## 🔧 Setup & Development
-
-1. **Frontend**:
+1. **Web Frontend (`dist/`):**
    ```bash
    npm install
-   npm run dev
+   npm test
+   npm run build
    ```
-2. **Backend**:
-   - Ensure a PHP environment (like XAMPP or Hostinger) is running.
-   - Import the schema from `/db/schema.sql`.
-   - Configure database credentials in `/api/config.php`.
-
----
-
-<div align="center">
-  Built with ❤️ by <a href="https://github.com/mohd98zaid">Mohd Zaid</a>.
-  <br/><br/>
-  <strong>⭐ Star this repo to show your support! ⭐</strong>
-</div>
+2. **Backend (Hostinger):**
+   - Upload the contents of `dist/` (including `.htaccess`, `img/`, `bnd/`, `prd/`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`) into `public_html/`.
+   - Upload `api/`, `admin/`, and `google*.html` alongside `dist/` contents.
+   - Import `db/schema.sql` in Hostinger phpMyAdmin, create your admin user bcrypt hash, copy `api/config.example.php` to `api/config.php`, and set your real DB credentials and a random `AUTH_SECRET`.

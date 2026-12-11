@@ -1,0 +1,24 @@
+{
+  "name": "Plums and Pearls FZE LLC",
+  "short_name": "Plums & Pearls",
+  "description": "Dubai wholesale distributor of KNX smart home automation, industrial PLC hardware, low-voltage switchgear, and IT hardware on request across UAE & GCC.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#381235",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/img/favicon.png",
+      "sizes": "64x64 128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

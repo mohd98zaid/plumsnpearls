@@ -23,11 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Vite scaffold leftovers (not used — project is plain HTML/CSS/JS)
-src/
-vite.config.js
-package.json
-package-lock.json
+.env
+.env.*
+!.env.example
 
 # Sensitive PHP config — fill in credentials on the server, never commit them
 api/config.php

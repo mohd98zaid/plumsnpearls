@@ -1,0 +1,212 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check, Eye, Plus } from "lucide-react";
+import { CONTACT, resolveBrandLogo, resolveProductImg } from "../catalog.js";
+import { useBoq } from "../context/BoqContext.jsx";
+import { useLang } from "../context/LanguageContext.jsx";
+
+export function ProductCard({ product, compact = false, mobileRow = false }) {
+  const { items, addItem, setQuickViewProduct } = useBoq();
+  const { t, tCat } = useLang();
+  const id = encodeURIComponent(product.id || product.static_id || "");
+  const key = product.id || product.static_id || product.name;
+  const inBoq = items.some((i) => i.key === key);
+
+  return (
+    <article
+      className={`group flex overflow-hidden rounded-2xl border border-stone-200/80 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5b1d48]/30 hover:shadow-[0_14px_30px_rgba(24,14,32,0.08)] sm:flex-col sm:rounded-3xl ${
+        mobileRow ? "flex-row" : "flex-col"
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden bg-stone-100 ${
+          mobileRow
+            ? "w-28 shrink-0 sm:w-full sm:aspect-[16/10]"
+            : compact
+              ? "aspect-[16/10]"
+              : "aspect-[16/11]"
+        }`}
+      >
+        <img
+          src={resolveProductImg(product.image_path)}
+          alt={`${product.name} — ${product.brandRefs || "Plums and Pearls"}`}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          width={480}
+          height={330}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="absolute left-2 top-2 rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-semibold text-[#16121d] shadow-sm backdrop-blur-md sm:left-3 sm:top-3 sm:px-2.5 sm:text-[11px]">
+          {tCat(product.category)}
+        </span>
+        <button
+          type="button"
+          onClick={() => setQuickViewProduct(product)}
+          className={`absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-[#16121d]/85 px-2 py-1 text-[10px] font-semibold text-white opacity-95 backdrop-blur-md transition hover:bg-[#5b1d48] sm:bottom-3 sm:right-3 sm:px-2.5 sm:text-[11px] ${
+            mobileRow ? "hidden sm:inline-flex" : ""
+          }`}
+          aria-label={`Quick view ${product.name}`}
+        >
+          <Eye className="h-3 w-3" />
+          <span className="hidden sm:inline">{t("catalog.quickView")}</span>
+        </button>
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-2.5 sm:gap-2 sm:p-4">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] font-medium text-stone-500 sm:text-[11px]">
+          <span className="truncate font-semibold text-[#5b1d48]">
+            {product.brandRefs || "Global Tier-1 OEM"}
+          </span>
+          <span className="hidden shrink-0 font-mono text-[10px] text-stone-400 sm:inline">
+            {product.code || "SPEC"}
+          </span>
+        </div>
+
+        <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#16121d] sm:text-[15px]">
+          <Link to={`/product/${id}`} className="transition hover:text-[#5b1d48]">
+            {product.name}
+          </Link>
+        </h3>
+
+        <p className="line-clamp-1 text-[11px] leading-relaxed text-stone-600 sm:line-clamp-2 sm:text-xs">
+          {product.description}
+        </p>
+
+        <div className="mt-auto flex items-center gap-1.5 pt-1.5 sm:gap-2 sm:pt-3">
+          <Link
+            to={`/product/${id}`}
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#16121d] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#5b1d48] sm:px-3.5 sm:py-2 sm:text-xs"
+          >
+            <span className="truncate">{t("catalog.viewDetails")}</span>
+            <ArrowUpRight className="h-3 w-3 shrink-0" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => addItem(product)}
+            className={`inline-flex shrink-0 items-center justify-center gap-1 rounded-full border px-2 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:py-2 sm:text-xs ${
+              inBoq
+                ? "border-emerald-500/40 bg-emerald-50 text-emerald-700"
+                : "border-stone-200 bg-stone-50 text-stone-700 hover:border-[#5b1d48] hover:text-[#5b1d48]"
+            }`}
+            aria-label={t("catalog.quote")}
+          >
+            {inBoq ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+            <span className="hidden sm:inline">{inBoq ? t("catalog.added") : t("catalog.quote")}</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function BrandVisual({ brand }) {
+  const { t } = useLang();
+  const logoSrc = resolveBrandLogo(brand.logo_path);
+  if (logoSrc) {
+    return (
+      <img
+        src={logoSrc}
+        alt={`${brand.name} Logo`}
+        width={132}
+        height={48}
+        loading="lazy"
+        decoding="async"
+        className="h-auto max-h-12 w-auto max-w-full object-contain"
+      />
+    );
+  }
+  return (
+    <div
+      className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-stone-50 px-2"
+      style={{ color: brand.accent || "#5b1d48" }}
+    >
+      <span className="font-display text-sm font-bold tracking-wider">
+        {brand.monogram || brand.name.slice(0, 5).toUpperCase()}
+      </span>
+      <span className="text-[9px] font-medium uppercase tracking-widest text-stone-400">
+        {t("brands.oemPartner")}
+      </span>
+    </div>
+  );
+}
+
+export function BrandTileCompact({ brand }) {
+  return (
+    <Link
+      to={`/brands?q=${encodeURIComponent(brand.name)}`}
+      className="group flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-stone-200/80 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5b1d48]/30 hover:shadow-[0_14px_30px_rgba(24,14,32,0.06)]"
+    >
+      <div className="flex h-14 items-center justify-center rounded-xl bg-white p-1.5">
+        <BrandVisual brand={brand} />
+      </div>
+      <div className="flex min-w-0 items-center justify-center gap-1.5 border-t border-stone-100 pt-2 sm:justify-between sm:pt-2.5">
+        <span className="truncate font-display text-[11px] font-bold text-[#16121d] sm:text-sm">
+          {brand.name}
+        </span>
+        <span className="hidden shrink-0 text-[11px] font-medium text-stone-400 sm:inline">
+          {brand.origin || "OEM"}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function BrandDirectoryCard({ brand }) {
+  const { addItem, setDrawerOpen } = useBoq();
+  const { t, tDomain } = useLang();
+
+  const handleQuoteBrand = () => {
+    addItem({
+      key: `brand-${brand.id || brand.name}`,
+      name: `${brand.name} ${t("brands.inquirySuffix")}`,
+      code: brand.domain,
+    });
+    setDrawerOpen(true);
+  };
+
+  return (
+    <article className="flex flex-col gap-5 rounded-3xl border border-stone-200/80 bg-white p-6 transition hover:border-[#5b1d48]/30 hover:shadow-[0_18px_36px_rgba(24,14,32,0.06)] sm:flex-row sm:items-center">
+      <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-white p-3 sm:w-36">
+        <BrandVisual brand={brand} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5b1d48]">
+            {brand.domain ? tDomain(brand.domain) : t("brands.oemPartner")}
+          </span>
+          {brand.origin && (
+            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-medium text-stone-600">
+              {brand.origin}
+            </span>
+          )}
+        </div>
+        <h3 className="text-lg font-bold text-[#16121d]">{brand.name}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+          {brand.specialty}
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleQuoteBrand}
+            className="inline-flex items-center gap-1 rounded-full bg-[#16121d] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#5b1d48]"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            {t("brands.addToBoq")}
+          </button>
+          <a
+            href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
+              `Hi Plums & Pearls, I am looking for ${brand.name} components.`
+            )}`}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b1d48] hover:underline"
+          >
+            {t("brands.whatsappDesk")}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}

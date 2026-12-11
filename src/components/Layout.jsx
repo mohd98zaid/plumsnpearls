@@ -1,0 +1,755 @@
+import React, { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import {
+  ArrowUpRight,
+  Award,
+  Check,
+  ChevronDown,
+  ClipboardList,
+  Globe,
+  Home,
+  Mail,
+  MessageCircle,
+  Minus,
+  Package,
+  Phone,
+  Plus,
+  Search,
+  Trash2,
+  User,
+  X,
+} from "lucide-react";
+import logoImg from "../../img/logo.png";
+import {
+  CONTACT,
+  STATIC_BRANDS,
+  STATIC_PRODUCTS,
+  resolveProductImg,
+} from "../catalog.js";
+import { useBoq } from "../context/BoqContext.jsx";
+import { useLang } from "../context/LanguageContext.jsx";
+
+const NAV_ITEMS = [
+  { to: "/", key: "nav.home", icon: Home, end: true },
+  { to: "/about", key: "nav.about", icon: User },
+  { to: "/brands", key: "nav.brands", icon: Award },
+  { to: "/products", key: "nav.products", icon: Package },
+  { to: "/contact", key: "nav.contact", icon: Phone },
+];
+
+function LanguageSwitcher() {
+  const { lang, setLang, languages, currentMeta, t } = useLang();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const close = () => setOpen(false);
+    if (!open) return;
+    window.addEventListener("click", close);
+    return () => window.removeEventListener("click", close);
+  }, [open]);
+
+  return (
+    <div className="relative" onClick={(e) => e.stopPropagation()}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={t("header.langLabel")}
+        className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-700 shadow-sm transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:gap-1.5 sm:px-3 sm:py-2"
+      >
+        <Globe className="h-3.5 w-3.5 text-[#5b1d48]" />
+        <span>{currentMeta.label}</span>
+        <ChevronDown className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          aria-label={t("header.langLabel")}
+          className="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-2xl border border-stone-200 bg-white p-1.5 shadow-xl"
+        >
+          {languages.map((item) => {
+            const active = item.code === lang;
+            return (
+              <button
+                key={item.code}
+                type="button"
+                role="option"
+                aria-selected={active}
+                onClick={() => {
+                  setLang(item.code);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-start text-xs font-semibold transition ${
+                  active
+                    ? "bg-[#16121d] text-white"
+                    : "text-stone-700 hover:bg-stone-100"
+                }`}
+              >
+                <span>{item.name}</span>
+                <span className="flex items-center gap-1 font-mono text-[10px] opacity-75">
+                  {item.label}
+                  {active && <Check className="h-3 w-3" />}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BoqDrawer() {
+  const {
+    items,
+    totalCount,
+    updateQty,
+    removeItem,
+    clearBoq,
+    drawerOpen,
+    setDrawerOpen,
+  } = useBoq();
+  const { t } = useLang();
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [notes, setNotes] = useState("");
+  const [error, setError] = useState("");
+
+  if (!drawerOpen) return null;
+
+  const buildSummary = () => {
+    const list = items.length
+      ? items
+          .map((i, idx) => `${idx + 1}. ${i.name} (${i.subtitle}) — Qty: ${i.qty}`)
+          .join("\n")
+      : "General Automation / IT Quote Inquiry";
+    return [
+      `Name: ${name.trim() || "Trade Buyer"}`,
+      company.trim() ? `Company: ${company.trim()}` : null,
+      "",
+      "Selected BOQ Items:",
+      list,
+      notes.trim() ? `\nNotes: ${notes.trim()}` : null,
+    ]
+      .filter((x) => x !== null)
+      .join("\n");
+  };
+
+  const sendWhatsApp = () => {
+    if (!name.trim()) {
+      setError(t("boq.validationError"));
+      return;
+    }
+    setError("");
+    window.open(
+      `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
+        `Hello Plums & Pearls,\n${buildSummary()}`
+      )}`,
+      "_blank",
+      "noopener"
+    );
+  };
+
+  const sendEmail = () => {
+    if (!name.trim()) {
+      setError(t("boq.validationError"));
+      return;
+    }
+    setError("");
+    const subject = `BOQ Quote Request (${totalCount || 1} items) - ${company.trim() || name.trim()}`;
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(buildSummary())}`;
+  };
+
+  return (
+    <div className="fixed inset-0 z-[1200] flex justify-end bg-black/50 backdrop-blur-sm">
+      <div className="absolute inset-0" onClick={() => setDrawerOpen(false)} />
+      <aside
+        className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-stone-200 bg-white text-[#16121d] shadow-2xl"
+        aria-label="BOQ Quote Drawer"
+      >
+        <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#5b1d48]/10 text-[#5b1d48]">
+              <ClipboardList className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-[#16121d]">{t("boq.title")}</h2>
+              <p className="text-xs text-stone-500">
+                {totalCount} {totalCount === 1 ? t("boq.itemSingular") : t("boq.itemPlural")} {t("boq.selected")}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(false)}
+            className="rounded-full border border-stone-200 p-2 text-stone-500 transition hover:border-stone-400 hover:text-[#16121d]"
+            aria-label={t("boq.closeAria")}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-6">
+          {items.length === 0 ? (
+            <div className="rounded-3xl border border-dashed border-stone-200 bg-stone-50 p-7 text-center">
+              <p className="text-sm font-semibold text-stone-700">{t("boq.emptyTitle")}</p>
+              <p className="mt-1 text-xs text-stone-500">
+                {t("boq.emptyDesc")}
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {items.map((item) => (
+                <div
+                  key={item.key}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-3.5"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-[#16121d]">{item.name}</p>
+                    <p className="text-xs font-medium text-[#5b1d48]">{item.subtitle}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => updateQty(item.key, -1)}
+                      className="rounded-lg border border-stone-200 bg-white p-1.5 text-stone-700 hover:border-[#5b1d48]"
+                      aria-label={`Decrease quantity for ${item.name}`}
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="w-6 text-center font-mono text-xs font-bold">{item.qty}</span>
+                    <button
+                      type="button"
+                      onClick={() => updateQty(item.key, 1)}
+                      className="rounded-lg border border-stone-200 bg-white p-1.5 text-stone-700 hover:border-[#5b1d48]"
+                      aria-label={`Increase quantity for ${item.name}`}
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(item.key)}
+                      className="ml-1 rounded-lg p-1.5 text-stone-400 hover:text-red-600"
+                      aria-label={`Remove ${item.name}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={clearBoq}
+                className="text-xs font-medium text-stone-500 underline hover:text-[#16121d]"
+              >
+                {t("boq.clear")}
+              </button>
+            </div>
+          )}
+
+          <div className="mt-6 space-y-3 border-t border-stone-200 pt-5">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">{t("boq.nameLabel")}</label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t("boq.namePlaceholder")}
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-[#16121d] placeholder:text-stone-400 focus:border-[#5b1d48] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">{t("boq.companyLabel")}</label>
+              <input
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder={t("boq.companyPlaceholder")}
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-[#16121d] placeholder:text-stone-400 focus:border-[#5b1d48] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">{t("boq.notesLabel")}</label>
+              <textarea
+                rows={2}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder={t("boq.notesPlaceholder")}
+                className="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-[#16121d] placeholder:text-stone-400 focus:border-[#5b1d48] focus:bg-white focus:outline-none"
+              />
+            </div>
+            {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 border-t border-stone-200 bg-stone-50 p-4">
+          <button
+            type="button"
+            onClick={sendWhatsApp}
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-4 py-3 text-xs font-bold text-white transition hover:bg-emerald-500"
+          >
+            <MessageCircle className="h-4 w-4" />
+            {t("boq.whatsappBtn")}
+          </button>
+          <button
+            type="button"
+            onClick={sendEmail}
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#16121d] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#5b1d48]"
+          >
+            <Mail className="h-4 w-4" />
+            {t("boq.emailBtn")}
+          </button>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+function QuickViewModal() {
+  const { quickViewProduct, setQuickViewProduct, addItem, setDrawerOpen } = useBoq();
+  const { t, tCat } = useLang();
+  if (!quickViewProduct) return null;
+
+  const p = quickViewProduct;
+  const id = encodeURIComponent(p.id || p.static_id || "");
+
+  return (
+    <div className="fixed inset-0 z-[1250] flex items-center justify-center bg-black/60 p-4 backdrop-blur-md">
+      <div className="absolute inset-0" onClick={() => setQuickViewProduct(null)} />
+      <div className="relative z-10 grid w-full max-w-3xl overflow-hidden rounded-3xl border border-stone-200 bg-white text-[#16121d] shadow-2xl md:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => setQuickViewProduct(null)}
+          className="absolute right-4 top-4 z-20 rounded-full bg-white/90 p-2 text-[#16121d] shadow-md backdrop-blur-md hover:bg-[#5b1d48] hover:text-white"
+          aria-label={t("quickView.closeAria")}
+        >
+          <X className="h-4 w-4" />
+        </button>
+
+        <div className="relative bg-stone-100">
+          <img
+            src={resolveProductImg(p.image_path)}
+            alt={p.name}
+            width={480}
+            height={360}
+            loading="lazy"
+            decoding="async"
+            className="h-64 w-full object-cover md:h-full"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 font-mono text-xs font-semibold text-[#5b1d48] shadow-sm">
+            {p.code || "OEM SPEC"}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-3 p-7">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#5b1d48]">
+            {tCat(p.category)}
+          </span>
+          <h3 className="text-2xl font-bold text-[#16121d]">{p.name}</h3>
+          <p className="text-xs font-semibold text-stone-500">
+            {t("quickView.oemPartners")} <span className="text-[#16121d]">{p.brandRefs || "Global Tier-1"}</span>
+          </p>
+          <p className="text-sm leading-relaxed text-stone-600">{p.description}</p>
+
+          <ul className="space-y-1.5 border-t border-stone-100 pt-3 text-xs text-stone-700">
+            {(p.specs || []).map((s, idx) => (
+              <li key={idx} className="flex items-start gap-2">
+                <span className="font-bold text-[#b9893e]">•</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4">
+            <button
+              type="button"
+              onClick={() => {
+                addItem(p);
+                setQuickViewProduct(null);
+                setDrawerOpen(true);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#5b1d48] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#461537]"
+            >
+              <Plus className="h-4 w-4" />
+              {t("quickView.addBoq")}
+            </button>
+            <Link
+              to={`/product/${id}`}
+              onClick={() => setQuickViewProduct(null)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-stone-300 px-4 py-2.5 text-xs font-semibold text-[#16121d] transition hover:border-[#16121d]"
+            >
+              {t("quickView.fullSpec")}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function QuickSearchModal() {
+  const { searchOpen, setSearchOpen } = useBoq();
+  const { t, tDomain } = useLang();
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (e.key === "Escape") {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setSearchOpen]);
+
+  if (!searchOpen) return null;
+
+  const term = q.trim().toLowerCase();
+  const allProductMatches = STATIC_PRODUCTS.filter(
+    (p) =>
+      !term ||
+      p.name.toLowerCase().includes(term) ||
+      (p.code || "").toLowerCase().includes(term) ||
+      p.category.toLowerCase().includes(term) ||
+      p.protocols.toLowerCase().includes(term) ||
+      p.brandRefs.toLowerCase().includes(term)
+  );
+  const productMatches = allProductMatches.slice(0, 8);
+
+  const brandMatches = STATIC_BRANDS.filter(
+    (b) =>
+      !term ||
+      b.name.toLowerCase().includes(term) ||
+      b.domain.toLowerCase().includes(term) ||
+      b.origin.toLowerCase().includes(term)
+  ).slice(0, 5);
+
+  const go = (path) => {
+    setSearchOpen(false);
+    navigate(path);
+  };
+
+  return (
+    <div className="fixed inset-0 z-[1260] flex items-start justify-center bg-black/55 p-4 pt-20 backdrop-blur-md">
+      <div className="absolute inset-0" onClick={() => setSearchOpen(false)} />
+      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-stone-200 bg-white text-[#16121d] shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-stone-200 px-5 py-4">
+          <Search className="h-4 w-4 text-[#5b1d48]" />
+          <input
+            type="search"
+            autoFocus
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t("searchModal.placeholder", { count: STATIC_PRODUCTS.length })}
+            className="flex-1 bg-transparent text-sm text-[#16121d] placeholder:text-stone-400 focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={() => setSearchOpen(false)}
+            className="rounded-lg border border-stone-200 px-2 py-1 font-mono text-[10px] text-stone-500"
+          >
+            ESC
+          </button>
+        </div>
+
+        <div className="max-h-96 space-y-5 overflow-y-auto p-5">
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
+                {t("searchModal.hardwareSkus", { count: allProductMatches.length })}
+              </p>
+              {allProductMatches.length > 8 && (
+                <button
+                  type="button"
+                  onClick={() => go(`/products${term ? `?q=${encodeURIComponent(q.trim())}` : ""}`)}
+                  className="text-xs font-semibold text-[#5b1d48] underline"
+                >
+                  {t("searchModal.viewAll", { count: allProductMatches.length })} &rarr;
+                </button>
+              )}
+            </div>
+            <div className="space-y-1">
+              {productMatches.map((p) => (
+                <button
+                  key={p.static_id}
+                  type="button"
+                  onClick={() => go(`/product/${p.static_id}`)}
+                  className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-stone-100"
+                >
+                  <span className="truncate font-semibold text-[#16121d]">{p.name}</span>
+                  <span className="shrink-0 text-xs text-stone-500">{p.brandRefs}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-stone-500">
+              {t("searchModal.oemPartners")}
+            </p>
+            <div className="space-y-1">
+              {brandMatches.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => go(`/brands?q=${encodeURIComponent(b.name)}`)}
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-stone-100"
+                >
+                  <span className="font-semibold text-[#16121d]">{b.name}</span>
+                  <span className="text-xs text-stone-500">{tDomain(b.domain)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SiteLayout({ children }) {
+  const { totalCount, setDrawerOpen, setSearchOpen } = useBoq();
+  const { t } = useLang();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  const isProductsGroup = pathname.startsWith("/product");
+
+  return (
+    <div className="min-h-screen bg-[#faf9f6] text-[#16121d]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-lg focus:bg-[#5b1d48] focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+      >
+        {t("header.skip")}
+      </a>
+
+      {/* Clean Frosted Editorial Navbar */}
+      <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#faf9f6]/88 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[74px] sm:gap-2.5 sm:px-6 lg:px-8">
+          <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white p-1 shadow-sm sm:h-10 sm:w-10">
+              <img src={logoImg} alt="Plums and Pearls FZE LLC Logo" width={40} height={40} loading="eager" className="h-full w-full object-contain" />
+            </div>
+            <div>
+              <div className="whitespace-nowrap font-display text-[13px] font-bold leading-tight text-[#16121d] sm:text-base">
+                Plums &amp; Pearls
+              </div>
+              <div className="hidden whitespace-nowrap text-[11px] font-medium tracking-wide text-stone-500 sm:block">
+                {t("brandSub")}
+              </div>
+            </div>
+          </Link>
+
+          <nav aria-label="Primary navigation" className="hidden lg:block">
+            <ul className="flex items-center gap-1 rounded-full border border-stone-200/90 bg-white p-1 shadow-sm">
+              {NAV_ITEMS.map((item) => {
+                const forceProductsActive = item.to === "/products" && isProductsGroup;
+                return (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) =>
+                        `block whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                          isActive || forceProductsActive
+                            ? "bg-[#16121d] font-semibold text-white"
+                            : "text-stone-600 hover:bg-stone-100 hover:text-[#16121d]"
+                        }`
+                      }
+                    >
+                      {t(item.key)}
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LanguageSwitcher />
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-200 bg-white px-2.5 py-2 text-xs font-semibold text-stone-700 shadow-sm transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:px-3"
+              aria-label="Search catalog and brands"
+            >
+              <Search className="h-3.5 w-3.5 text-[#5b1d48]" />
+              <span className="hidden md:inline">{t("header.search")}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#5b1d48]/25 bg-[#5b1d48]/10 px-2.5 py-1.5 text-xs font-bold text-[#5b1d48] transition hover:bg-[#5b1d48] hover:text-white sm:gap-1.5 sm:px-3 sm:py-2"
+            >
+              <ClipboardList className="h-3.5 w-3.5" />
+              <span>{t("header.boq")}</span>
+              <span className="rounded-full bg-[#5b1d48] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                {totalCount}
+              </span>
+            </button>
+
+            <a
+              href={`https://wa.me/${CONTACT.whatsappNumber}`}
+              target="_blank"
+              rel="noopener"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500 sm:inline-flex"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              {t("header.whatsapp")}
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content">{children}</main>
+
+      {/* Dark Architectural Footer with mobile floating taskbar clearance */}
+      <footer
+        className="border-t border-white/10 bg-[#120d19] pb-28 pt-16 text-stone-400 lg:pb-12"
+        role="contentinfo"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <Link to="/" className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1">
+                  <img src={logoImg} alt="Plums and Pearls Logo" width={40} height={40} loading="lazy" className="h-full w-full object-contain" />
+                </div>
+                <div>
+                  <div className="font-display text-sm font-bold text-white">Plums &amp; Pearls</div>
+                  <div className="text-[11px] font-medium text-amber-300">
+                    FZE LLC · Dubai, UAE
+                  </div>
+                </div>
+              </Link>
+              <p className="mt-4 max-w-xs text-xs leading-relaxed text-stone-400">
+                {t("footer.blurb")}
+              </p>
+            </div>
+
+            <div>
+              <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.explore")}</h4>
+              <ul className="space-y-2.5 text-xs">
+                <li><Link to="/" className="hover:text-white">{t("nav.home")}</Link></li>
+                <li><Link to="/about" className="hover:text-white">{t("nav.about")}</Link></li>
+                <li><Link to="/brands" className="hover:text-white">{t("nav.brands")} (28+)</Link></li>
+                <li><Link to="/products" className="hover:text-white">{t("nav.products")} ({STATIC_PRODUCTS.length}+)</Link></li>
+                <li><Link to="/contact" className="hover:text-white">{t("nav.contact")}</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.categories")}</h4>
+              <ul className="space-y-2.5 text-xs">
+                <li><Link to="/products?category=Automation" className="hover:text-white">{t("footer.catAutomation")}</Link></li>
+                <li><Link to="/products?category=Control" className="hover:text-white">{t("footer.catControl")}</Link></li>
+                <li><Link to="/products?category=Motion" className="hover:text-white">{t("footer.catMotion")}</Link></li>
+                <li><Link to="/products?category=Switchgear" className="hover:text-white">{t("footer.catSwitchgear")}</Link></li>
+                <li><Link to="/products?category=Power" className="hover:text-white">{t("footer.catPower")}</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.office")}</h4>
+              <ul className="space-y-2.5 text-xs">
+                <li>{CONTACT.addressLine1}</li>
+                <li>{CONTACT.addressLine2}</li>
+                <li>
+                  <a href="tel:+971558652898" className="text-stone-200 hover:text-amber-300">
+                    +971 55 865 2898
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${CONTACT.email}`} className="text-stone-200 hover:text-amber-300">
+                    {CONTACT.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-stone-500">
+            <p>&copy; {new Date().getFullYear()} {t("footer.rights")}</p>
+            <p>{t("footer.serving")}</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Floating Mobile Dock Taskbar */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] lg:hidden">
+        <nav
+          className="mobile-floating-bar pointer-events-auto relative grid w-full max-w-[396px] grid-cols-5 items-center gap-1 rounded-[28px] border border-white/15 bg-[#16101f]/92 p-1.5 shadow-[0_20px_50px_-10px_rgba(22,16,31,0.58),inset_0_1px_0_rgba(255,255,255,0.16)] ring-1 ring-[#5b1d48]/30 backdrop-blur-2xl"
+          aria-label="Mobile floating menu taskbar"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/45 to-transparent"
+          />
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const forceProductsActive = item.to === "/products" && isProductsGroup;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => {
+                  const active = isActive || forceProductsActive;
+                  return `group relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-[22px] px-1 py-1.5 text-[10px] leading-none transition-all duration-200 active:scale-95 ${
+                    active
+                      ? "bg-gradient-to-b from-[#7a2460] to-[#4c153d] font-bold text-white shadow-[0_8px_20px_-4px_rgba(122,36,96,0.65),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-amber-300/35"
+                      : "font-medium text-stone-300/85 hover:bg-white/[0.06] hover:text-white"
+                  }`;
+                }}
+              >
+                {({ isActive }) => {
+                  const active = isActive || forceProductsActive;
+                  return (
+                    <>
+                      <Icon
+                        className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 ${
+                          active
+                            ? "scale-105 text-amber-200"
+                            : "text-stone-300/90 group-hover:text-white"
+                        }`}
+                        strokeWidth={active ? 2.25 : 1.85}
+                      />
+                      <span className="max-w-full truncate whitespace-nowrap tracking-tight">
+                        {t(item.key)}
+                      </span>
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="h-[2.5px] w-4 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.85)]"
+                        />
+                      )}
+                    </>
+                  );
+                }}
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
+
+      <BoqDrawer />
+      <QuickViewModal />
+      <QuickSearchModal />
+    </div>
+  );
+}

@@ -1,0 +1,291 @@
+import React, { useState } from "react";
+import { Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CONTACT } from "../catalog.js";
+import { useLang } from "../context/LanguageContext.jsx";
+
+export function RfqSection({ id = "contact", showMap = false }) {
+  const { t } = useLang();
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [sector, setSector] = useState("Residential & Smart Villa");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [copiedKey, setCopiedKey] = useState("");
+
+  const copyText = async (key, value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(""), 1600);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const validate = () => {
+    if (!name.trim() || !message.trim()) {
+      setError(t("rfq.validationError"));
+      return false;
+    }
+    setError("");
+    return true;
+  };
+
+  const dispatchWhatsApp = () => {
+    if (!validate()) return;
+    const lines = [
+      "Hello Plums & Pearls Team,",
+      `Name: ${name.trim()}`,
+      company.trim() ? `Company: ${company.trim()}` : null,
+      `Sector: ${sector}`,
+      `Requirement: ${message.trim()}`,
+    ].filter(Boolean);
+    window.open(
+      `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`,
+      "_blank",
+      "noopener"
+    );
+  };
+
+  const dispatchEmail = () => {
+    if (!validate()) return;
+    const subject = `RFQ Inquiry (${sector}) - ${company.trim() || name.trim()}`;
+    const body = [
+      `Name: ${name.trim()}`,
+      `Company: ${company.trim() || "N/A"}`,
+      `Sector: ${sector}`,
+      "",
+      "Requirement / BOQ Details:",
+      message.trim(),
+    ].join("\n");
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
+  return (
+    <section id={id} className="border-t border-stone-200 bg-white py-9 text-[#16121d] sm:py-16">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <div className="mb-6 max-w-2xl sm:mb-9">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+            {t("rfq.eyebrow")}
+          </span>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#16121d] sm:text-4xl">
+            {t("rfq.title")}
+          </h2>
+          <p className="mt-3 text-sm text-stone-600 sm:text-base">
+            {t("rfq.subtitle")}
+          </p>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid min-w-0 gap-3.5 lg:col-span-5">
+            <div className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 sm:p-5">
+              <div className="flex min-w-0 gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5b1d48]/10 text-[#5b1d48]">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[#16121d]">{t("rfq.phoneTitle")}</h3>
+                  <a href="tel:+971558652898" className="mt-1 block text-sm font-medium text-stone-700 hover:text-[#5b1d48]">
+                    +971 55 865 2898
+                  </a>
+                  <a href="tel:+971555660189" className="block text-sm text-stone-600 hover:text-[#5b1d48]">
+                    +971 55 566 0189
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyText("phone", CONTACT.phonePrimary)}
+                className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-[#5b1d48]"
+              >
+                {copiedKey === "phone" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedKey === "phone" ? t("rfq.copied") : t("rfq.copy")}
+              </button>
+            </div>
+
+            <div className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 sm:p-5">
+              <div className="flex min-w-0 gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700">
+                  <MessageCircle className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[#16121d]">{t("rfq.waTitle")}</h3>
+                  <a
+                    href={`https://wa.me/${CONTACT.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-1 block text-sm font-medium text-emerald-700 hover:underline"
+                  >
+                    {t("rfq.waLink")}
+                  </a>
+                </div>
+              </div>
+              <a
+                href={`https://wa.me/${CONTACT.whatsappNumber}`}
+                target="_blank"
+                rel="noopener"
+                className="rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500"
+              >
+                {t("rfq.open")}
+              </a>
+            </div>
+
+            <div className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-4 sm:p-5">
+              <div className="flex min-w-0 gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5b1d48]/10 text-[#5b1d48]">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[#16121d]">{t("rfq.emailTitle")}</h3>
+                  <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-all text-sm font-medium text-stone-700 hover:text-[#5b1d48]">
+                    {CONTACT.email}
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyText("email", CONTACT.email)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-[#5b1d48]"
+              >
+                {copiedKey === "email" ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedKey === "email" ? t("rfq.copied") : t("rfq.copy")}
+              </button>
+            </div>
+
+            <div className="flex gap-3.5 rounded-2xl border border-stone-200 bg-[#faf9f6] p-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-[#16121d]">{t("rfq.hqTitle")}</h3>
+                <p className="mt-1 text-sm text-stone-700">{CONTACT.addressLine1}</p>
+                <p className="text-sm text-stone-500">{CONTACT.addressLine2}</p>
+                <a
+                  href={CONTACT.mapsUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-2 inline-block text-xs font-semibold text-[#5b1d48] hover:underline"
+                >
+                  {t("rfq.openMaps")}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-3xl border border-stone-200 bg-[#faf9f6] p-6 shadow-sm sm:p-8 lg:col-span-7">
+            <h3 className="text-xl font-bold text-[#16121d] sm:text-2xl">{t("rfq.formTitle")}</h3>
+            <p className="mt-1 text-sm text-stone-600">
+              {t("rfq.formSub")}
+            </p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                dispatchWhatsApp();
+              }}
+              className="mt-5 grid gap-4"
+              noValidate
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor={`${id}-name`} className="mb-1.5 block text-xs font-semibold text-stone-700">
+                    {t("rfq.nameLabel")}
+                  </label>
+                  <input
+                    id={`${id}-name`}
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={t("rfq.namePlaceholder")}
+                    className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#16121d] outline-none transition focus:border-[#5b1d48]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor={`${id}-company`} className="mb-1.5 block text-xs font-semibold text-stone-700">
+                    {t("rfq.companyLabel")}
+                  </label>
+                  <input
+                    id={`${id}-company`}
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder={t("rfq.companyPlaceholder")}
+                    className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#16121d] outline-none transition focus:border-[#5b1d48]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor={`${id}-sector`} className="mb-1.5 block text-xs font-semibold text-stone-700">
+                  {t("rfq.sectorLabel")}
+                </label>
+                <select
+                  id={`${id}-sector`}
+                  value={sector}
+                  onChange={(e) => setSector(e.target.value)}
+                  className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#16121d] outline-none transition focus:border-[#5b1d48]"
+                >
+                  {(t("rfq.sectors") || []).map((s, idx) => (
+                    <option key={idx} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor={`${id}-msg`} className="mb-1.5 block text-xs font-semibold text-stone-700">
+                  {t("rfq.msgLabel")}
+                </label>
+                <textarea
+                  id={`${id}-msg`}
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={t("rfq.msgPlaceholder")}
+                  className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#16121d] outline-none transition focus:border-[#5b1d48]"
+                />
+              </div>
+
+              {error && (
+                <p className="text-xs font-semibold text-red-600" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={dispatchWhatsApp}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-500 sm:flex-none"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t("rfq.sendWa")}
+                </button>
+                <button
+                  type="button"
+                  onClick={dispatchEmail}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#16121d] px-6 py-3 text-sm font-bold text-[#16121d] transition hover:bg-[#16121d] hover:text-white sm:flex-none"
+                >
+                  <Mail className="h-4 w-4" />
+                  {t("rfq.sendEmail")}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {showMap && (
+          <div className="mt-10 overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-sm">
+            <iframe
+              title="Plums and Pearls FZE LLC — Deira, Dubai Location Map"
+              src="https://maps.google.com/maps?q=Eternity%20Hub%20Business%20Centre%20Deira%20Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              className="h-72 w-full border-0 sm:h-80"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
