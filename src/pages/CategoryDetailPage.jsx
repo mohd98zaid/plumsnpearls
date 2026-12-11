@@ -27,10 +27,17 @@ export function CategoryDetailPage() {
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const [products, setProducts] = useState(STATIC_PRODUCTS);
+  const category = slug ? getCategoryBySlug(slug) : null;
 
   useEffect(() => {
     fetchProducts().then(setProducts);
   }, []);
+
+  useEffect(() => {
+    if (category) {
+      trackSeoEvent("view_category", { slug: category.slug, name: category.name });
+    }
+  }, [category?.slug]);
 
   if (!slug) {
     const idxTitle =
@@ -103,13 +110,6 @@ export function CategoryDetailPage() {
       </>
     );
   }
-
-  const category = getCategoryBySlug(slug);
-  useEffect(() => {
-    if (category) {
-      trackSeoEvent("view_category", { slug: category.slug, name: category.name });
-    }
-  }, [category?.slug]);
 
   if (!category) {
     return <NotFoundPage />;
