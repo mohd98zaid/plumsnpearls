@@ -43,6 +43,7 @@
     <link rel="icon" type="image/png" href="%BASE_URL%img/favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%img/logo.png" />
     <script>
+      document.documentElement.classList.add("pnp-js");
       (function (l) {
         if (l.search[1] === "/") {
           var decoded = l.search
@@ -56,6 +57,35 @@
         }
       })(window.location);
     </script>
+    <style>
+      html.pnp-js body {
+        margin: 0;
+        background: #faf9f6;
+        color: #16121d;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      }
+      html.pnp-js .pnp-ssr-fallback {
+        display: none !important;
+      }
+      .pnp-boot-shell {
+        display: none;
+      }
+      html.pnp-js .pnp-boot-shell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 80rem;
+        margin: 0 auto;
+        height: 74px;
+        padding: 0 24px;
+        border-bottom: 1px solid rgba(229, 223, 213, 0.8);
+      }
+      html.pnp-js .pnp-boot-brand {
+        font-weight: 700;
+        font-size: 15px;
+        color: #16121d;
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -217,77 +247,84 @@
     </script>
   </head>
   <body>
+    <!-- PNP_ROOT_START -->
     <div id="root">
-      <header style="max-width:1200px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5dfd5;font-family:sans-serif;color:#16121d;">
-        <a href="/" style="font-weight:700;font-size:18px;text-decoration:none;color:#381235;">Plums &amp; Pearls FZE LLC · Dubai</a>
-        <nav aria-label="Main navigation" style="display:flex;gap:20px;font-size:14px;">
-          <a href="/">Home</a>
-          <a href="/about">About</a>
-          <a href="/brands">Brands</a>
-          <a href="/products">Products</a>
-          <a href="/contact">Contact</a>
-        </nav>
-      </header>
-      <main style="max-width:1200px;margin:0 auto;padding:36px 20px;font-family:sans-serif;line-height:1.65;color:#16121d;">
-        <section>
-          <h1>Building Automation, Industrial PLCs &amp; Switchgear Supply · Dubai, UAE</h1>
-          <p>
-            <strong>Plums and Pearls FZE LLC</strong> is a premier Dubai-based engineering procurement and wholesale distributor supplying genuine
-            <strong>KNX smart home automation</strong>, <strong>industrial PLC &amp; SCADA controllers</strong>, <strong>low-voltage modular switchgear</strong>,
-            <strong>DALI-2 lighting controls</strong>, <strong>DIN-rail power supplies</strong>, and <strong>enterprise IT hardware on request</strong>
-            across the UAE, Saudi Arabia, Qatar, Oman, and Jordan.
-          </p>
-          <p>
-            Explore <a href="/products">118+ industrial and smart-building hardware SKUs</a> across <a href="/brands">28 global OEM partner brands</a>, or
-            <a href="/contact">submit your BOQ / RFQ</a> for fast commercial quotations from Deira, Dubai.
-          </p>
-        </section>
+      <div class="pnp-boot-shell" aria-hidden="true">
+        <span class="pnp-boot-brand">Plums &amp; Pearls</span>
+      </div>
+      <div class="pnp-ssr-fallback">
+        <header style="max-width:1200px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5dfd5;font-family:sans-serif;color:#16121d;">
+          <a href="/" style="font-weight:700;font-size:18px;text-decoration:none;color:#381235;">Plums &amp; Pearls FZE LLC · Dubai</a>
+          <nav aria-label="Main navigation" style="display:flex;gap:20px;font-size:14px;">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/brands">Brands</a>
+            <a href="/products">Products</a>
+            <a href="/contact">Contact</a>
+          </nav>
+        </header>
+        <main style="max-width:1200px;margin:0 auto;padding:36px 20px;font-family:sans-serif;line-height:1.65;color:#16121d;">
+          <section>
+            <h1>Building Automation, Industrial PLCs &amp; Switchgear Supply · Dubai, UAE</h1>
+            <p>
+              <strong>Plums and Pearls FZE LLC</strong> is a premier Dubai-based engineering procurement and wholesale distributor supplying genuine
+              <strong>KNX smart home automation</strong>, <strong>industrial PLC &amp; SCADA controllers</strong>, <strong>low-voltage modular switchgear</strong>,
+              <strong>DALI-2 lighting controls</strong>, <strong>DIN-rail power supplies</strong>, and <strong>enterprise IT hardware on request</strong>
+              across the UAE, Saudi Arabia, Qatar, Oman, and Jordan.
+            </p>
+            <p>
+              Explore <a href="/products">118+ industrial and smart-building hardware SKUs</a> across <a href="/brands">84+ global OEM partner brands</a>, or
+              <a href="/contact">submit your BOQ / RFQ</a> for fast commercial quotations from Deira, Dubai.
+            </p>
+          </section>
 
-        <section>
-          <h2>Core Automation &amp; Electrical Product Lines (118+ SKUs)</h2>
-          <ul>
-            <li><a href="/product/s1">Architectural Switches &amp; Sockets</a>: KNX glass touch panels, brushed brass plates, and BS/Euro wiring accessories</li>
-            <li><a href="/product/s2">KNX Touch Screens &amp; Room Controllers</a>: capacitive room panels for climate, shading, and scene control</li>
-            <li><a href="/product/s3">Hospitality GRMS Keypads &amp; Card Holders</a>: hotel guest room management systems with DND/MUR indicators</li>
-            <li><a href="/product/s4">DIN-Rail Switching &amp; Dimming Actuators</a>: KNX multi-channel relay, universal dimming, and blind actuators</li>
-            <li><a href="/product/s6">KNX Bus &amp; Industrial DIN Power Supplies</a>: 640mA to 1280mA KNX chokes and 24V DC Mean Well / Siemens PSUs</li>
-            <li><a href="/product/s7">True-Presence &amp; Occupancy Sensors</a>: DALI-2, KNX, and high-frequency corridor presence detectors</li>
-            <li><a href="/product/s11">Industrial PLCs &amp; Remote I/O Controllers</a>: Siemens S7, ABB, WAGO PFC, Beckhoff EtherCAT, and Omron</li>
-            <li><a href="/product/s14">MCBs, RCBOs &amp; Modular Switchgear</a>: DIN-rail circuit protection, surge arresters, and smart energy meters</li>
-          </ul>
-        </section>
+          <section>
+            <h2>Core Automation &amp; Electrical Product Lines (118+ SKUs)</h2>
+            <ul>
+              <li><a href="/product/s1">Architectural Switches &amp; Sockets</a>: KNX glass touch panels, brushed brass plates, and BS/Euro wiring accessories</li>
+              <li><a href="/product/s2">KNX Touch Screens &amp; Room Controllers</a>: capacitive room panels for climate, shading, and scene control</li>
+              <li><a href="/product/s3">Hospitality GRMS Keypads &amp; Card Holders</a>: hotel guest room management systems with DND/MUR indicators</li>
+              <li><a href="/product/s4">DIN-Rail Switching &amp; Dimming Actuators</a>: KNX multi-channel relay, universal dimming, and blind actuators</li>
+              <li><a href="/product/s6">KNX Bus &amp; Industrial DIN Power Supplies</a>: 640mA to 1280mA KNX chokes and 24V DC Mean Well / Siemens PSUs</li>
+              <li><a href="/product/s7">True-Presence &amp; Occupancy Sensors</a>: DALI-2, KNX, and high-frequency corridor presence detectors</li>
+              <li><a href="/product/s11">Industrial PLCs &amp; Remote I/O Controllers</a>: Siemens S7, ABB, WAGO PFC, Beckhoff EtherCAT, and Omron</li>
+              <li><a href="/product/s14">MCBs, RCBOs &amp; Modular Switchgear</a>: DIN-rail circuit protection, surge arresters, and smart energy meters</li>
+            </ul>
+          </section>
 
-        <section>
-          <h2>Products Available on Request: IT Infrastructure &amp; Custom Sourcing</h2>
-          <p>
-            Beyond our stocked catalog, Plums and Pearls sources any <strong>IT hardware, networking switches, wireless access points, server racks,
-            Cat6A/fiber cabling, UPS backup systems, IP CCTV cameras, access control hardware</strong>, and unlisted or legacy industrial OEM part numbers
-            on request for contractors, hotels, and data centers across the GCC.
-          </p>
-        </section>
+          <section>
+            <h2>Products Available on Request: IT Infrastructure &amp; Custom Sourcing</h2>
+            <p>
+              Beyond our stocked catalog, Plums and Pearls sources any <strong>IT hardware, networking switches, wireless access points, server racks,
+              Cat6A/fiber cabling, UPS backup systems, IP CCTV cameras, access control hardware</strong>, and unlisted or legacy industrial OEM part numbers
+              on request for contractors, hotels, and data centers across the GCC.
+            </p>
+          </section>
 
-        <section>
-          <h2>84+ Global OEM Automation &amp; IT Partner Brands</h2>
+          <section>
+            <h2>84+ Global OEM Automation &amp; IT Partner Brands</h2>
+            <p>
+              Weinzierl, Zennio, JUNG, Gira, MDT Technologies, Busch-Jaeger, Lingg &amp; Janke, Loxone, Eelectron, Basalte, Crestron, STEINEL, Theben,
+              ESYLUX, Elsner Elektronik, B.E.G. Luxomat, Tridonic, OSRAM, Lutron, Philips Dynalite, ABB, Siemens, Schneider Electric, Honeywell,
+              Johnson Controls, Danfoss, Belimo, Mitsubishi Electric, Rockwell Automation, Delta Electronics, Pepperl+Fuchs, SICK, ifm electronic,
+              Keyence, Carlo Gavazzi, Rittal, Weidmüller, WAGO, Phoenix Contact, Beckhoff, Omron, Hager, Legrand, BTicino, MK by Honeywell, Eaton,
+              Chint, DEHN, Socomec, Mean Well, Finder, KAISER, Somfy, Cisco, HPE Aruba, Ubiquiti, MikroTik, Fortinet, Palo Alto Networks, Sophos,
+              SonicWall, Ruckus Networks, D-Link, Moxa, Dell Technologies, HPE, Lenovo, Supermicro, Synology, QNAP, Western Digital, Seagate,
+              APC by Schneider Electric, Vertiv, Hikvision, Axis Communications, Hanwha Vision, Bosch Security, HID Global, TP-Link Omada,
+              Juniper Networks, Netgear, Panduit, and Teltonika.
+            </p>
+          </section>
+        </main>
+        <footer style="max-width:1200px;margin:0 auto;padding:24px 20px;border-top:1px solid #e5dfd5;font-size:14px;color:#4a4354;">
           <p>
-            Weinzierl, Zennio, JUNG, Gira, MDT Technologies, Busch-Jaeger, Lingg &amp; Janke, Loxone, Eelectron, Basalte, Crestron, STEINEL, Theben,
-            ESYLUX, Elsner Elektronik, B.E.G. Luxomat, Tridonic, OSRAM, Lutron, Philips Dynalite, ABB, Siemens, Schneider Electric, Honeywell,
-            Johnson Controls, Danfoss, Belimo, Mitsubishi Electric, Rockwell Automation, Delta Electronics, Pepperl+Fuchs, SICK, ifm electronic,
-            Keyence, Carlo Gavazzi, Rittal, Weidmüller, WAGO, Phoenix Contact, Beckhoff, Omron, Hager, Legrand, BTicino, MK by Honeywell, Eaton,
-            Chint, DEHN, Socomec, Mean Well, Finder, KAISER, Somfy, Cisco, HPE Aruba, Ubiquiti, MikroTik, Fortinet, Palo Alto Networks, Sophos,
-            SonicWall, Ruckus Networks, D-Link, Moxa, Dell Technologies, HPE, Lenovo, Supermicro, Synology, QNAP, Western Digital, Seagate,
-            APC by Schneider Electric, Vertiv, Hikvision, Axis Communications, Hanwha Vision, Bosch Security, HID Global, TP-Link Omada,
-            Juniper Networks, Netgear, Panduit, and Teltonika.
+            <strong>Plums and Pearls FZE LLC</strong> · Eternity Hub, Business Centre, Deira, Dubai, UAE ·
+            Tel / WhatsApp: <a href="tel:+971558652898">+971 55 865 2898</a> / <a href="tel:+971555660189">+971 55 566 0189</a> ·
+            Email: <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a>
           </p>
-        </section>
-      </main>
-      <footer style="max-width:1200px;margin:0 auto;padding:24px 20px;border-top:1px solid #e5dfd5;font-size:14px;color:#4a4354;">
-        <p>
-          <strong>Plums and Pearls FZE LLC</strong> · Eternity Hub, Business Centre, Deira, Dubai, UAE ·
-          Tel / WhatsApp: <a href="tel:+971558652898">+971 55 865 2898</a> / <a href="tel:+971555660189">+971 55 566 0189</a> ·
-          Email: <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a>
-        </p>
-      </footer>
+        </footer>
+      </div>
     </div>
+    <!-- PNP_ROOT_END -->
     <script type="module" src="/src/entry.jsx"></script>
   </body>
 </html>

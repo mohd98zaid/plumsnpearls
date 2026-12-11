@@ -109,8 +109,11 @@ $html = preg_replace(
 ) ?? $html;
 
 // Build semantic initial #root HTML so non-JS bots receive accurate page heading & links
+// while JS-enabled browsers hide `.pnp-ssr-fallback` until React mounts cleanly.
 $prefix = $lang === 'ar' ? '/ar' : '';
-$semanticRoot = '<div id="root">'
+$semanticRoot = '<!-- PNP_ROOT_START --><div id="root">'
+    . '<div class="pnp-boot-shell" aria-hidden="true"><span class="pnp-boot-brand">Plums &amp; Pearls</span></div>'
+    . '<div class="pnp-ssr-fallback">'
     . '<header style="max-width:1200px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5dfd5;font-family:sans-serif;color:#16121d;">'
     . '<a href="' . SeoService::esc($prefix ?: '/') . '" style="font-weight:700;font-size:18px;text-decoration:none;color:#381235;">Plums &amp; Pearls FZE LLC · Dubai</a>'
     . '<nav aria-label="Main navigation" style="display:flex;gap:18px;font-size:14px;">'
@@ -129,9 +132,13 @@ $semanticRoot = '<div id="root">'
     . '</main>'
     . '<footer style="max-width:1200px;margin:0 auto;padding:24px 20px;border-top:1px solid #e5dfd5;font-size:14px;color:#4a4354;">'
     . '<p><strong>Plums and Pearls FZE LLC</strong> · Eternity Hub, Business Centre, Deira, Dubai, UAE · Tel / WhatsApp: <a href="tel:+971558652898">+971 55 865 2898</a> · <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></p>'
-    . '</footer></div>';
+    . '</footer></div></div><!-- PNP_ROOT_END -->';
 
-$html = preg_replace('/<div\s+id="root">.*<\/div>\s*(?=<script)/is', $semanticRoot . "\n    ", $html, 1) ?? $html;
+if (preg_match('/<!--\s*PNP_ROOT_START\s*-->.*?<!--\s*PNP_ROOT_END\s*-->/is', $html)) {
+    $html = preg_replace('/<!--\s*PNP_ROOT_START\s*-->.*?<!--\s*PNP_ROOT_END\s*-->/is', $semanticRoot, $html, 1) ?? $html;
+} else {
+    $html = preg_replace('/<div\s+id="root">.*<\/div>\s*(?=<script|<\/body>)/is', $semanticRoot . "\n    ", $html, 1) ?? $html;
+}
 
 if ($status === 200 && empty($_GET) && !str_contains($resolved['robots'], 'noindex')) {
     CacheService::put('html', $cacheKey, $html);

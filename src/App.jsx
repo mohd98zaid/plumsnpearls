@@ -1,48 +1,19 @@
-import React, { Suspense, lazy } from "react";
+import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { SiteLayout } from "./components/Layout.jsx";
 import { BoqProvider } from "./context/BoqContext.jsx";
 import { LanguageProvider } from "./context/LanguageContext.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
-
-const AboutPage = lazy(() =>
-  import("./pages/AboutPage.jsx").then((m) => ({ default: m.AboutPage }))
-);
-const BrandsPage = lazy(() =>
-  import("./pages/BrandsPage.jsx").then((m) => ({ default: m.BrandsPage }))
-);
-const BrandDetailPage = lazy(() =>
-  import("./pages/BrandDetailPage.jsx").then((m) => ({ default: m.BrandDetailPage }))
-);
-const CategoryDetailPage = lazy(() =>
-  import("./pages/CategoryDetailPage.jsx").then((m) => ({ default: m.CategoryDetailPage }))
-);
-const TopicLandingPage = lazy(() =>
-  import("./pages/TopicLandingPage.jsx").then((m) => ({ default: m.TopicLandingPage }))
-);
-const KnowledgePage = lazy(() =>
-  import("./pages/KnowledgePage.jsx").then((m) => ({ default: m.KnowledgePage }))
-);
-const ContactPage = lazy(() =>
-  import("./pages/ContactPage.jsx").then((m) => ({ default: m.ContactPage }))
-);
-const ProductsPage = lazy(() =>
-  import("./pages/ProductsPage.jsx").then((m) => ({ default: m.ProductsPage }))
-);
-const ProductDetailPage = lazy(() =>
-  import("./pages/ProductDetailPage.jsx").then((m) => ({ default: m.ProductDetailPage }))
-);
-const NotFoundPage = lazy(() =>
-  import("./pages/NotFoundPage.jsx").then((m) => ({ default: m.NotFoundPage }))
-);
-
-function RouteFallback() {
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-24 text-center text-sm font-medium text-stone-500">
-      Loading...
-    </div>
-  );
-}
+import { AboutPage } from "./pages/AboutPage.jsx";
+import { BrandsPage } from "./pages/BrandsPage.jsx";
+import { BrandDetailPage } from "./pages/BrandDetailPage.jsx";
+import { CategoryDetailPage } from "./pages/CategoryDetailPage.jsx";
+import { TopicLandingPage } from "./pages/TopicLandingPage.jsx";
+import { KnowledgePage } from "./pages/KnowledgePage.jsx";
+import { ContactPage } from "./pages/ContactPage.jsx";
+import { ProductsPage } from "./pages/ProductsPage.jsx";
+import { ProductDetailPage } from "./pages/ProductDetailPage.jsx";
+import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 
 const ROUTE_DEFS = [
   ["/", <HomePage />],
@@ -75,20 +46,18 @@ export function App() {
       <LanguageProvider>
         <BoqProvider>
           <SiteLayout>
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                {ROUTE_DEFS.map(([path, element]) => (
-                  <React.Fragment key={path}>
-                    <Route path={path} element={element} />
-                    <Route
-                      path={path === "/" ? "/ar" : `/ar${path}`}
-                      element={element}
-                    />
-                  </React.Fragment>
-                ))}
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
+            <Routes>
+              {ROUTE_DEFS.map(([path, element]) => (
+                <React.Fragment key={path}>
+                  <Route path={path} element={element} />
+                  <Route
+                    path={path === "/" ? "/ar" : `/ar${path}`}
+                    element={element}
+                  />
+                </React.Fragment>
+              ))}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
           </SiteLayout>
         </BoqProvider>
       </LanguageProvider>
