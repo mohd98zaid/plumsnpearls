@@ -39,7 +39,7 @@ export const LANGUAGES = [
 
 export const TRANSLATIONS = {
   "en": {
-    "brandSub": "Dubai, UAE · Automation & IT Supply",
+    "brandSub": "FZE LLC · Dubai, UAE",
     "nav": {
       "home": "Home",
       "about": "About",
@@ -559,7 +559,7 @@ export const TRANSLATIONS = {
     }
   },
   "ar": {
-    "brandSub": "دبي، الإمارات · الأتمتة وتقنية المعلومات",
+    "brandSub": "FZE LLC · Dubai, UAE",
     "nav": {
       "home": "الرئيسية",
       "about": "من نحن",
@@ -604,7 +604,7 @@ export const TRANSLATIONS = {
       "titleStart": "معدات دقيقة لأتمتة",
       "titleHighlight": "المباني الذكية",
       "titleEnd": "والصناعة.",
-      "lead": "تورّد شركة بلامز آند بيرلز ذ.م.م أنظمة أتمتة المباني KNX، وحدات التحكم PLC، القواطع الكهربائية، الحساسات، مزودات الطاقة، ومعدات تقنية المعلومات حسب الطلب من أكثر من 84 مصنّعاً عالمياً.",
+      "lead": "تورّد Plums & Pearls FZE LLC أنظمة أتمتة المباني KNX، وحدات التحكم PLC، القواطع الكهربائية، الحساسات، مزودات الطاقة، ومعدات تقنية المعلومات حسب الطلب من أكثر من 84 مصنّعاً عالمياً.",
       "exploreCta": "تصفح {count}+ منتج",
       "boqCta": "فتح قائمة الكميات BOQ",
       "statBrands": "علامة عالمية",
@@ -781,7 +781,7 @@ export const TRANSLATIONS = {
       "viewLines": "عرض منتجات {name}"
     },
     "why": {
-      "eyebrow": "لماذا بلامز آند بيرلز ذ.م.م",
+      "eyebrow": "لماذا Plums & Pearls ذ.م.م",
       "title": "شريكك في دبي للتوريد الهندسي والمشاريع",
       "desc": "من مقرنا في ديرة بدبي، نربط كبرى الشركات العالمية بمقاولي الإلكتروميكانيك ومكاملي الأنظمة وفرق تقنية المعلومات في الإمارات والخليج والشرق الأوسط.",
       "profileBtn": "ملف الشركة والرؤية",
@@ -894,7 +894,7 @@ export const TRANSLATIONS = {
     "about": {
       "whoEyebrow": "من نحن",
       "whoTitle": "معدات أصلية ودعم هندسي إقليمي",
-      "whoP1": "تنطلق شركة بلامز آند بيرلز ذ.م.م من مقرها في ديرة بدبي كشريك تجاري متخصص في توريد أنظمة أتمتة المباني والقواطع والتحكم الصناعي ومعدات تقنية المعلومات في الإمارات والشرق الأوسط.",
+      "whoP1": "تنطلق Plums & Pearls FZE LLC من مقرها في ديرة بدبي كشريك تجاري متخصص في توريد أنظمة أتمتة المباني والقواطع والتحكم الصناعي ومعدات تقنية المعلومات في الإمارات والشرق الأوسط.",
       "whoP2": "مع التزام صارم بالأصالة ودقة المواصفات، نوفر 118+ خط منتج رئيسي من 84+ شركة تصنيع عالمية رائدة، بالإضافة إلى معدات تقنية المعلومات حسب الطلب، لخدمة المقاولين داخل الإمارات وعملاء التصدير في السعودية وقطر وعُمان والأردن.",
       "browseCta": "تصفح 118+ منتجاً",
       "brandsCta": "استكشف 84+ علامة OEM",
@@ -955,7 +955,7 @@ export const TRANSLATIONS = {
     "pages": {
       "aboutCrumb": "من نحن",
       "aboutTitle": "شريك أتمتة في دبي مبني على الموثوقية والأصالة",
-      "aboutLead": "تربط شركة بلامز آند بيرلز أكثر من 84 مصنّعاً عالمياً بمشاريع المباني الذكية والفنادق والصناعة وتقنية المعلومات في الإمارات والشرق الأوسط.",
+      "aboutLead": "تربط Plums & Pearls أكثر من 84 مصنّعاً عالمياً بمشاريع المباني الذكية والفنادق والصناعة وتقنية المعلومات في الإمارات والشرق الأوسط.",
       "brandsCrumb": "العلامات",
       "brandsTitle": "أكثر من 84 علامة عالمية للأتمتة والكهرباء وتقنية المعلومات",
       "brandsLead": "صفِّ حسب المجال الهندسي أو ابحث عن الشركات المصنّعة في أتمتة المباني KNX، وحدات PLC الصناعية، القواطع، الإضاءة، وشبكات ومعدات تقنية المعلومات.",
@@ -978,7 +978,7 @@ export const TRANSLATIONS = {
       "catSwitchgear": "القواطع والمرحلات ومنع الصواعق",
       "catPower": "مزودات الطاقة وعدادات القياس",
       "office": "مكتب دبي",
-      "rights": "بلامز آند بيرلز ذ.م.م. جميع الحقوق محفوظة.",
+      "rights": "Plums & Pearls ذ.م.م. جميع الحقوق محفوظة.",
       "serving": "نخدم الإمارات · السعودية · قطر · عُمان · الأردن",
       "productsOnRequest": "منتجات حسب الطلب",
       "knowledgeCenter": "مركز المعرفة",
@@ -1031,7 +1031,7 @@ export const TRANSLATIONS = {
       "unlistedPrefix": "هل تحتاج رقم قطعة محدد من {name} غير مدرج أعلاه؟ أرسل عبر",
       "onRequestLink": "المنتجات حسب الطلب",
       "allBrands": "جميع العلامات العالمية ({count})",
-      "directQuoteNote": "تستقبل شركة بلامز آند بيرلز طلبات التوريد وجداول الكميات لمعدات {name} الأصلية من دبي، وتخضع الضمانات لوثائق الشركة المصنّعة.",
+      "directQuoteNote": "تستقبل Plums & Pearls طلبات التوريد وجداول الكميات لمعدات {name} الأصلية من دبي، وتخضع الضمانات لوثائق الشركة المصنّعة.",
       "submitRfq": "إرسال طلب تسعير RFQ",
       "relatedCategories": "فئات المعدات ذات الصلة"
     },
@@ -1067,7 +1067,7 @@ export const TRANSLATIONS = {
       "guideTag": "دليل تقني",
       "minShort": "دقيقة",
       "readGuide": "اقرأ الدليل",
-      "authorLabel": "فريق التوريد الفني في بلامز آند بيرلز",
+      "authorLabel": "فريق التوريد الفني في Plums & Pearls",
       "updatedPrefix": "تحديث",
       "minReadSuffix": "دقائق قراءة",
       "summaryTitle": "الملخص المباشر",
@@ -1079,7 +1079,7 @@ export const TRANSLATIONS = {
     }
   },
   "fr": {
-    "brandSub": "Dubaï, EAU · Automatisation & IT",
+    "brandSub": "FZE LLC · Dubai, UAE",
     "nav": {
       "home": "Accueil",
       "about": "À propos",
@@ -1599,7 +1599,7 @@ export const TRANSLATIONS = {
     }
   },
   "de": {
-    "brandSub": "Dubai, VAE · Automation & IT",
+    "brandSub": "FZE LLC · Dubai, UAE",
     "nav": {
       "home": "Start",
       "about": "Über uns",
@@ -2119,7 +2119,7 @@ export const TRANSLATIONS = {
     }
   },
   "es": {
-    "brandSub": "Dubái, EAU · Automatización e IT",
+    "brandSub": "FZE LLC · Dubai, UAE",
     "nav": {
       "home": "Inicio",
       "about": "Nosotros",
@@ -2639,7 +2639,7 @@ export const TRANSLATIONS = {
     }
   },
   "hi": {
-    "brandSub": "दुबई, यूएई · ऑटोमेशन और IT सप्लाई",
+    "brandSub": "FZE LLC · Dubai, UAE",
     "nav": {
       "home": "होम",
       "about": "परिचय",

@@ -112,7 +112,7 @@ $html = preg_replace(
 // while JS-enabled browsers hide `.pnp-ssr-fallback` until React mounts cleanly.
 $prefix = $lang === 'ar' ? '/ar' : '';
 $semanticRoot = '<!-- PNP_ROOT_START --><div id="root">'
-    . '<div class="pnp-boot-shell" aria-hidden="true"><span class="pnp-boot-brand">Plums &amp; Pearls</span></div>'
+    . '<div class="pnp-boot-shell" aria-hidden="true"><div class="pnp-boot-brand"><span class="pnp-boot-brand-name">Plums &amp; Pearls</span><span class="pnp-boot-brand-sub">FZE LLC · Dubai, UAE</span></div></div>'
     . '<div class="pnp-ssr-fallback">'
     . '<header style="max-width:1200px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5dfd5;font-family:sans-serif;color:#16121d;">'
     . '<a href="' . SeoService::esc($prefix ?: '/') . '" style="font-weight:700;font-size:18px;text-decoration:none;color:#381235;">Plums &amp; Pearls FZE LLC · Dubai</a>'

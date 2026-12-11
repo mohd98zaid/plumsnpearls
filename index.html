@@ -81,9 +81,19 @@
         border-bottom: 1px solid rgba(229, 223, 213, 0.8);
       }
       html.pnp-js .pnp-boot-brand {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+      html.pnp-js .pnp-boot-brand-name {
         font-weight: 700;
         font-size: 15px;
         color: #16121d;
+      }
+      html.pnp-js .pnp-boot-brand-sub {
+        font-weight: 600;
+        font-size: 11px;
+        color: #9a6b24;
       }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -250,7 +260,10 @@
     <!-- PNP_ROOT_START -->
     <div id="root">
       <div class="pnp-boot-shell" aria-hidden="true">
-        <span class="pnp-boot-brand">Plums &amp; Pearls</span>
+        <div class="pnp-boot-brand">
+          <span class="pnp-boot-brand-name">Plums &amp; Pearls</span>
+          <span class="pnp-boot-brand-sub">FZE LLC · Dubai, UAE</span>
+        </div>
       </div>
       <div class="pnp-ssr-fallback">
         <header style="max-width:1200px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5dfd5;font-family:sans-serif;color:#16121d;">

@@ -559,7 +559,7 @@ export function SiteLayout({ children }) {
               <div className="whitespace-nowrap font-display text-[13px] font-bold leading-tight text-[#16121d] sm:text-base">
                 Plums &amp; Pearls
               </div>
-              <div className="hidden whitespace-nowrap text-[11px] font-medium tracking-wide text-stone-500 sm:block">
+              <div className="whitespace-nowrap text-[10px] font-semibold tracking-wide text-[#9a6b24] sm:text-[11px]">
                 {t("brandSub")}
               </div>
             </div>
