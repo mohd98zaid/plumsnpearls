@@ -12,17 +12,25 @@ export function RfqSection({ id = "contact", showMap = false }) {
 
   useEffect(() => {
     if (!showMap || !mapContainerRef.current) return;
-    let lastBucket = Math.round(mapContainerRef.current.clientWidth / 120);
-    const onResize = () => {
+    let lastW = Math.round(mapContainerRef.current.clientWidth / 24);
+    let lastDpr = window.devicePixelRatio || 1;
+    const check = () => {
       if (!mapContainerRef.current) return;
-      const nextBucket = Math.round(mapContainerRef.current.clientWidth / 120);
-      if (nextBucket !== lastBucket) {
-        lastBucket = nextBucket;
+      const nextW = Math.round(mapContainerRef.current.clientWidth / 24);
+      const nextDpr = window.devicePixelRatio || 1;
+      if (nextW !== lastW || nextDpr !== lastDpr) {
+        lastW = nextW;
+        lastDpr = nextDpr;
         setMapRenderKey((k) => k + 1);
       }
     };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(check) : null;
+    if (ro) ro.observe(mapContainerRef.current);
+    window.addEventListener("resize", check);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", check);
+    };
   }, [showMap]);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -306,16 +314,16 @@ export function RfqSection({ id = "contact", showMap = false }) {
         {showMap && (
           <div
             ref={mapContainerRef}
-            className="mt-6 h-64 w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-sm sm:mt-10 sm:h-80 sm:rounded-3xl"
+            className="mt-6 h-80 w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-sm sm:mt-10 sm:h-[420px] sm:rounded-3xl"
           >
             <iframe
               key={mapRenderKey}
               title="Plums and Pearls FZE LLC · Deira, Dubai Location Map"
-              src="https://maps.google.com/maps?q=Eternity%20Hub%20Business%20Centre%20Deira%20Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Eternity%20Hub%20Business%20Centre%20Deira%20Dubai&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
-              loading="lazy"
-              className="block h-full w-full border-0"
+              style={{ width: "100%", height: "100%", display: "block" }}
+              className="border-0"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
