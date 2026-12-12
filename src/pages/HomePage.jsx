@@ -29,6 +29,7 @@ import { OnRequestSection } from "../components/OnRequestSection.jsx";
 import { RfqSection } from "../components/RfqSection.jsx";
 import SeoHead from "../components/SeoHead.jsx";
 import { buildLocalizedPath } from "../seo/config/languages.config.js";
+import { buildOrganizationSchema, buildWebsiteSchema, wrapGraph } from "../seo/core/schema.js";
 import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
@@ -101,31 +102,52 @@ export function HomePage() {
 
   const marqueeBrands = brands.filter((b) => resolveBrandLogo(b.logo_path));
 
-  const homeJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
+  const homeJsonLd = wrapGraph([
+    buildOrganizationSchema(),
+    buildWebsiteSchema(),
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://plumsnpearls.com/#localbusiness",
+      name: "Plums and Pearls FZE LLC",
+      url: "https://plumsnpearls.com/",
+      telephone: "+971558652898",
+      email: "sales@plumsnpearls.com",
+      image: "https://plumsnpearls.com/img/hero_automation.jpg",
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Eternity Hub, Business Centre, Deira",
+        addressLocality: "Dubai",
+        addressRegion: "Dubai",
+        addressCountry: "AE",
       },
-    })),
-  };
+      geo: { "@type": "GeoCoordinates", latitude: 25.2733, longitude: 55.3078 },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+  ]);
 
   return (
     <>
       <SeoHead
         title={
           effectiveLang === "ar"
-            ? "بلومز آند بيرلز دبي | أتمتة المباني KNX والقواطع وتقنية المعلومات"
-            : "Plums & Pearls Dubai | KNX Automation, Switchgear & IT"
+            ? "بلومز آند بيرلز دبي الإمارات | أتمتة المباني KNX والتحكم"
+            : "Plums & Pearls Dubai UAE | KNX Automation & Control"
         }
         description={
           effectiveLang === "ar"
-            ? `مورد معتمد في دبي لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع الكهربائية، وأجهزة تقنية المعلومات حسب الطلب (${products.length}+ منتج، ${brands.length}+ علامة تجارية).`
-            : `Dubai supplier of ${products.length}+ KNX building automation, industrial PLC, modular switchgear, and sensor components across ${brands.length}+ global OEM brands plus IT hardware on request.`
+            ? `مورد معتمد في دبي والإمارات لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع وتقنية المعلومات حسب الطلب (${products.length}+ منتج، ${brands.length}+ علامة).`
+            : `Dubai UAE supplier of ${products.length}+ KNX automation, industrial PLC control, switchgear & sensors across ${brands.length}+ OEM brands + IT hardware on request.`
         }
         path="/"
         lang={effectiveLang}

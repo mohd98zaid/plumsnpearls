@@ -26,6 +26,74 @@ class SeoService
         return is_string($json) ? $json : '{}';
     }
 
+    public static function renderJsonLdScripts(array $graph): string
+    {
+        $scripts = [];
+        foreach (array_values(array_filter($graph)) as $node) {
+            if (!is_array($node)) continue;
+            $doc = array_merge(['@context' => 'https://schema.org'], $node);
+            $json = json_encode(
+                $doc,
+                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+            );
+            if (is_string($json)) {
+                $scripts[] = '<script type="application/ld+json" data-seo-route="1">' . $json . '</script>';
+            }
+        }
+        return implode("\n    ", $scripts);
+    }
+
+    public static function localBusinessNode(array $site): array
+    {
+        $addr = $site['address'] ?? [];
+        return [
+            '@type'              => 'LocalBusiness',
+            '@id'                => self::SITE_URL . '/#localbusiness',
+            'name'               => $site['legalName'] ?? 'Plums and Pearls FZE LLC',
+            'url'                => self::SITE_URL . '/',
+            'image'              => self::DEFAULT_IMG,
+            'telephone'          => $site['phonePrimaryHref'] ?? '+971558652898',
+            'email'              => $site['email'] ?? 'sales@plumsnpearls.com',
+            'priceRange'         => '$$',
+            'parentOrganization' => ['@id' => self::SITE_URL . '/#organization'],
+            'address'            => [
+                '@type'           => 'PostalAddress',
+                'streetAddress'   => $addr['streetAddress'] ?? 'Eternity Hub, Business Centre, Deira',
+                'addressLocality' => $addr['addressLocality'] ?? 'Dubai',
+                'addressRegion'   => $addr['addressRegion'] ?? 'Dubai',
+                'addressCountry'  => $addr['addressCountry'] ?? 'AE',
+            ],
+            'geo' => [
+                '@type'     => 'GeoCoordinates',
+                'latitude'  => $addr['geo']['latitude'] ?? 25.2733,
+                'longitude' => $addr['geo']['longitude'] ?? 55.3078,
+            ],
+            'openingHoursSpecification' => [
+                [
+                    '@type'     => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                    'opens'     => '09:00',
+                    'closes'    => '18:00',
+                ],
+                [
+                    '@type'     => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Saturday'],
+                    'opens'     => '09:30',
+                    'closes'    => '14:00',
+                ],
+            ],
+            'areaServed' => [
+                ['@type' => 'Country', 'name' => 'United Arab Emirates'],
+                ['@type' => 'Country', 'name' => 'Saudi Arabia'],
+                ['@type' => 'Country', 'name' => 'Qatar'],
+                ['@type' => 'Country', 'name' => 'Oman'],
+                ['@type' => 'Country', 'name' => 'Bahrain'],
+                ['@type' => 'Country', 'name' => 'Kuwait'],
+                ['@type' => 'Country', 'name' => 'Jordan'],
+            ],
+        ];
+    }
+
     public static function orgNode(array $site): array
     {
         $legal = $site['legalName'] ?? 'Plums and Pearls FZE LLC';
@@ -198,13 +266,13 @@ class SeoService
             'lang'        => $lang,
             'basePath'    => $basePath,
             'routePath'   => $lang === 'ar' ? ($basePath === '/' ? '/ar' : '/ar' . $basePath) : $basePath,
-            'title'       => "Plums & Pearls Dubai | KNX Automation, Switchgear & IT",
-            'description' => "Dubai supplier of KNX building automation, industrial PLCs, modular switchgear, presence sensors, and IT hardware on request across UAE and MENA.",
+            'title'       => "Plums & Pearls Dubai UAE | KNX Automation & Control",
+            'description' => "Dubai UAE supplier of KNX automation, industrial PLC control, switchgear & sensors across global OEM brands + IT hardware on request.",
             'robots'      => self::INDEX_ROBOTS,
             'ogType'      => 'website',
             'image'       => self::DEFAULT_IMG,
             'bilingual'   => true,
-            'h1'          => 'Building Automation, Industrial PLCs & Switchgear Supply - Dubai, UAE',
+            'h1'          => 'Precision Hardware for Intelligent Buildings & Industry - Dubai, UAE',
             'lead'        => '',
             'bodyHtml'    => '',
             'graph'       => [self::orgNode($site), self::websiteNode($site)],
@@ -213,14 +281,15 @@ class SeoService
         // 1. Homepage
         if ($basePath === '/') {
             if ($lang === 'ar') {
-                $meta['title'] = 'بلومز آند بيرلز دبي | أتمتة المباني KNX والقواطع وتقنية المعلومات';
-                $meta['description'] = "مورد معتمد في دبي لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع الكهربائية، وأجهزة تقنية المعلومات حسب الطلب ({$pCount}+ منتج، {$bCount}+ علامة تجارية).";
+                $meta['title'] = 'بلومز آند بيرلز دبي الإمارات | أتمتة المباني KNX والتحكم';
+                $meta['description'] = "مورد معتمد في دبي والإمارات لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع وتقنية المعلومات حسب الطلب ({$pCount}+ منتج، {$bCount}+ علامة).";
                 $meta['h1'] = 'معدات دقيقة للمباني الذكية والأتمتة الصناعية في دبي والإمارات';
             } else {
-                $meta['title'] = 'Plums & Pearls Dubai | KNX Automation, Switchgear & IT';
-                $meta['description'] = "Dubai supplier of {$pCount}+ KNX automation, industrial PLC, modular switchgear, and sensor components across {$bCount}+ global OEM brands plus IT hardware on request.";
+                $meta['title'] = 'Plums & Pearls Dubai UAE | KNX Automation & Control';
+                $meta['description'] = "Dubai UAE supplier of {$pCount}+ KNX automation, industrial PLC control, switchgear & sensors across {$bCount}+ OEM brands + IT hardware on request.";
                 $meta['h1'] = 'Precision Hardware for Intelligent Buildings & Industry - Dubai, UAE';
             }
+            $meta['graph'][] = self::localBusinessNode($site);
             $meta['bodyHtml'] = self::renderHomeSection($products, $brands, $categories, $lang);
         }
         // 2. About
@@ -526,22 +595,47 @@ class SeoService
 
     private static function renderHomeSection(array $products, array $brands, array $categories, string $lang): string
     {
+        $prefix = $lang === 'ar' ? '/ar' : '';
+        $pCount = count($products);
+        $bCount = count($brands);
+
         $topCats = implode('', array_map(
-            fn($c) => '<li><a href="' . self::esc(($lang === 'ar' ? '/ar' : '') . '/categories/' . $c['slug']) . '">' . self::esc($lang === 'ar' ? ($c['arName'] ?? $c['name']) : $c['name']) . '</a></li>',
-            array_slice($categories, 0, 10)
+            fn($c) => '<li><a href="' . self::esc($prefix . '/categories/' . $c['slug']) . '">'
+                . self::esc($lang === 'ar' ? ($c['arName'] ?? $c['name']) : $c['name']) . '</a>: '
+                . self::esc((string)($c['description'] ?? '')) . '</li>',
+            $categories
         ));
+
         $topProds = implode('', array_map(
-            fn($p) => '<li><a href="' . self::esc(($lang === 'ar' ? '/ar' : '') . '/product/' . ($p['static_id'] ?: $p['id'])) . '">' . self::esc((string)$p['name']) . '</a> (' . self::esc((string)($p['category'] ?? '')) . ')</li>',
-            array_slice($products, 0, 12)
+            fn($p) => '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">'
+                . self::esc((string)$p['name']) . '</a> (' . self::esc((string)($p['category'] ?? '')) . ' · '
+                . self::esc((string)($p['brandRefs'] ?? '')) . '): '
+                . self::esc((string)($p['description'] ?? '')) . '</li>',
+            array_slice($products, 0, 20)
         ));
-        $topBrands = implode('', array_map(
-            fn($b) => '<li><a href="' . self::esc(($lang === 'ar' ? '/ar' : '') . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a></li>',
-            array_slice($brands, 0, 14)
+
+        $brandLinks = implode(', ', array_map(
+            fn($b) => '<a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a>',
+            $brands
         ));
-        return '<section><h2>Component Categories</h2><ul>' . $topCats . '</ul></section>'
-            . '<section><h2>Featured Automation &amp; Switchgear Lines</h2><ul>' . $topProds . '</ul></section>'
-            . '<section><h2>Global OEM Manufacturers</h2><ul>' . $topBrands . '</ul></section>'
-            . '<section><h2>Knowledge &amp; Custom Sourcing</h2><ul><li><a href="/knowledge">Engineering Knowledge Center</a></li><li><a href="/sourcing">Products on Request (IT &amp; Custom OEM Sourcing)</a></li></ul></section>';
+
+        return '<section><p>Plums and Pearls FZE LLC is an engineering hardware distributor and B2B procurement desk in Deira, Dubai, United Arab Emirates. We supply '
+            . $pCount . '+ KNX smart building automation, industrial PLC control, modular switchgear, DALI-2 lighting control, presence detectors, DIN-rail power supplies, and IT infrastructure hardware across '
+            . $bCount . '+ OEM brands to contractors, panel builders, system integrators, hotels, and facility teams throughout the UAE (Dubai, Abu Dhabi, Sharjah), Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p></section>'
+            . '<section><h2>Engineering Sectors: Residential, Commercial &amp; Industrial Control</h2>'
+            . '<h3>Residential &amp; Luxury Villas</h3><p>Architectural glass and brass KNX switches, capacitive room panels, DALI-2 dimming control, blind and curtain actuators, multi-room climate control, corridor presence lighting, and weather stations across JUNG, Gira, Zennio, MDT Technologies, and Somfy.</p>'
+            . '<h3>Commercial Buildings, Hotels &amp; BMS Control</h3><p>Hospitality GRMS keypads and keycard holders with DND/MUR indicators, KNX IP Secure routers, BACnet/Modbus gateways, True-Presence hallway detectors, and HVAC valve/damper actuators engineered for hotels, offices, and commercial towers.</p>'
+            . '<h3>Industrial PLC Automation &amp; Switchgear Panels</h3><p>DIN-rail PLCs and remote I/O (Siemens, ABB, WAGO, Beckhoff, Omron), industrial managed Ethernet switches, SSR relays, thermal panel management, MCB/RCBO protection, surge arresters, energy analyzers, and UL/CE DIN-rail power supplies.</p></section>'
+            . '<section><h2>Component Categories (' . count($categories) . ' Hardware Families)</h2><ul>' . $topCats . '</ul></section>'
+            . '<section><h2>Featured Automation, Control &amp; Switchgear Lines (' . $pCount . '+ SKUs)</h2><ul>' . $topProds . '</ul><p><a href="' . self::esc($prefix . '/products') . '">Explore All ' . $pCount . '+ Catalog Products</a></p></section>'
+            . '<section><h2>Products Available on Request &amp; Enterprise IT Hardware Sourcing</h2>'
+            . '<p>Beyond our stocked automation range, our Dubai trade desk sources enterprise IT networking switches (Cisco, HPE Aruba, Ubiquiti, MikroTik), Wi-Fi 6E/7 access points, next-gen firewalls, enterprise servers and SAN/NAS storage, Cat6A/fiber structured cabling, online UPS systems (APC, Vertiv), IP CCTV cameras, access control hardware, and unlisted or legacy industrial OEM part numbers on request.</p>'
+            . '<ul><li><a href="' . self::esc($prefix . '/sourcing') . '">Products on Request &amp; IT Sourcing Desk</a></li><li><a href="' . self::esc($prefix . '/knowledge') . '">Technical Automation Knowledge Center</a></li><li><a href="' . self::esc($prefix . '/contact') . '">Direct RFQ &amp; BOQ Trade Desk</a></li></ul></section>'
+            . '<section><h2>' . $bCount . '+ Global OEM Brands Supplied From Dubai, UAE</h2><p>' . $brandLinks . '.</p></section>'
+            . '<section><h2>Procurement Frequently Asked Questions</h2>'
+            . '<h3>Do you supply complete KNX &amp; DALI-2 building automation ecosystems?</h3><p>Yes. We supply bus power supplies, IP Secure routers, switching and dimming actuators, touch panels, push buttons, presence detectors, weather stations, and certified LSZH bus cables.</p>'
+            . '<h3>Can you source IT hardware or unlisted OEM part numbers on request?</h3><p>Yes. Share part numbers or your BOQ schedule via WhatsApp (+971 55 865 2898) or email (sales@plumsnpearls.com) for commercial quotations from Dubai.</p>'
+            . '<h3>Which UAE and GCC regions do you supply?</h3><p>We serve Dubai, Abu Dhabi, Sharjah, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p></section>';
     }
 
     private static function renderProductsCatalogSection(array $products, string $prefix, string $lang): string

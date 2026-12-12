@@ -251,5 +251,15 @@ test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link
   assert.equal(serverCard.endpoint, "https://plumsnpearls.com/api/mcp.php");
   assert.ok(Array.isArray(serverCard.capabilities?.tools));
   assert.ok(serverCard.capabilities.tools.includes("search_product_catalog"));
+
+  const seoSvc = fs.readFileSync("api/services/SeoService.php", "utf8");
+  assert.match(seoSvc, /localBusinessNode/);
+  assert.match(seoSvc, /renderJsonLdScripts/);
+  assert.ok(!renderPhp.includes('style="'), "seo/render.php should avoid inline style attributes");
+
+  const metaDescMatch = indexHtml.match(/name="description"\s+content="([^"]+)"/i);
+  assert.ok(metaDescMatch, "index.html missing meta description");
+  const decodedDesc = metaDescMatch[1].replace(/&amp;/g, "&");
+  assert.ok(decodedDesc.length >= 120 && decodedDesc.length <= 160, `Meta description length ${decodedDesc.length} outside 120-160`);
 });
 

@@ -91,7 +91,11 @@ export default function SeoHead({
       }
     }
 
-    let scriptEl = document.head.querySelector('script[data-seo-route="1"]');
+    const existingScripts = document.head.querySelectorAll('script[data-seo-route="1"]');
+    existingScripts.forEach((n, idx) => {
+      if (idx > 0 || !serializedJsonLd) n.remove();
+    });
+    let scriptEl = serializedJsonLd ? document.head.querySelector('script[data-seo-route="1"]') : null;
     if (serializedJsonLd) {
       if (!scriptEl) {
         scriptEl = document.createElement("script");
@@ -100,8 +104,6 @@ export default function SeoHead({
         document.head.appendChild(scriptEl);
       }
       scriptEl.textContent = serializedJsonLd;
-    } else if (scriptEl) {
-      scriptEl.remove();
     }
   }, [
     meta.title,

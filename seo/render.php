@@ -96,7 +96,7 @@ $canonEsc  = SeoService::esc($resolved['canonical']);
 $imgEsc    = SeoService::esc($resolved['image']);
 $ogTypeEsc = SeoService::esc($resolved['ogType'] ?? 'website');
 $ogLocale  = $lang === 'ar' ? 'ar_AE' : 'en_AE';
-$jsonLdRaw = SeoService::safeJsonLd($resolved['graph'] ?? []);
+$jsonLdScripts = SeoService::renderJsonLdScripts($resolved['graph'] ?? []);
 
 $altTags = '';
 if (!empty($resolved['bilingual']) && !str_contains($resolved['robots'], 'noindex')) {
@@ -127,8 +127,8 @@ $html = preg_replace('/<meta\s+name="twitter:image"[^>]*>/is', '<meta name="twit
 $html = preg_replace('/<link\s+rel="canonical"[^>]*>/is', '<link rel="canonical" href="' . $canonEsc . '" />', $html, 1) ?? $html;
 $html = preg_replace('/(<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*)+/is', $altTags ? ($altTags . "\n    ") : '', $html, 1) ?? $html;
 $html = preg_replace(
-    '/<script\s+type="application\/ld\+json"[^>]*>.*?<\/script>/is',
-    '<script type="application/ld+json" data-seo-route="1">' . $jsonLdRaw . '</script>',
+    '/(?:<script\s+type="application\/ld\+json"[^>]*>.*?<\/script>\s*)+/is',
+    $jsonLdScripts . "\n    ",
     $html,
     1
 ) ?? $html;
@@ -139,9 +139,9 @@ $prefix = $lang === 'ar' ? '/ar' : '';
 $semanticRoot = '<!-- PNP_ROOT_START --><div id="root">'
     . '<div class="pnp-boot-shell" aria-hidden="true"><div class="pnp-boot-brand"><span class="pnp-boot-brand-name">Plums &amp; Pearls</span><span class="pnp-boot-brand-sub">FZE LLC · Dubai, UAE</span></div></div>'
     . '<div class="pnp-ssr-fallback">'
-    . '<header style="max-width:1200px;margin:0 auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5dfd5;font-family:sans-serif;color:#16121d;">'
-    . '<a href="' . SeoService::esc($prefix ?: '/') . '" style="font-weight:700;font-size:18px;text-decoration:none;color:#381235;">Plums &amp; Pearls FZE LLC · Dubai</a>'
-    . '<nav aria-label="Main navigation" style="display:flex;gap:18px;font-size:14px;">'
+    . '<header class="pnp-ssr-header">'
+    . '<a href="' . SeoService::esc($prefix ?: '/') . '" class="pnp-ssr-brand">Plums &amp; Pearls FZE LLC · Dubai, UAE</a>'
+    . '<nav aria-label="Main navigation" class="pnp-ssr-nav">'
     . '<a href="' . SeoService::esc($prefix ?: '/') . '">Home</a>'
     . '<a href="' . SeoService::esc($prefix . '/about') . '">About</a>'
     . '<a href="' . SeoService::esc($prefix . '/brands') . '">Brands</a>'
@@ -151,11 +151,11 @@ $semanticRoot = '<!-- PNP_ROOT_START --><div id="root">'
     . '<a href="' . SeoService::esc($prefix . '/knowledge') . '">Knowledge</a>'
     . '<a href="' . SeoService::esc($prefix . '/contact') . '">Contact</a>'
     . '</nav></header>'
-    . '<main style="max-width:1200px;margin:0 auto;padding:36px 20px;font-family:sans-serif;line-height:1.65;color:#16121d;">'
+    . '<main class="pnp-ssr-main">'
     . '<h1>' . SeoService::esc($resolved['h1'] ?? '') . '</h1>'
     . ($resolved['bodyHtml'] ?? '')
     . '</main>'
-    . '<footer style="max-width:1200px;margin:0 auto;padding:24px 20px;border-top:1px solid #e5dfd5;font-size:14px;color:#4a4354;">'
+    . '<footer class="pnp-ssr-footer">'
     . '<p><strong>Plums and Pearls FZE LLC</strong> · Eternity Hub, Business Centre, Deira, Dubai, UAE · Tel / WhatsApp: <a href="tel:+971558652898">+971 55 865 2898</a> · <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a> · <a href="' . SeoService::esc($prefix . '/terms') . '">Terms of Service</a></p>'
     . '</footer></div></div><!-- PNP_ROOT_END -->';
 
