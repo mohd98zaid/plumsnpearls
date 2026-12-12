@@ -5,9 +5,8 @@
 Plums and Pearls FZE LLC operates as a B2B Engineering Hardware Distributor and Procurement Desk (BOQ / RFQ supply) from Eternity Hub, Business Centre, Deira, Dubai, United Arab Emirates (Tel / WhatsApp: +971 55 865 2898 / +971 55 566 0189; Email: sales@plumsnpearls.com).
 
 ## Core Directory Links
-- [Canonical Website](https://plumsnpearls.com/)
-- [MCP Server Card](https://plumsnpearls.com/.well-known/mcp/server-card.json)
 - [Home & Capabilities](https://plumsnpearls.com/): Overview, interactive sector architecture (Residential, Commercial, Industrial), 118+ hardware lines, 28+ OEM manufacturers, Products on Request, and RFQ composer.
+- [MCP Server Card](https://plumsnpearls.com/.well-known/mcp/server-card.json)
 - [About Us](https://plumsnpearls.com/about): Company background, Vision, Mission, procurement scope, and GCC coverage.
 - [OEM Brand Partners](https://plumsnpearls.com/brands): Global OEM brands across KNX, switchgear, sensors, power supplies, and industrial PLCs.
 - [Product Catalog](https://plumsnpearls.com/products): Searchable catalog of 118+ automation, KNX, lighting, switchgear, and electrical hardware lines.

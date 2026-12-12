@@ -17,14 +17,17 @@ function mcpTextResult(payload) {
 
 export function registerWebMcpTools() {
   if (registered || typeof window === "undefined") return;
-  const ctx =
-    (typeof document !== "undefined" ? document.modelContext : null) ??
-    window.navigator?.modelContext;
-  if (!ctx || typeof ctx.registerTool !== "function") return;
+  const candidates = [
+    typeof document !== "undefined" ? document.modelContext : null,
+    window.navigator?.modelContext,
+  ].filter((ctx) => ctx && typeof ctx.registerTool === "function");
+
+  const targets = Array.from(new Set(candidates));
+  if (!targets.length) return;
   registered = true;
 
-  try {
-    ctx.registerTool({
+  const toolDefinitions = [
+    {
       name: "search_product_catalog",
       title: "Search Product Catalog",
       description:
@@ -81,9 +84,8 @@ export function registerWebMcpTools() {
           results: matches,
         });
       },
-    });
-
-    ctx.registerTool({
+    },
+    {
       name: "get_product_categories",
       title: "Get Product Categories",
       description:
@@ -103,9 +105,8 @@ export function registerWebMcpTools() {
             url: `${SITE_CONFIG.siteUrl}/categories/${c.slug}`,
           })),
         }),
-    });
-
-    ctx.registerTool({
+    },
+    {
       name: "find_brand_partners",
       title: "Find Brand Partners",
       description: "Search supported OEM hardware brands supplied by Plums & Pearls in Dubai, UAE.",
@@ -139,8 +140,16 @@ export function registerWebMcpTools() {
           }));
         return mcpTextResult({ count: brands.length, brands });
       },
-    });
-  } catch {
-    // Gracefully ignore partial/experimental browser WebMCP constraints
+    },
+  ];
+
+  for (const ctx of targets) {
+    for (const tool of toolDefinitions) {
+      try {
+        ctx.registerTool(tool);
+      } catch {
+        // Gracefully ignore per-engine duplicate or experimental WebMCP constraints
+      }
+    }
   }
 }
