@@ -28,6 +28,9 @@ $requestUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
 $parsedUrl  = parse_url($requestUri);
 $rawPath    = $parsedUrl['path'] ?? '/';
 
+$acceptHeader  = (string)($_SERVER['HTTP_ACCEPT'] ?? '');
+$wantsMarkdown = SeoService::wantsMarkdown($acceptHeader);
+
 // 1. Evaluate redirects before rendering
 $redirect = RedirectService::match($db, $rawPath, $_GET);
 if ($redirect !== null) {
@@ -39,12 +42,26 @@ if ($redirect !== null) {
     exit;
 }
 
+if ($wantsMarkdown) {
+    $resolved = SeoService::resolveRoute($db, $rawPath, $_GET);
+    $status   = (int)($resolved['status'] ?? 200);
+    http_response_code($status);
+    header('Content-Type: text/markdown; charset=utf-8');
+    header('Vary: Accept');
+    header('Link: ' . SeoService::buildLinkHeader((string)($resolved['routePath'] ?? $rawPath), $status === 200));
+    header('X-PnP-Cache: BYPASS');
+    echo SeoService::renderMarkdown($db, $resolved);
+    exit;
+}
+
 // 2. Serve warm HTML cache when eligible (no query params, cacheable GET)
 $cacheKey = $rawPath . '|' . http_build_query($_GET);
 if (empty($_GET)) {
     $cachedHtml = CacheService::get('html', $cacheKey, 900);
     if ($cachedHtml !== null) {
         header('Content-Type: text/html; charset=utf-8');
+        header('Vary: Accept');
+        header('Link: ' . SeoService::buildLinkHeader($rawPath, true));
         header('X-PnP-Cache: HIT');
         echo $cachedHtml;
         exit;
@@ -56,6 +73,8 @@ $resolved = SeoService::resolveRoute($db, $rawPath, $_GET);
 $status   = (int)($resolved['status'] ?? 200);
 http_response_code($status);
 header('Content-Type: text/html; charset=utf-8');
+header('Vary: Accept');
+header('Link: ' . SeoService::buildLinkHeader((string)($resolved['routePath'] ?? $rawPath), $status === 200));
 header('X-PnP-Cache: MISS');
 
 // 4. Load built Vite HTML template from webroot index.html (or repo fallback)
@@ -131,7 +150,7 @@ $semanticRoot = '<!-- PNP_ROOT_START --><div id="root">'
     . ($resolved['bodyHtml'] ?? '')
     . '</main>'
     . '<footer style="max-width:1200px;margin:0 auto;padding:24px 20px;border-top:1px solid #e5dfd5;font-size:14px;color:#4a4354;">'
-    . '<p><strong>Plums and Pearls FZE LLC</strong> · Eternity Hub, Business Centre, Deira, Dubai, UAE · Tel / WhatsApp: <a href="tel:+971558652898">+971 55 865 2898</a> · <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></p>'
+    . '<p><strong>Plums and Pearls FZE LLC</strong> · Eternity Hub, Business Centre, Deira, Dubai, UAE · Tel / WhatsApp: <a href="tel:+971558652898">+971 55 865 2898</a> · <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a> · <a href="' . SeoService::esc($prefix . '/terms') . '">Terms of Service</a></p>'
     . '</footer></div></div><!-- PNP_ROOT_END -->';
 
 if (preg_match('/<!--\s*PNP_ROOT_START\s*-->.*?<!--\s*PNP_ROOT_END\s*-->/is', $html)) {

@@ -39,7 +39,7 @@ if ($part !== 'pages' && is_file(__DIR__ . '/../api/config.php')) {
 }
 
 $xml = $part === 'index'
-    ? SitemapService::renderIndex()
+    ? SitemapService::renderIndex($db)
     : SitemapService::renderSubSitemap($db, $part);
 
 if ($xml === null) {

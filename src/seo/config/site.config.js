@@ -54,6 +54,7 @@ export const SITE_CONFIG = {
   },
   crawlerPolicy: {
     disallowPaths: ["/admin/", "/api/", "/private/", "/tmp/", "/seo/", "/storage/"],
+    contentSignal: "search=yes, ai-train=no",
     searchBots: [
       "Googlebot",
       "Bingbot",
@@ -66,8 +67,9 @@ export const SITE_CONFIG = {
       "Applebot",
     ],
     trainingBots: ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"],
-    allowTrainingByDefault: true,
+    allowTrainingByDefault: false,
   },
+  sameAs: [],
 };
 
 export function slugify(input = "") {

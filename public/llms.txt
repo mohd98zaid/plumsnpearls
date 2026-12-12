@@ -19,4 +19,5 @@
 - [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing): Enterprise PoE+ switches, Wi-Fi, cabling, servers, UPS, CCTV, and unlisted or legacy industrial OEM sourcing.
 - [Technical Knowledge Center](https://plumsnpearls.com/knowledge): Factual engineering guides on KNX, BACnet vs Modbus, DALI-2, GRMS, PLC sizing, and BOQ preparation.
 - [Contact & RFQ](https://plumsnpearls.com/contact): Direct trade desk, WhatsApp/Email RFQ composer, and Deira Dubai office map.
+- [Terms of Service](https://plumsnpearls.com/terms): Commercial RFQ quotation terms, manufacturer specification policy, and BOQ confidentiality.
 - [Arabic Portal](https://plumsnpearls.com/ar): Arabic-language portal for UAE and GCC procurement teams.

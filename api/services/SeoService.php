@@ -30,7 +30,11 @@ class SeoService
     {
         $legal = $site['legalName'] ?? 'Plums and Pearls FZE LLC';
         $addr = $site['address'] ?? [];
-        return [
+        $sameAs = array_values(array_filter(
+            is_array($site['sameAs'] ?? null) ? $site['sameAs'] : [],
+            fn($u) => is_string($u) && preg_match('#^https?://#i', $u)
+        ));
+        $node = [
             '@type'     => 'Organization',
             '@id'       => self::SITE_URL . '/#organization',
             'name'      => $legal,
@@ -48,6 +52,10 @@ class SeoService
                 'addressCountry'  => $addr['addressCountry'] ?? 'AE',
             ],
         ];
+        if (!empty($sameAs)) {
+            $node['sameAs'] = $sameAs;
+        }
+        return $node;
     }
 
     public static function websiteNode(array $site): array
@@ -461,6 +469,27 @@ class SeoService
             ];
             $meta['bodyHtml'] = '<p>Eternity Hub, Business Centre, Deira, Dubai, UAE. Phone / WhatsApp: +971 55 865 2898 · Email: sales@plumsnpearls.com</p>';
         }
+        // 10b. Terms of Service
+        elseif ($basePath === '/terms') {
+            $breadcrumbs[] = ['name' => $lang === 'ar' ? 'شروط الخدمة' : 'Terms of Service', 'path' => $prefix . '/terms'];
+            $meta['title'] = $lang === 'ar'
+                ? 'شروط الخدمة والأحكام التجارية | بلومز آند بيرلز دبي'
+                : 'Terms of Service & Commercial RFQ Conditions | Plums & Pearls Dubai';
+            $meta['description'] = 'Commercial RFQ terms, manufacturer specification policy, BOQ inquiry confidentiality, and UAE/GCC wholesale hardware supply conditions for Plums and Pearls FZE LLC.';
+            $meta['h1'] = $lang === 'ar'
+                ? 'شروط الخدمة وأحكام طلبات عروض الأسعار التجارية'
+                : 'Terms of Service & Commercial RFQ Conditions';
+            $meta['graph'][] = [
+                '@type'      => 'WebPage',
+                '@id'        => self::SITE_URL . $meta['routePath'] . '#webpage',
+                'url'        => self::SITE_URL . $meta['routePath'],
+                'name'       => $meta['title'],
+                'isPartOf'   => ['@id' => self::SITE_URL . '/#website'],
+                'about'      => ['@id' => self::SITE_URL . '/#organization'],
+            ];
+            $meta['bodyHtml'] = '<p>Plums and Pearls FZE LLC supplies engineering hardware on formal written commercial quotations (RFQ / BOQ) from Deira, Dubai across UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p>'
+                . '<p>Customer BOQ files and inquiry details submitted via email, WhatsApp, or website forms are kept confidential and used strictly for quotation and technical verification.</p>';
+        }
         // 11. Unknown Route -> Genuine HTTP 404
         else {
             return self::notFound($meta, $basePath, $lang);
@@ -581,5 +610,122 @@ class SeoService
         $secs = implode('', array_map(fn($s) => '<h2>' . self::esc((string)$s['heading']) . '</h2><p>' . self::esc((string)$s['body']) . '</p>', $art['sections'] ?? []));
         return '<p><strong>' . self::esc((string)$ans) . '</strong></p>' . $secs
             . (!empty($art['categorySlug']) ? '<p><a href="' . self::esc($prefix . '/categories/' . $art['categorySlug']) . '">Browse Related Hardware</a></p>' : '');
+    }
+
+    public static function wantsMarkdown(string $accept): bool
+    {
+        if ($accept === '') return false;
+        $lower = strtolower($accept);
+        if (!str_contains($lower, 'text/markdown')) return false;
+        if (!str_contains($lower, 'text/html')) return true;
+
+        $mdQ = 1.0;
+        $htmlQ = 1.0;
+        foreach (explode(',', $lower) as $part) {
+            $segs = array_map('trim', explode(';', $part));
+            $mime = $segs[0] ?? '';
+            $q = 1.0;
+            foreach (array_slice($segs, 1) as $param) {
+                if (preg_match('/^q\s*=\s*([0-9.]+)$/', $param, $m)) {
+                    $q = (float)$m[1];
+                }
+            }
+            if ($mime === 'text/markdown') $mdQ = $q;
+            if ($mime === 'text/html') $htmlQ = $q;
+        }
+        return $mdQ >= $htmlQ;
+    }
+
+    public static function buildLinkHeader(string $routePath, bool $includeMarkdown = true): string
+    {
+        $links = ['</llms.txt>; rel="alternate"; type="text/plain"'];
+        if ($includeMarkdown) {
+            $mdHref = ($routePath === '' || $routePath === '/') ? '/' : $routePath;
+            $links[] = '<' . $mdHref . '>; rel="alternate"; type="text/markdown"';
+        }
+        return implode(', ', $links);
+    }
+
+    public static function renderMarkdown(?PDO $db, array $resolved): string
+    {
+        $cfg = CatalogService::loadSeoConfig();
+        $site = $cfg['site'] ?? [];
+        $categories = $cfg['categories'] ?? [];
+        $products = CatalogService::getUnifiedProducts($db, false);
+        $brands = CatalogService::getUnifiedBrands($db, false);
+        $pCount = count($products);
+        $bCount = count($brands);
+        $basePath = (string)($resolved['basePath'] ?? '/');
+        $prefix = ($resolved['lang'] ?? 'en') === 'ar' ? '/ar' : '';
+
+        if (($resolved['status'] ?? 200) === 404) {
+            return "# 404 Page Not Found\n\nNo resource exists at `{$basePath}`.\n\n- [Home](https://plumsnpearls.com/)\n- [Product Catalog](https://plumsnpearls.com/products)\n- [Terms of Service](https://plumsnpearls.com/terms)\n";
+        }
+
+        if ($basePath === '/') {
+            $catLines = array_map(
+                fn($c) => "- [{$c['name']}](https://plumsnpearls.com{$prefix}/categories/{$c['slug']}): {$c['description']}",
+                array_slice($categories, 0, 15)
+            );
+            return implode("\n", [
+                '# ' . ($site['legalName'] ?? 'Plums and Pearls FZE LLC'),
+                '',
+                'Plums and Pearls FZE LLC is a Dubai-based B2B wholesale engineering hardware supplier and procurement desk specializing in genuine KNX building automation, industrial PLCs, modular switchgear, DALI-2 lighting control, DIN-rail power supplies, and enterprise IT hardware on request.',
+                '',
+                "Active public catalogue: {$pCount} component families across {$bCount} OEM manufacturers.",
+                '',
+                '## Services & Hardware Scope',
+                '- KNX building automation, switches, room panels, and actuators',
+                '- Industrial PLC, SCADA, I/O, and BMS protocol gateways',
+                '- Low-voltage modular switchgear, relays, metering, and surge protection',
+                '- Presence detectors, thermostats, and hospitality GRMS controls',
+                '- DIN-rail and industrial power supplies',
+                '- Enterprise IT hardware, networking, UPS, CCTV, and legacy OEM sourcing on request',
+                '- Commercial BOQ and RFQ procurement support',
+                '',
+                '## Component Categories',
+                ...$catLines,
+                '',
+                '## Service Regions',
+                'United Arab Emirates (Dubai, Abu Dhabi, Sharjah), Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.',
+                '',
+                '## Contact',
+                '- Headquarters: Eternity Hub, Business Centre, Deira, Dubai, United Arab Emirates',
+                '- Email: ' . ($site['email'] ?? 'sales@plumsnpearls.com'),
+                '- Phone / WhatsApp: ' . ($site['phonePrimary'] ?? '+971 55 865 2898') . ' / ' . ($site['phoneSecondary'] ?? '+971 55 566 0189'),
+                '',
+                '## Main Pages',
+                '- [Home & Capabilities](https://plumsnpearls.com/)',
+                '- [About Us](https://plumsnpearls.com/about)',
+                '- [OEM Brand Partners](https://plumsnpearls.com/brands)',
+                '- [Product Catalog](https://plumsnpearls.com/products)',
+                '- [Component Categories](https://plumsnpearls.com/categories)',
+                '- [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing)',
+                '- [Technical Knowledge Center](https://plumsnpearls.com/knowledge)',
+                '- [Contact & RFQ](https://plumsnpearls.com/contact)',
+                '- [Terms of Service](https://plumsnpearls.com/terms)',
+                '- [Arabic Portal](https://plumsnpearls.com/ar)',
+            ]) . "\n";
+        }
+
+        $bodyText = (string)($resolved['bodyHtml'] ?? '');
+        $bodyText = preg_replace('/<\/h[1-6]>/i', "\n\n", $bodyText);
+        $bodyText = preg_replace('/<li[^>]*>/i', "\n- ", $bodyText);
+        $bodyText = preg_replace('/<a\s+href="([^"]+)"[^>]*>(.*?)<\/a>/is', '[$2]($1)', $bodyText);
+        $bodyText = preg_replace('/<\/p>/i', "\n\n", $bodyText);
+        $bodyText = trim(html_entity_decode(strip_tags($bodyText), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+        return implode("\n", [
+            '# ' . ($resolved['h1'] ?? $resolved['title']),
+            '',
+            $resolved['description'] ?? '',
+            '',
+            'Canonical: ' . ($resolved['canonical'] ?? (self::SITE_URL . $basePath)),
+            '',
+            $bodyText,
+            '',
+            '---',
+            'Contact: sales@plumsnpearls.com | +971 55 865 2898 | https://plumsnpearls.com/contact | https://plumsnpearls.com/terms',
+        ]) . "\n";
     }
 }

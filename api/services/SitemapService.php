@@ -32,19 +32,39 @@ class SitemapService
         return $xml;
     }
 
-    public static function renderIndex(): string
+    private static function maxDate(array $dates): ?string
     {
-        $parts = [
-            self::BASE . '/sitemaps/pages.xml',
-            self::BASE . '/sitemaps/products.xml',
-            self::BASE . '/sitemaps/brands.xml',
-            self::BASE . '/sitemaps/taxonomy.xml',
-            self::BASE . '/sitemaps/localized.xml',
+        $valid = array_values(array_filter(array_map([self::class, 'fmtDate'], $dates)));
+        if (empty($valid)) return null;
+        rsort($valid);
+        return $valid[0];
+    }
+
+    public static function renderIndex(?PDO $db = null): string
+    {
+        $cfg = CatalogService::loadSeoConfig();
+        $taxDates = $cfg['taxonomyLastMod'] ?? [];
+        $artDates = array_map(fn($a) => $a['updatedAt'] ?? null, $cfg['knowledge'] ?? []);
+
+        $products = CatalogService::getUnifiedProducts($db, false);
+        $brands   = CatalogService::getUnifiedBrands($db, false);
+
+        $partLastMods = [
+            self::BASE . '/sitemaps/pages.xml'     => self::maxDate(array_values($cfg['pageLastMod'] ?? [])),
+            self::BASE . '/sitemaps/products.xml'  => self::maxDate(array_map(fn($p) => $p['updated_at'] ?? ($p['created_at'] ?? null), $products)),
+            self::BASE . '/sitemaps/brands.xml'    => self::maxDate(array_map(fn($b) => $b['updated_at'] ?? ($b['created_at'] ?? null), $brands)),
+            self::BASE . '/sitemaps/taxonomy.xml'  => self::maxDate(array_merge(array_values($taxDates), $artDates)),
+            self::BASE . '/sitemaps/localized.xml' => self::maxDate(array_merge(array_values($cfg['arPageLastMod'] ?? []), array_values($taxDates))),
         ];
+
         $out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
         $out .= "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
-        foreach ($parts as $loc) {
-            $out .= "  <sitemap>\n    <loc>" . self::xmlEsc($loc) . "</loc>\n  </sitemap>\n";
+        foreach ($partLastMods as $loc => $lastmod) {
+            $out .= "  <sitemap>\n    <loc>" . self::xmlEsc($loc) . "</loc>\n";
+            if ($lastmod !== null) {
+                $out .= "    <lastmod>" . self::xmlEsc($lastmod) . "</lastmod>\n";
+            }
+            $out .= "  </sitemap>\n";
         }
         $out .= "</sitemapindex>\n";
         return $out;
@@ -53,12 +73,15 @@ class SitemapService
     public static function renderSubSitemap(?PDO $db, string $part): ?string
     {
         $cfg = CatalogService::loadSeoConfig();
+        $pageLastMod = $cfg['pageLastMod'] ?? [];
+        $arPageLastMod = $cfg['arPageLastMod'] ?? [];
+        $taxLastMod = $cfg['taxonomyLastMod'] ?? [];
         $out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
         $out .= "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
 
         if ($part === 'pages') {
-            foreach (['/', '/about', '/brands', '/products', '/categories', '/industries', '/solutions', '/sourcing', '/knowledge', '/contact'] as $p) {
-                $out .= self::urlEntry(self::BASE . $p);
+            foreach (['/', '/about', '/brands', '/products', '/categories', '/industries', '/solutions', '/sourcing', '/knowledge', '/contact', '/terms'] as $p) {
+                $out .= self::urlEntry(self::BASE . $p, self::fmtDate($pageLastMod[$p] ?? null));
             }
             $out .= "</urlset>\n";
             return $out;
@@ -98,39 +121,47 @@ class SitemapService
         }
 
         if ($part === 'taxonomy') {
+            $catDate = self::fmtDate($taxLastMod['categories'] ?? null);
+            $indDate = self::fmtDate($taxLastMod['industries'] ?? null);
+            $solDate = self::fmtDate($taxLastMod['solutions'] ?? null);
+            $srcDate = self::fmtDate($taxLastMod['sourcing'] ?? null);
+            $knwDate = self::fmtDate($taxLastMod['knowledge'] ?? null);
             foreach ($cfg['categories'] ?? [] as $c) {
-                $out .= self::urlEntry(self::BASE . '/categories/' . rawurlencode((string)$c['slug']));
+                $out .= self::urlEntry(self::BASE . '/categories/' . rawurlencode((string)$c['slug']), $catDate);
             }
             foreach ($cfg['industries'] ?? [] as $ind) {
-                $out .= self::urlEntry(self::BASE . '/industries/' . rawurlencode((string)$ind['slug']));
+                $out .= self::urlEntry(self::BASE . '/industries/' . rawurlencode((string)$ind['slug']), $indDate);
             }
             foreach ($cfg['solutions'] ?? [] as $sol) {
-                $out .= self::urlEntry(self::BASE . '/solutions/' . rawurlencode((string)$sol['slug']));
+                $out .= self::urlEntry(self::BASE . '/solutions/' . rawurlencode((string)$sol['slug']), $solDate);
             }
             foreach ($cfg['sourcing'] ?? [] as $src) {
                 if ($src['slug'] === 'index') continue;
-                $out .= self::urlEntry(self::BASE . '/sourcing/' . rawurlencode((string)$src['slug']));
+                $out .= self::urlEntry(self::BASE . '/sourcing/' . rawurlencode((string)$src['slug']), $srcDate);
             }
             foreach ($cfg['knowledge'] ?? [] as $art) {
-                $out .= self::urlEntry(self::BASE . '/knowledge/' . rawurlencode((string)$art['slug']), self::fmtDate($art['updatedAt'] ?? null));
+                $out .= self::urlEntry(self::BASE . '/knowledge/' . rawurlencode((string)$art['slug']), self::fmtDate($art['updatedAt'] ?? $knwDate));
             }
             $out .= "</urlset>\n";
             return $out;
         }
 
         if ($part === 'localized') {
+            $catDate = self::fmtDate($taxLastMod['categories'] ?? null);
+            $indDate = self::fmtDate($taxLastMod['industries'] ?? null);
+            $solDate = self::fmtDate($taxLastMod['solutions'] ?? null);
             // Index genuine Arabic translations only (priority MENA search markets)
-            foreach (['/ar', '/ar/about', '/ar/brands', '/ar/products', '/ar/categories', '/ar/sourcing', '/ar/knowledge', '/ar/contact'] as $p) {
-                $out .= self::urlEntry(self::BASE . $p);
+            foreach (['/ar', '/ar/about', '/ar/brands', '/ar/products', '/ar/categories', '/ar/sourcing', '/ar/knowledge', '/ar/contact', '/ar/terms'] as $p) {
+                $out .= self::urlEntry(self::BASE . $p, self::fmtDate($arPageLastMod[$p] ?? null));
             }
             foreach ($cfg['categories'] ?? [] as $c) {
-                $out .= self::urlEntry(self::BASE . '/ar/categories/' . rawurlencode((string)$c['slug']));
+                $out .= self::urlEntry(self::BASE . '/ar/categories/' . rawurlencode((string)$c['slug']), $catDate);
             }
             foreach ($cfg['industries'] ?? [] as $ind) {
-                $out .= self::urlEntry(self::BASE . '/ar/industries/' . rawurlencode((string)$ind['slug']));
+                $out .= self::urlEntry(self::BASE . '/ar/industries/' . rawurlencode((string)$ind['slug']), $indDate);
             }
             foreach ($cfg['solutions'] ?? [] as $sol) {
-                $out .= self::urlEntry(self::BASE . '/ar/solutions/' . rawurlencode((string)$sol['slug']));
+                $out .= self::urlEntry(self::BASE . '/ar/solutions/' . rawurlencode((string)$sol['slug']), $solDate);
             }
             $out .= "</urlset>\n";
             return $out;

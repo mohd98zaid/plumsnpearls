@@ -11,6 +11,7 @@ import { CategoryDetailPage } from "./pages/CategoryDetailPage.jsx";
 import { TopicLandingPage } from "./pages/TopicLandingPage.jsx";
 import { KnowledgePage } from "./pages/KnowledgePage.jsx";
 import { ContactPage } from "./pages/ContactPage.jsx";
+import { TermsPage } from "./pages/TermsPage.jsx";
 import { ProductsPage } from "./pages/ProductsPage.jsx";
 import { ProductDetailPage } from "./pages/ProductDetailPage.jsx";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
@@ -34,6 +35,7 @@ const ROUTE_DEFS = [
   ["/knowledge", <KnowledgePage />],
   ["/knowledge/:slug", <KnowledgePage />],
   ["/contact", <ContactPage />],
+  ["/terms", <TermsPage />],
 ];
 
 const rawBase =

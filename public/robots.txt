@@ -1,5 +1,6 @@
 # Robots.txt for Plums and Pearls FZE LLC
 # Protected directories are explicitly disallowed across ALL named crawler groups.
+Content-Signal: search=yes, ai-train=no
 
 User-agent: Googlebot
 Allow: /

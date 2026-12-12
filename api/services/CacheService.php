@@ -15,6 +15,14 @@ class CacheService
         return $dir;
     }
 
+    private static function deployVersion(): string
+    {
+        $root = dirname(__DIR__, 2);
+        $cfgMtime = is_file($root . '/seo.config.json') ? (int)@filemtime($root . '/seo.config.json') : 0;
+        $idxMtime = is_file($root . '/index.html') ? (int)@filemtime($root . '/index.html') : 0;
+        return $cfgMtime . ':' . $idxMtime;
+    }
+
     private static function pathFor(string $bucket, string $key): string
     {
         $safeBucket = preg_replace('/[^a-z0-9_-]/i', '', $bucket) ?: 'default';
@@ -22,7 +30,7 @@ class CacheService
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
-        return $dir . DIRECTORY_SEPARATOR . hash('sha256', $key) . '.cache';
+        return $dir . DIRECTORY_SEPARATOR . hash('sha256', self::deployVersion() . '|' . $key) . '.cache';
     }
 
     public static function get(string $bucket, string $key, int $ttlSeconds = 900): ?string

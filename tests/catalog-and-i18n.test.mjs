@@ -203,3 +203,43 @@ test("Taxonomy, pillar hubs, knowledge articles, and JSON manifests remain synch
   assert.equal(seoCfg.knowledge.length, KNOWLEDGE_ARTICLES.length);
 });
 
+test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link, Markdown negotiation, Link header, and WebMCP", () => {
+  const dbPhp = fs.readFileSync("api/db.php", "utf8");
+  assert.match(dbPhp, /is_file\(__DIR__\s*\.\s*'\/config\.php'\)/);
+  assert.match(dbPhp, /!defined\('DB_HOST'\)/);
+
+  const robots = fs.readFileSync("public/robots.txt", "utf8");
+  assert.match(robots, /Content-Signal:\s*search=yes,\s*ai-train=no/);
+  const robotsPhp = fs.readFileSync("seo/robots.php", "utf8");
+  assert.match(robotsPhp, /Content-Signal:\s*\{\$contentSignal\}/);
+
+  const seoCfg = JSON.parse(fs.readFileSync("public/seo.config.json", "utf8"));
+  assert.match(String(seoCfg.pageLastMod?.["/"] || ""), /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(String(seoCfg.pageLastMod?.["/terms"] || ""), /^\d{4}-\d{2}-\d{2}$/);
+
+  const sitemapSvc = fs.readFileSync("api/services/SitemapService.php", "utf8");
+  assert.match(sitemapSvc, /renderIndex\(\?PDO \$db = null\)/);
+  assert.match(sitemapSvc, /<lastmod>.*<\/lastmod>/);
+  assert.match(sitemapSvc, /'\/terms'/);
+
+  const appSrc = fs.readFileSync("src/App.jsx", "utf8");
+  assert.match(appSrc, /TermsPage/);
+  assert.match(appSrc, /"\/terms"/);
+
+  const layoutSrc = fs.readFileSync("src/components/Layout.jsx", "utf8");
+  assert.match(layoutSrc, /lp\("\/terms"\)/);
+  const indexHtml = fs.readFileSync("index.html", "utf8");
+  assert.match(indexHtml, /href="\/terms"/);
+
+  const renderPhp = fs.readFileSync("seo/render.php", "utf8");
+  assert.match(renderPhp, /wantsMarkdown/);
+  assert.match(renderPhp, /text\/markdown; charset=utf-8/);
+  assert.match(renderPhp, /buildLinkHeader/);
+  assert.match(renderPhp, /Vary: Accept/);
+
+  const webmcpSrc = fs.readFileSync("src/seo/core/webmcp.js", "utf8");
+  assert.match(webmcpSrc, /registerTool/);
+  assert.match(webmcpSrc, /search_product_catalog/);
+  assert.equal(fs.existsSync("public/.well-known/mcp/server-card.json"), false);
+});
+

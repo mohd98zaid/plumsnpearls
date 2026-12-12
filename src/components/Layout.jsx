@@ -700,6 +700,7 @@ export function SiteLayout({ children }) {
                 <li><Link to={lp("/sourcing")} className="hover:text-white">{t("footer.productsOnRequest")}</Link></li>
                 <li><Link to={lp("/knowledge")} className="hover:text-white">{t("footer.knowledgeCenter")}</Link></li>
                 <li><Link to={lp("/contact")} className="hover:text-white">{t("nav.contact")}</Link></li>
+                <li><Link to={lp("/terms")} className="hover:text-white">{t("footer.terms")}</Link></li>
               </ul>
             </div>
 
@@ -736,7 +737,12 @@ export function SiteLayout({ children }) {
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-stone-500">
             <p>&copy; {new Date().getFullYear()} {t("footer.rights")}</p>
-            <p>{t("footer.serving")}</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to={lp("/terms")} className="text-stone-400 underline-offset-4 hover:text-white hover:underline">
+                {t("footer.terms")}
+              </Link>
+              <span>{t("footer.serving")}</span>
+            </div>
           </div>
         </div>
       </footer>

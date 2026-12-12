@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { STATIC_BRANDS, STATIC_PRODUCTS } from "../src/catalog.js";
 import { SITE_CONFIG } from "../src/seo/config/site.config.js";
 import { SEO_LANGUAGES } from "../src/seo/config/languages.config.js";
@@ -11,6 +12,68 @@ import { KNOWLEDGE_ARTICLES } from "../src/seo/data/knowledge.js";
 function sha256(obj) {
   return crypto.createHash("sha256").update(JSON.stringify(obj)).digest("hex").slice(0, 16);
 }
+
+const dateCache = new Map();
+function getLastModifiedDate(relPath) {
+  if (dateCache.has(relPath)) return dateCache.get(relPath);
+  let dateStr = null;
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", relPath], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) {
+      dateStr = out;
+    }
+  } catch {
+    // Fallback to filesystem mtime below
+  }
+  if (!dateStr) {
+    try {
+      const stat = fs.statSync(path.join(process.cwd(), relPath));
+      dateStr = stat.mtime.toISOString().slice(0, 10);
+    } catch {
+      dateStr = null;
+    }
+  }
+  dateCache.set(relPath, dateStr);
+  return dateStr;
+}
+
+function maxDate(...dates) {
+  const valid = dates.filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d));
+  return valid.length ? valid.sort().at(-1) : null;
+}
+
+const productsUpdatedAt = maxDate(getLastModifiedDate("src/data/products100.js"), getLastModifiedDate("src/catalog.js"));
+const brandsUpdatedAt = getLastModifiedDate("src/catalog.js");
+const translationsDate = getLastModifiedDate("src/data/translations.js");
+
+const pageLastMod = {
+  "/": getLastModifiedDate("src/pages/HomePage.jsx"),
+  "/about": getLastModifiedDate("src/pages/AboutPage.jsx"),
+  "/brands": maxDate(getLastModifiedDate("src/pages/BrandsPage.jsx"), brandsUpdatedAt),
+  "/products": maxDate(getLastModifiedDate("src/pages/ProductsPage.jsx"), productsUpdatedAt),
+  "/categories": getLastModifiedDate("src/seo/config/taxonomy.config.js"),
+  "/industries": getLastModifiedDate("src/seo/data/pillars.js"),
+  "/solutions": getLastModifiedDate("src/seo/data/pillars.js"),
+  "/sourcing": getLastModifiedDate("src/seo/data/pillars.js"),
+  "/knowledge": getLastModifiedDate("src/seo/data/knowledge.js"),
+  "/contact": getLastModifiedDate("src/pages/ContactPage.jsx"),
+  "/terms": getLastModifiedDate("src/pages/TermsPage.jsx"),
+};
+
+const arPageLastMod = Object.fromEntries(
+  Object.entries(pageLastMod).map(([k, v]) => [k === "/" ? "/ar" : `/ar${k}`, maxDate(v, translationsDate)])
+);
+
+const taxonomyLastMod = {
+  categories: getLastModifiedDate("src/seo/config/taxonomy.config.js"),
+  industries: getLastModifiedDate("src/seo/data/pillars.js"),
+  solutions: getLastModifiedDate("src/seo/data/pillars.js"),
+  sourcing: getLastModifiedDate("src/seo/data/pillars.js"),
+  knowledge: getLastModifiedDate("src/seo/data/knowledge.js"),
+};
 
 const catalogManifest = {
   version: 1,
@@ -33,6 +96,7 @@ const catalogManifest = {
     quote_only: true,
     availability_status: null,
     indexable: true,
+    updated_at: productsUpdatedAt,
     content_hash: sha256({
       name: p.name,
       category: p.category,
@@ -51,6 +115,7 @@ const catalogManifest = {
     specialty: b.specialty,
     relationship_type: b.relationship_type || "supplier",
     indexable: true,
+    updated_at: brandsUpdatedAt,
     content_hash: sha256({ name: b.name, domain: b.domain, origin: b.origin, specialty: b.specialty }),
   })),
 };
@@ -59,6 +124,9 @@ const seoConfigManifest = {
   version: 1,
   site: SITE_CONFIG,
   languages: SEO_LANGUAGES,
+  pageLastMod,
+  arPageLastMod,
+  taxonomyLastMod,
   categories: CATEGORY_TAXONOMY.map((c) => ({
     ...c,
     matchedProductIds: matchProductsToTaxonomy(STATIC_PRODUCTS, c).map((p) => p.static_id),

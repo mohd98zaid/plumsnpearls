@@ -467,6 +467,7 @@ export const TRANSLATIONS = {
       "productsOnRequest": "Products on Request",
       "knowledgeCenter": "Knowledge Center",
       "allCategories": "All Categories",
+      "terms": "Terms of Service",
       "addressLine1": "Eternity Hub, Business Centre",
       "addressLine2": "Deira, Dubai, United Arab Emirates"
     },
@@ -1010,6 +1011,7 @@ export const TRANSLATIONS = {
       "productsOnRequest": "منتجات حسب الطلب",
       "knowledgeCenter": "مركز المعرفة",
       "allCategories": "جميع الفئات",
+      "terms": "شروط الخدمة",
       "addressLine1": "مركز أعمال Eternity Hub",
       "addressLine2": "ديرة، دبي، الإمارات العربية المتحدة"
     },
@@ -1553,6 +1555,7 @@ export const TRANSLATIONS = {
       "productsOnRequest": "Produits sur demande",
       "knowledgeCenter": "Centre de connaissances",
       "allCategories": "Toutes les catégories",
+      "terms": "Conditions d'utilisation",
       "addressLine1": "Eternity Hub, Business Centre",
       "addressLine2": "Deira, Dubaï, Émirats arabes unis"
     },
@@ -2096,6 +2099,7 @@ export const TRANSLATIONS = {
       "productsOnRequest": "Produkte auf Anfrage",
       "knowledgeCenter": "Wissenszentrum",
       "allCategories": "Alle Kategorien",
+      "terms": "Nutzungsbedingungen",
       "addressLine1": "Eternity Hub, Business Centre",
       "addressLine2": "Deira, Dubai, Vereinigte Arabische Emirate"
     },
@@ -2639,6 +2643,7 @@ export const TRANSLATIONS = {
       "productsOnRequest": "Productos bajo pedido",
       "knowledgeCenter": "Centro de conocimiento",
       "allCategories": "Todas las categorías",
+      "terms": "Términos de servicio",
       "addressLine1": "Eternity Hub, Business Centre",
       "addressLine2": "Deira, Dubái, Emiratos Árabes Unidos"
     },
@@ -3182,6 +3187,7 @@ export const TRANSLATIONS = {
       "productsOnRequest": "अनुरोध पर उत्पाद",
       "knowledgeCenter": "ज्ञान केंद्र",
       "allCategories": "सभी श्रेणियाँ",
+      "terms": "सेवा की शर्तें",
       "addressLine1": "Eternity Hub, बिजनेस सेंटर",
       "addressLine2": "डेरा, दुबई, संयुक्त अरब अमीरात"
     },

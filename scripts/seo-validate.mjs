@@ -81,14 +81,29 @@ for (const art of KNOWLEDGE_ARTICLES) {
   if (!check.ok) errors.push(`Article ${art.slug} failed: ${check.errors.join("; ")}`);
 }
 
-// 4. Validate robots.txt named groups explicitly enforce protected paths
+// 4. Validate robots.txt named groups explicitly enforce protected paths & Content-Signal
 const robotsTxt = fs.readFileSync("public/robots.txt", "utf8");
+if (!/Content-Signal:\s*search=yes,\s*ai-train=(yes|no)/i.test(robotsTxt)) {
+  errors.push("robots.txt missing valid Content-Signal directive");
+}
 for (const bot of seoConfig.site.crawlerPolicy.searchBots) {
   const re = new RegExp(`User-agent:\\s*${bot}[\\s\\S]*?(?=User-agent:|$)`, "i");
   const block = robotsTxt.match(re)?.[0] || "";
   if (!block.includes("Disallow: /admin/") || !block.includes("Disallow: /api/")) {
     errors.push(`robots.txt block for ${bot} missing /admin/ or /api/ Disallow`);
   }
+}
+
+// 4b. Validate authentic lastmod dates and /terms footer presence
+if (!seoConfig.pageLastMod || !/^\d{4}-\d{2}-\d{2}$/.test(String(seoConfig.pageLastMod["/"] || ""))) {
+  errors.push("seo.config.json missing valid pageLastMod date for /");
+}
+if (!seoConfig.pageLastMod?.["/terms"] || !/^\d{4}-\d{2}-\d{2}$/.test(String(seoConfig.pageLastMod["/terms"] || ""))) {
+  errors.push("seo.config.json missing valid pageLastMod date for /terms");
+}
+const indexHtml = fs.readFileSync("index.html", "utf8");
+if (!indexHtml.includes('href="/terms"')) {
+  errors.push("index.html fallback footer missing link to /terms");
 }
 
 // 5. XSS JSON-LD escaping test

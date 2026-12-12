@@ -6,7 +6,7 @@
 // ============================================================
 require_once __DIR__ . '/../api/services/CatalogService.php';
 
-$allowTraining = true;
+$allowTraining = false;
 if (is_file(__DIR__ . '/../api/config.php')) {
     require_once __DIR__ . '/../api/config.php';
     try {
@@ -41,21 +41,19 @@ $searchBots = [
 ];
 
 $trainingBots = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot'];
+$contentSignal = 'search=yes, ai-train=' . ($allowTraining ? 'yes' : 'no');
 
 header('Content-Type: text/plain; charset=utf-8');
 echo "# Robots.txt for Plums and Pearls FZE LLC\n";
-echo "# Generated from centralized crawler policy\n\n";
+echo "# Generated from centralized crawler policy\n";
+echo "Content-Signal: {$contentSignal}\n\n";
 
 foreach ($searchBots as $bot) {
     echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\n\n";
 }
 
 foreach ($trainingBots as $bot) {
-    if ($allowTraining) {
-        echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\n\n";
-    } else {
-        echo "User-agent: {$bot}\nDisallow: /\n\n";
-    }
+    echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\n\n";
 }
 
 echo "User-agent: *\nAllow: /\n{$disallowLines}\n\n";

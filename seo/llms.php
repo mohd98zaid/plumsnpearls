@@ -55,6 +55,7 @@ $lines = [
     '- [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing)',
     '- [Technical Knowledge Center](https://plumsnpearls.com/knowledge)',
     '- [Contact & RFQ Desk](https://plumsnpearls.com/contact)',
+    '- [Terms of Service](https://plumsnpearls.com/terms)',
     '- [Arabic Homepage (العربية)](https://plumsnpearls.com/ar)',
     '',
     '## Product Categories',

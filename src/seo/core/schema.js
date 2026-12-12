@@ -6,12 +6,16 @@ const WEBSITE_ID = `${SITE_CONFIG.siteUrl}/#website`;
 const LOCAL_BIZ_ID = `${SITE_CONFIG.siteUrl}/#localbusiness`;
 
 export function buildOrganizationSchema() {
+  const verifiedProfiles = Array.isArray(SITE_CONFIG.sameAs)
+    ? SITE_CONFIG.sameAs.filter((u) => typeof u === "string" && /^https?:\/\//i.test(u))
+    : [];
   return {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_CONFIG.legalName,
     legalName: SITE_CONFIG.legalName,
     url: `${SITE_CONFIG.siteUrl}/`,
+    ...(verifiedProfiles.length ? { sameAs: verifiedProfiles } : {}),
     logo: {
       "@type": "ImageObject",
       url: toAbsoluteUrl(SITE_CONFIG.logoImage),
