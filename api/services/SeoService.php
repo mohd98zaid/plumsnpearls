@@ -640,7 +640,7 @@ class SeoService
     {
         $links = ['</llms.txt>; rel="alternate"; type="text/plain"'];
         if ($includeMarkdown) {
-            $mdHref = ($routePath === '' || $routePath === '/') ? '/' : $routePath;
+            $mdHref = ($routePath === '' || $routePath === '/') ? '/index.md' : (rtrim($routePath, '/') . '.md');
             $links[] = '<' . $mdHref . '>; rel="alternate"; type="text/markdown"';
         }
         return implode(', ', $links);

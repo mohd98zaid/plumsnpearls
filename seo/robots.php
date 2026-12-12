@@ -41,20 +41,19 @@ $searchBots = [
 ];
 
 $trainingBots = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot'];
-$contentSignal = 'search=yes, ai-train=' . ($allowTraining ? 'yes' : 'no');
+$contentSignal = 'search=yes, ai-input=yes, ai-train=' . ($allowTraining ? 'yes' : 'no');
 
 header('Content-Type: text/plain; charset=utf-8');
 echo "# Robots.txt for Plums and Pearls FZE LLC\n";
-echo "# Generated from centralized crawler policy\n";
-echo "Content-Signal: {$contentSignal}\n\n";
+echo "# Generated from centralized crawler policy\n\n";
 
 foreach ($searchBots as $bot) {
-    echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\n\n";
+    echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\nContent-Signal: {$contentSignal}\n\n";
 }
 
 foreach ($trainingBots as $bot) {
-    echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\n\n";
+    echo "User-agent: {$bot}\nAllow: /\n{$disallowLines}\nContent-Signal: {$contentSignal}\n\n";
 }
 
-echo "User-agent: *\nAllow: /\n{$disallowLines}\n\n";
+echo "User-agent: *\nAllow: /\n{$disallowLines}\nContent-Signal: {$contentSignal}\n\n";
 echo "Sitemap: https://plumsnpearls.com/sitemap.xml\n";

@@ -30,6 +30,12 @@ $rawPath    = $parsedUrl['path'] ?? '/';
 
 $acceptHeader  = (string)($_SERVER['HTTP_ACCEPT'] ?? '');
 $wantsMarkdown = SeoService::wantsMarkdown($acceptHeader);
+if (preg_match('#^(.+)\.md$#i', $rawPath, $mdMatch)) {
+    $rawPath       = strtolower($mdMatch[1]) === '/index' ? '/' : $mdMatch[1];
+    $wantsMarkdown = true;
+} elseif (($_GET['format'] ?? '') === 'markdown') {
+    $wantsMarkdown = true;
+}
 
 // 1. Evaluate redirects before rendering
 $redirect = RedirectService::match($db, $rawPath, $_GET);

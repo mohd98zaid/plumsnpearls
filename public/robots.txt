@@ -1,6 +1,5 @@
 # Robots.txt for Plums and Pearls FZE LLC
 # Protected directories are explicitly disallowed across ALL named crawler groups.
-Content-Signal: search=yes, ai-train=no
 
 User-agent: Googlebot
 Allow: /
@@ -10,6 +9,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Bingbot
 Allow: /
@@ -19,6 +19,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -28,6 +29,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: ChatGPT-User
 Allow: /
@@ -37,6 +39,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -46,6 +49,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Claude-User
 Allow: /
@@ -55,6 +59,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: PerplexityBot
 Allow: /
@@ -64,6 +69,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Perplexity-User
 Allow: /
@@ -73,6 +79,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Applebot
 Allow: /
@@ -82,6 +89,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: GPTBot
 Allow: /
@@ -91,6 +99,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: ClaudeBot
 Allow: /
@@ -100,6 +109,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Google-Extended
 Allow: /
@@ -109,6 +119,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: *
 Allow: /
@@ -118,5 +129,6 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /seo/
 Disallow: /storage/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://plumsnpearls.com/sitemap.xml

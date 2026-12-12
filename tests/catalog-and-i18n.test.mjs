@@ -203,13 +203,13 @@ test("Taxonomy, pillar hubs, knowledge articles, and JSON manifests remain synch
   assert.equal(seoCfg.knowledge.length, KNOWLEDGE_ARTICLES.length);
 });
 
-test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link, Markdown negotiation, Link header, and WebMCP", () => {
+test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link, Markdown negotiation, Link header, WebMCP, and MCP Server Card", () => {
   const dbPhp = fs.readFileSync("api/db.php", "utf8");
   assert.match(dbPhp, /is_file\(__DIR__\s*\.\s*'\/config\.php'\)/);
   assert.match(dbPhp, /!defined\('DB_HOST'\)/);
 
   const robots = fs.readFileSync("public/robots.txt", "utf8");
-  assert.match(robots, /Content-Signal:\s*search=yes,\s*ai-train=no/);
+  assert.match(robots, /Content-Signal:\s*search=yes,\s*ai-input=yes,\s*ai-train=no/);
   const robotsPhp = fs.readFileSync("seo/robots.php", "utf8");
   assert.match(robotsPhp, /Content-Signal:\s*\{\$contentSignal\}/);
 
@@ -238,8 +238,18 @@ test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link
   assert.match(renderPhp, /Vary: Accept/);
 
   const webmcpSrc = fs.readFileSync("src/seo/core/webmcp.js", "utf8");
+  assert.match(webmcpSrc, /document\.modelContext/);
+  assert.match(webmcpSrc, /navigator\?\.modelContext/);
   assert.match(webmcpSrc, /registerTool/);
   assert.match(webmcpSrc, /search_product_catalog/);
-  assert.equal(fs.existsSync("public/.well-known/mcp/server-card.json"), false);
+  const rfqSrc = fs.readFileSync("src/components/RfqSection.jsx", "utf8");
+  assert.match(rfqSrc, /toolname="prepare_rfq_inquiry"/);
+
+  assert.equal(fs.existsSync("api/mcp.php"), true);
+  assert.equal(fs.existsSync("public/.well-known/mcp/server-card.json"), true);
+  const serverCard = JSON.parse(fs.readFileSync("public/.well-known/mcp/server-card.json", "utf8"));
+  assert.equal(serverCard.endpoint, "https://plumsnpearls.com/api/mcp.php");
+  assert.ok(Array.isArray(serverCard.capabilities?.tools));
+  assert.ok(serverCard.capabilities.tools.includes("search_product_catalog"));
 });
 

@@ -83,7 +83,7 @@ for (const art of KNOWLEDGE_ARTICLES) {
 
 // 4. Validate robots.txt named groups explicitly enforce protected paths & Content-Signal
 const robotsTxt = fs.readFileSync("public/robots.txt", "utf8");
-if (!/Content-Signal:\s*search=yes,\s*ai-train=(yes|no)/i.test(robotsTxt)) {
+if (!/Content-Signal:\s*search=yes.*ai-train=(yes|no)/i.test(robotsTxt)) {
   errors.push("robots.txt missing valid Content-Signal directive");
 }
 for (const bot of seoConfig.site.crawlerPolicy.searchBots) {

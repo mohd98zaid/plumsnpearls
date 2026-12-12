@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1/server-card.schema.json",
+  "name": "com.plumsnpearls/public-catalog",
+  "version": "1.0.0",
+  "title": "Plums & Pearls Public Catalog MCP Server",
+  "description": "Read-only public product catalog, category directory, and OEM brand discovery for Plums and Pearls FZE LLC (Dubai, UAE).",
+  "protocolVersion": "2025-03-26",
+  "endpoint": "https://plumsnpearls.com/api/mcp.php",
+  "serverInfo": {
+    "name": "Plums and Pearls Public Catalog MCP",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/api/mcp.php"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://plumsnpearls.com/api/mcp.php"
+    }
+  ],
+  "capabilities": {
+    "tools": [
+      "search_product_catalog",
+      "get_product_categories",
+      "find_brand_partners"
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_product_catalog",
+      "description": "Search the public Plums & Pearls product catalog by keyword, protocol, brand, or category (read-only)."
+    },
+    {
+      "name": "get_product_categories",
+      "description": "List verified automation, switchgear, sensor, power supply, and control categories supplied by Plums & Pearls."
+    },
+    {
+      "name": "find_brand_partners",
+      "description": "Search OEM hardware manufacturers supplied by Plums and Pearls FZE LLC in Dubai, UAE."
+    }
+  ]
+}

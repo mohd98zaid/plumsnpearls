@@ -4,15 +4,29 @@ import { CATEGORY_TAXONOMY } from "../config/taxonomy.config.js";
 
 let registered = false;
 
+function mcpTextResult(payload) {
+  return {
+    content: [
+      {
+        type: "text",
+        text: JSON.stringify(payload),
+      },
+    ],
+  };
+}
+
 export function registerWebMcpTools() {
   if (registered || typeof window === "undefined") return;
-  const ctx = window.navigator?.modelContext;
+  const ctx =
+    (typeof document !== "undefined" ? document.modelContext : null) ??
+    window.navigator?.modelContext;
   if (!ctx || typeof ctx.registerTool !== "function") return;
   registered = true;
 
   try {
     ctx.registerTool({
       name: "search_product_catalog",
+      title: "Search Product Catalog",
       description:
         "Search the public Plums & Pearls product catalog by keyword, protocol, brand, or category. Read-only.",
       inputSchema: {
@@ -29,11 +43,12 @@ export function registerWebMcpTools() {
         },
         required: ["query"],
       },
+      annotations: { readOnlyHint: true },
       execute: async (input = {}) => {
         const q = String(input.query || "").trim().slice(0, 120).toLowerCase();
         const cat = String(input.category || "").trim().slice(0, 60).toLowerCase();
         if (!q) {
-          return { count: 0, results: [] };
+          return mcpTextResult({ count: 0, results: [] });
         }
         const matches = STATIC_PRODUCTS.filter((p) => {
           if (cat && String(p.category || "").toLowerCase() !== cat) return false;
@@ -61,34 +76,38 @@ export function registerWebMcpTools() {
             protocols: p.protocols,
             url: `${SITE_CONFIG.siteUrl}/product/${p.static_id}`,
           }));
-        return {
+        return mcpTextResult({
           count: matches.length,
           results: matches,
-        };
+        });
       },
     });
 
     ctx.registerTool({
       name: "get_product_categories",
+      title: "Get Product Categories",
       description:
         "List verified automation, switchgear, sensor, power supply, and control categories supplied by Plums & Pearls.",
       inputSchema: {
         type: "object",
         properties: {},
       },
-      execute: async () => ({
-        count: CATEGORY_TAXONOMY.length,
-        categories: CATEGORY_TAXONOMY.map((c) => ({
-          slug: c.slug,
-          name: c.name,
-          description: c.description,
-          url: `${SITE_CONFIG.siteUrl}/categories/${c.slug}`,
-        })),
-      }),
+      annotations: { readOnlyHint: true },
+      execute: async () =>
+        mcpTextResult({
+          count: CATEGORY_TAXONOMY.length,
+          categories: CATEGORY_TAXONOMY.map((c) => ({
+            slug: c.slug,
+            name: c.name,
+            description: c.description,
+            url: `${SITE_CONFIG.siteUrl}/categories/${c.slug}`,
+          })),
+        }),
     });
 
     ctx.registerTool({
       name: "find_brand_partners",
+      title: "Find Brand Partners",
       description: "Search supported OEM hardware brands supplied by Plums & Pearls in Dubai, UAE.",
       inputSchema: {
         type: "object",
@@ -100,6 +119,7 @@ export function registerWebMcpTools() {
         },
         required: ["query"],
       },
+      annotations: { readOnlyHint: true },
       execute: async (input = {}) => {
         const q = String(input.query || "").trim().slice(0, 80).toLowerCase();
         const brands = STATIC_BRANDS.filter((b) => {
@@ -117,7 +137,7 @@ export function registerWebMcpTools() {
             specialty: b.specialty,
             url: `${SITE_CONFIG.siteUrl}/brands/${b.slug}`,
           }));
-        return { count: brands.length, brands };
+        return mcpTextResult({ count: brands.length, brands });
       },
     });
   } catch {

@@ -217,6 +217,8 @@ export function RfqSection({ id = "contact", showMap = false }) {
             </p>
 
             <form
+              toolname="prepare_rfq_inquiry"
+              tooldescription="Populate a B2B hardware RFQ procurement form for Plums and Pearls FZE LLC in Dubai, UAE. User reviews and sends via WhatsApp or Email."
               onSubmit={(e) => {
                 e.preventDefault();
                 dispatchWhatsApp();
@@ -231,7 +233,10 @@ export function RfqSection({ id = "contact", showMap = false }) {
                   </label>
                   <input
                     id={`${id}-name`}
+                    name="name"
                     type="text"
+                    required
+                    toolparamdescription="Full name of the procurement or engineering contact"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t("rfq.namePlaceholder")}
@@ -244,7 +249,9 @@ export function RfqSection({ id = "contact", showMap = false }) {
                   </label>
                   <input
                     id={`${id}-company`}
+                    name="company"
                     type="text"
+                    toolparamdescription="Optional company or contracting organization name"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={t("rfq.companyPlaceholder")}
@@ -259,6 +266,8 @@ export function RfqSection({ id = "contact", showMap = false }) {
                 </label>
                 <select
                   id={`${id}-sector`}
+                  name="sector"
+                  toolparamdescription="Project sector (Residential & Smart Villa, Commercial / Hospitality / BMS, or Industrial & IT Hardware)"
                   value={sector}
                   onChange={(e) => setSector(e.target.value)}
                   className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-[#16121d] outline-none transition focus:border-[#5b1d48]"
@@ -275,7 +284,10 @@ export function RfqSection({ id = "contact", showMap = false }) {
                 </label>
                 <textarea
                   id={`${id}-msg`}
+                  name="requirement"
                   rows={4}
+                  required
+                  toolparamdescription="Requested OEM part numbers, quantities, brands, or IT equipment specifications"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t("rfq.msgPlaceholder")}
