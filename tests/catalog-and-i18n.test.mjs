@@ -269,5 +269,24 @@ test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link
   assert.ok(manifest.brands.every((b) => typeof b.ar_specialty === "string" && b.ar_specialty.length > 0));
   const brandPageSrc = fs.readFileSync("src/pages/BrandDetailPage.jsx", "utf8");
   assert.match(brandPageSrc, /noindex=\{matchedProducts\.length === 0\}/);
+
+  // Security, resilience, and lean audit checks
+  const productsPhp = fs.readFileSync("api/products.php", "utf8");
+  assert.match(productsPhp, /CatalogService::getUnifiedProducts/);
+  assert.match(productsPhp, /try\s*\{[\s\S]*getDB\(\)/);
+  const brandsPhp = fs.readFileSync("api/brands.php", "utf8");
+  assert.match(brandsPhp, /CatalogService::getUnifiedBrands/);
+  assert.match(brandsPhp, /try\s*\{[\s\S]*getDB\(\)/);
+  const workerPhp = fs.readFileSync("seo/worker.php", "utf8");
+  assert.match(workerPhp, /is_file\(__DIR__\s*\.\s*'\/\.\.\/api\/config\.php'\)/);
+  const catalogSvc = fs.readFileSync("api/services/CatalogService.php", "utf8");
+  assert.match(catalogSvc, /allowedTables/);
+  const htaccess = fs.readFileSync("public/.htaccess", "utf8");
+  assert.match(htaccess, /Content-Security-Policy/);
+  assert.match(htaccess, /object-src 'none'/);
+  assert.match(seoSvc, /function fitTitle/);
+  assert.match(seoSvc, /function fitDescription/);
+  assert.equal(fs.existsSync("src/seo/core/keywords.js"), false);
+  assert.equal(fs.existsSync("run.bat"), false);
 });
 

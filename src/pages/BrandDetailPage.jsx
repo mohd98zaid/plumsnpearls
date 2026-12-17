@@ -64,14 +64,16 @@ export function BrandDetailPage() {
   const brandPath = `/brands/${brand.slug}`;
   const logoSrc = resolveBrandLogo(brand.logo_path);
   const isItBrand = brand.domain === "IT & Networking";
-  const title =
+  const rawTitle =
     brand.seo_title ||
     (effectiveLang === "ar"
-      ? `توريد منتجات ${brand.name} ${isItBrand ? "لتقنية المعلومات والشبكات" : "للأتمتة والكهرباء"} في الإمارات | بلومز آند بيرلز`
-      : `${brand.name} ${isItBrand ? "IT & Networking Hardware" : "Automation & Switchgear"} Supplier in UAE | Plums & Pearls`);
-  const description =
+      ? `توريد ${brand.name} في الإمارات | بلومز آند بيرلز`
+      : `${brand.name} Supplier UAE | Plums & Pearls`);
+  const title = rawTitle.length > 60 ? `${brand.name} UAE | Plums & Pearls`.slice(0, 60) : rawTitle;
+  const rawDesc =
     brand.seo_description ||
-    `${brand.name} (${brand.origin || "Global"} · ${brand.domain || "OEM"}): ${brand.specialty} Hardware sourcing and BOQ quotations from Deira, Dubai across UAE & GCC.`;
+    `${brand.name} (${brand.domain || "OEM"}): ${brand.specialty} BOQ supply from Dubai across UAE & GCC.`;
+  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}...` : rawDesc;
 
   const jsonLd = wrapGraph([
     buildCollectionSchema({

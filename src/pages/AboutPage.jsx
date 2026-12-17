@@ -57,10 +57,10 @@ export function AboutPage() {
       <SeoHead
         title={
           effectiveLang === "ar"
-            ? "من نحن | بلومز آند بيرلز دبي لأتمتة المباني والمعدات الكهربائية"
-            : "About Plums & Pearls FZE LLC | Dubai Automation Supplier"
+            ? "من نحن | بلومز آند بيرلز دبي"
+            : "About Plums & Pearls Dubai | Hardware Supply"
         }
-        description={`Based in Deira, Dubai, Plums and Pearls FZE LLC supplies ${STATIC_PRODUCTS.length}+ genuine building automation, PLC, switchgear, and IT hardware lines across UAE and MENA.`}
+        description={`Based in Deira, Dubai, Plums and Pearls supplies ${STATIC_PRODUCTS.length}+ KNX automation, PLC, switchgear, and IT hardware lines across UAE and MENA.`}
         path="/about"
         lang={effectiveLang}
         jsonLd={aboutJsonLd}

@@ -9,6 +9,10 @@ if (php_sapi_name() !== 'cli') {
     exit('CLI only');
 }
 
+if (!is_file(__DIR__ . '/../api/config.php')) {
+    echo json_encode(['ok' => false, 'reason' => 'Database config not installed'], JSON_UNESCAPED_SLASHES) . "\n";
+    exit(0);
+}
 require_once __DIR__ . '/../api/config.php';
 require_once __DIR__ . '/../api/services/CacheService.php';
 require_once __DIR__ . '/../api/services/CatalogService.php';

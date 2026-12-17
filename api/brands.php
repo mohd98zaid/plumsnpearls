@@ -1,7 +1,8 @@
 <?php
 // ============================================================
 // api/brands.php — Public Read-Only Brands Endpoint
-// GET /api/brands.php -> list all published brands
+// GET /api/brands.php -> list all active brands
+// Safely falls back to catalog.manifest.json when DB is absent.
 // ============================================================
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/services/CatalogService.php';
@@ -12,10 +13,11 @@ if ($method !== 'GET') {
     sendJSON(['error' => 'Forbidden: public read-only brands API'], 403);
 }
 
-$db = getDB();
-$hasStatus = CatalogService::tableHasColumn($db, 'brands', 'publication_status');
-$sql = $hasStatus
-    ? "SELECT * FROM brands WHERE publication_status = 'published' ORDER BY created_at DESC"
-    : 'SELECT * FROM brands ORDER BY created_at DESC';
-$stmt = $db->query($sql);
-sendJSON($stmt->fetchAll());
+$db = null;
+try {
+    $db = getDB();
+} catch (\Throwable $e) {
+    $db = null;
+}
+
+sendJSON(CatalogService::getUnifiedBrands($db, false));

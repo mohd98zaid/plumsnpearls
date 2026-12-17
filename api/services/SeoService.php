@@ -17,6 +17,38 @@ class SeoService
         return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
+    public static function fitTitle(string $title, int $max = 60): string
+    {
+        $clean = trim((string)preg_replace('/\s+/', ' ', $title));
+        if (mb_strlen($clean) <= $max) {
+            return $clean;
+        }
+        $short = preg_replace('/\s*\|\s*Plums\s*(?:&|and)\s*Pearls.*$/i', '', $clean);
+        if ($short && mb_strlen($short) >= 20 && mb_strlen($short) + 16 <= $max) {
+            return rtrim($short, ' -|') . ' | Plums & Pearls';
+        }
+        $cut = mb_substr($clean, 0, $max);
+        $lastSpace = mb_strrpos($cut, ' ');
+        if ($lastSpace !== false && $lastSpace >= (int)($max * 0.55)) {
+            $cut = mb_substr($cut, 0, $lastSpace);
+        }
+        return rtrim($cut, " -|:,·");
+    }
+
+    public static function fitDescription(string $desc, int $max = 158): string
+    {
+        $clean = trim((string)preg_replace('/\s+/', ' ', $desc));
+        if (mb_strlen($clean) <= $max) {
+            return $clean;
+        }
+        $cut = mb_substr($clean, 0, $max - 1);
+        $lastSpace = mb_strrpos($cut, ' ');
+        if ($lastSpace !== false && $lastSpace >= (int)($max * 0.6)) {
+            $cut = mb_substr($cut, 0, $lastSpace);
+        }
+        return rtrim($cut, " -|:,·.") . '.';
+    }
+
     public static function safeJsonLd(array $graph): string
     {
         $json = json_encode(
@@ -651,6 +683,8 @@ class SeoService
 
         $meta['canonical'] = self::SITE_URL . $meta['routePath'];
         $meta = self::applyPageOverride($db, $meta['routePath'], $meta);
+        $meta['title'] = self::fitTitle((string)$meta['title'], 60);
+        $meta['description'] = self::fitDescription((string)$meta['description'], 158);
         return $meta;
     }
 
@@ -693,13 +727,20 @@ class SeoService
             array_slice($products, 0, 20)
         ));
 
-        $brandLinks = implode(', ', array_map(
-            fn($b) => '<a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a>',
-            $brands
-        ));
+        // Group brand links by engineering domain so no single DOM container exceeds 60 direct children
+        $brandsByDomain = [];
+        foreach ($brands as $b) {
+            $dom = trim((string)($b['domain'] ?? 'OEM Partners')) ?: 'OEM Partners';
+            $brandsByDomain[$dom][] = '<li><a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a></li>';
+        }
+        $brandGroupsHtml = '';
+        foreach ($brandsByDomain as $domName => $liList) {
+            $brandGroupsHtml .= '<h3>' . self::esc($domName) . '</h3><ul>' . implode('', $liList) . '</ul>';
+        }
+        $heroImgTag = '<p><img src="/img/hero_automation.jpg" alt="Architectural KNX glass touch keypad and DIN-rail automation cabinet" width="1200" height="750" loading="eager" /></p>';
 
         if ($isAr) {
-            return '<section><p>تعمل شركة <strong>بلومز آند بيرلز ش.م.ح</strong> من مركز أعمال Eternity Hub في ديرة، دبي كموزع ومكتب مشتريات هندسي لقطاع الأعمال في الإمارات والسعودية وقطر وعُمان والبحرين والكويت والأردن. نوفر أكثر من '
+            return '<section>' . $heroImgTag . '<p>تعمل شركة <strong>بلومز آند بيرلز ش.م.ح</strong> من مركز أعمال Eternity Hub في ديرة، دبي كموزع ومكتب مشتريات هندسي لقطاع الأعمال في الإمارات والسعودية وقطر وعُمان والبحرين والكويت والأردن. نوفر أكثر من '
                 . $pCount . ' خطاً من معدات أتمتة المباني KNX، وحدات التحكم الصناعية PLC، القواطع المعيارية، أجهزة الاستشعار، ومغذيات DIN عبر '
                 . $bCount . '+ علامة تجارية عالمية، بالإضافة إلى تأمين معدات تقنية المعلومات والمكونات حسب الطلب.</p></section>'
                 . '<section><h2>القطاعات الهندسية المخدومة</h2>'
@@ -711,13 +752,13 @@ class SeoService
                 . '<section><h2>توريد أجهزة تقنية المعلومات والقطع حسب الطلب</h2>'
                 . '<p>نوفر عبر مكتب المشتريات في دبي محولات الشبكات PoE+، نقاط Wi-Fi، جدران الحماية، الخوادم، أنظمة التخزين، الكابلات الضوئية، أنظمة UPS، وكاميرات المراقبة، إضافة إلى تأمين أرقام القطع الصناعية غير المدرجة عند الطلب.</p>'
                 . '<ul><li><a href="/ar/sourcing">توريد تقنية المعلومات والمعدات حسب الطلب</a></li><li><a href="/ar/knowledge">مركز المعرفة الهندسية</a></li><li><a href="/ar/contact">التواصل المباشر وطلب عرض سعر BOQ</a></li></ul></section>'
-                . '<section><h2>العلامات التجارية العالمية المتوفرة (' . $bCount . '+ علامة)</h2><p>' . $brandLinks . '.</p></section>'
+                . '<section><h2>العلامات التجارية العالمية المتوفرة (' . $bCount . '+ علامة)</h2>' . $brandGroupsHtml . '</section>'
                 . '<section><h2>الأسئلة الشائعة للمشتريات</h2>'
                 . '<h3>هل توفرون أنظمة أتمتة المباني KNX و DALI-2 متكاملة؟</h3><p>نعم، نوفر مزودات الطاقة والمفاتيح والمشغلات والبوابات والحساسات والكابلات المعتمدة.</p>'
                 . '<h3>هل يمكنكم تأمين معدات تقنية المعلومات أو أرقام قطع غير مدرجة؟</h3><p>نعم، شاركونا جدول الكميات عبر واتساب (+971 55 865 2898) أو البريد sales@plumsnpearls.com للحصول على عرض سعر تجاري سريع من دبي.</p></section>';
         }
 
-        return '<section><p>Plums and Pearls FZE LLC is an engineering hardware distributor and B2B procurement desk in Deira, Dubai, United Arab Emirates. We supply '
+        return '<section>' . $heroImgTag . '<p>Plums and Pearls FZE LLC is an engineering hardware distributor and B2B procurement desk in Deira, Dubai, United Arab Emirates. We supply '
             . $pCount . '+ KNX smart building automation, industrial PLC control, modular switchgear, DALI-2 lighting control, presence detectors, DIN-rail power supplies, and IT infrastructure hardware across '
             . $bCount . '+ OEM brands to contractors, panel builders, system integrators, hotels, and facility teams throughout the UAE (Dubai, Abu Dhabi, Sharjah), Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p></section>'
             . '<section><h2>Engineering Sectors: Residential, Commercial &amp; Industrial Control</h2>'
@@ -729,7 +770,7 @@ class SeoService
             . '<section><h2>Products Available on Request &amp; Enterprise IT Hardware Sourcing</h2>'
             . '<p>Beyond our stocked automation range, our Dubai trade desk sources enterprise IT networking switches (Cisco, HPE Aruba, Ubiquiti, MikroTik), Wi-Fi 6E/7 access points, next-gen firewalls, enterprise servers and SAN/NAS storage, Cat6A/fiber structured cabling, online UPS systems (APC, Vertiv), IP CCTV cameras, access control hardware, and unlisted or legacy industrial OEM part numbers on request.</p>'
             . '<ul><li><a href="' . self::esc($prefix . '/sourcing') . '">Products on Request &amp; IT Sourcing Desk</a></li><li><a href="' . self::esc($prefix . '/knowledge') . '">Technical Automation Knowledge Center</a></li><li><a href="' . self::esc($prefix . '/contact') . '">Direct RFQ &amp; BOQ Trade Desk</a></li></ul></section>'
-            . '<section><h2>' . $bCount . '+ Global OEM Brands Supplied From Dubai, UAE</h2><p>' . $brandLinks . '.</p></section>'
+            . '<section><h2>' . $bCount . '+ Global OEM Brands Supplied From Dubai, UAE</h2>' . $brandGroupsHtml . '</section>'
             . '<section><h2>Procurement Frequently Asked Questions</h2>'
             . '<h3>Do you supply complete KNX &amp; DALI-2 building automation ecosystems?</h3><p>Yes. We supply bus power supplies, IP Secure routers, switching and dimming actuators, touch panels, push buttons, presence detectors, weather stations, and certified LSZH bus cables.</p>'
             . '<h3>Can you source IT hardware or unlisted OEM part numbers on request?</h3><p>Yes. Share part numbers or your BOQ schedule via WhatsApp (+971 55 865 2898) or email (sales@plumsnpearls.com) for commercial quotations from Dubai.</p>'

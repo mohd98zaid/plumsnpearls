@@ -84,7 +84,20 @@ class CatalogService
     public static function tableHasColumn(?PDO $db, string $table, string $column): bool
     {
         static $colCache = [];
-        if (!$db) return false;
+        static $allowedTables = [
+            'products',
+            'brands',
+            'catalog_suppressions',
+            'seo_settings',
+            'seo_page_metadata',
+            'seo_redirects',
+            'seo_indexnow_queue',
+            'seo_events',
+            'seo_conversion_events',
+        ];
+        if (!$db || !in_array($table, $allowedTables, true)) {
+            return false;
+        }
         $k = $table . '.' . $column;
         if (isset($colCache[$k])) return $colCache[$k];
         try {

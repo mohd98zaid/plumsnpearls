@@ -1,8 +1,9 @@
 <?php
 // ============================================================
 // api/products.php — Public Read-Only Products Endpoint
-// GET /api/products.php         -> list all products (?category=X, ?q=search)
-// GET /api/products.php?id=X    -> fetch single product
+// GET /api/products.php         -> list all active products (?category=X, ?q=search)
+// GET /api/products.php?id=X    -> fetch single active product
+// Safely falls back to catalog.manifest.json when DB is absent.
 // ============================================================
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/services/CatalogService.php';
@@ -13,48 +14,46 @@ if ($method !== 'GET') {
     sendJSON(['error' => 'Forbidden: public read-only catalog API'], 403);
 }
 
-$db = getDB();
+$db = null;
+try {
+    $db = getDB();
+} catch (\Throwable $e) {
+    $db = null;
+}
 
 if (isset($_GET['id'])) {
-    $id = (int) $_GET['id'];
-    $hasDeleted = CatalogService::tableHasColumn($db, 'products', 'deleted_at');
-    $hasStatus  = CatalogService::tableHasColumn($db, 'products', 'publication_status');
-    $sql = 'SELECT * FROM products WHERE id = ?';
-    if ($hasStatus)  $sql .= " AND publication_status = 'published'";
-    if ($hasDeleted) $sql .= ' AND deleted_at IS NULL';
-    $stmt = $db->prepare($sql);
-    $stmt->execute([$id]);
-    $product = $stmt->fetch();
+    $rawId = trim((string)$_GET['id']);
+    if ($rawId === '') {
+        sendJSON(['error' => 'Invalid product id'], 400);
+    }
+    $suppressed = CatalogService::isDeletedOrSuppressedProduct($db, $rawId);
+    if ($suppressed) {
+        sendJSON(['error' => 'Product not found'], 404);
+    }
+    $product = CatalogService::findProductByIdOrSlug($db, $rawId);
     if ($product) {
         sendJSON($product);
     }
     sendJSON(['error' => 'Product not found'], 404);
 }
 
-$category = trim($_GET['category'] ?? '');
-$query    = trim($_GET['q'] ?? '');
+$category = trim((string)($_GET['category'] ?? ''));
+$query    = mb_strtolower(trim((string)($_GET['q'] ?? '')));
 
-$sql = 'SELECT * FROM products WHERE 1=1';
-if (CatalogService::tableHasColumn($db, 'products', 'publication_status')) {
-    $sql .= " AND publication_status = 'published'";
-}
-if (CatalogService::tableHasColumn($db, 'products', 'deleted_at')) {
-    $sql .= ' AND deleted_at IS NULL';
-}
-$params = [];
+$products = CatalogService::getUnifiedProducts($db, false);
+$filtered = array_values(array_filter($products, function ($p) use ($category, $query) {
+    if ($category !== '' && strtolower($category) !== 'all') {
+        if (strcasecmp((string)($p['category'] ?? ''), $category) !== 0) {
+            return false;
+        }
+    }
+    if ($query !== '') {
+        $hay = mb_strtolower((string)($p['name'] ?? '') . ' ' . (string)($p['description'] ?? ''));
+        if (!str_contains($hay, $query)) {
+            return false;
+        }
+    }
+    return true;
+}));
 
-if ($category !== '' && strtolower($category) !== 'all') {
-    $sql .= ' AND category = ?';
-    $params[] = $category;
-}
-
-if ($query !== '') {
-    $sql .= ' AND (name LIKE ? OR description LIKE ?)';
-    $params[] = '%' . $query . '%';
-    $params[] = '%' . $query . '%';
-}
-
-$sql .= ' ORDER BY created_at DESC';
-$stmt = $db->prepare($sql);
-$stmt->execute($params);
-sendJSON($stmt->fetchAll());
+sendJSON($filtered);

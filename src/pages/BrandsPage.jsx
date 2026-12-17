@@ -73,13 +73,13 @@ export function BrandsPage() {
       <SeoHead
         title={
           effectiveLang === "ar"
-            ? `${brands.length}+ علامة تجارية عالمية للأتمتة والكهرباء | بلومز آند بيرلز دبي`
-            : `${brands.length}+ Global OEM Automation & Switchgear Brands | Dubai`
+            ? `${brands.length}+ علامة تجارية للأتمتة والكهرباء | دبي`
+            : `${brands.length}+ OEM Automation & IT Brands | Dubai`
         }
         description={
           effectiveLang === "ar"
             ? `استعرض ${brands.length}+ علامة تجارية عالمية للأتمتة والمفاتيح الذكية والقواطع الكهربائية المتوفرة عبر مكتب دبي.`
-            : `Explore ${brands.length}+ Tier-1 OEM brands supplied by Plums and Pearls Dubai: ABB, Siemens, Schneider Electric, JUNG, Zennio, Hager, STEINEL, WAGO & Mean Well.`
+            : `Explore ${brands.length}+ Tier-1 OEM brands supplied from Dubai: ABB, Siemens, Schneider, JUNG, Zennio, Hager, STEINEL, WAGO & Mean Well.`
         }
         path="/brands"
         lang={effectiveLang}
