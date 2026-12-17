@@ -527,4 +527,92 @@ export const PRODUCT_TRANSLATIONS = {
       description: "शैटरप्रूफ थर्मोप्लास्टिक आर्किटेक्चरल स्विच और रैपिड-चार्ज USB-C वॉल आउटलेट कलेक्शन।",
     },
   },
+  s119: {
+    ar: {
+      name: "محركات حث متردد ثلاثية الطور (IEC / NEMA)",
+      description: "فئة توريد حسب الطلب لمحركات الحث الكهربائي ثلاثية الطور وفق مواصفات TECO أو WEG أو VEMAT أو ما يعادلها.",
+    },
+    fr: {
+      name: "Moteurs asynchrones triphasés AC (IEC / NEMA)",
+      description: "Approvisionnement sur demande de moteurs électriques triphasés selon spécifications TECO, WEG, VEMAT ou équivalent.",
+    },
+    de: {
+      name: "Drehstrom-Asynchronmotoren (IEC / NEMA)",
+      description: "Beschaffungskategorie auf Anfrage für Drehstrommotoren gemäß TECO-, WEG-, VEMAT- oder Projektspezifikation.",
+    },
+    es: {
+      name: "Motores de inducción AC trifásicos (IEC / NEMA)",
+      description: "Categoría de suministro bajo pedido para motores trifásicos según especificaciones TECO, WEG, VEMAT o equivalentes.",
+    },
+    hi: {
+      name: "थ्री-फेज़ AC इंडक्शन मोटर्स (IEC / NEMA)",
+      description: "RFQ पर TECO, WEG, VEMAT या समकक्ष प्रोजेक्ट स्पेसिफिकेशन के अनुसार थ्री-फेज़ AC इंडक्शन मोटर्स की सोर्सिंग।",
+    },
+  },
+  s120: {
+    ar: {
+      name: "محركات كهربائية TEFC ومثبتة بفلانشة",
+      description: "محركات كهربائية صناعية مبردة بالمروحة للمضخات والمراوح والضواغط حسب القدرة والحجم الإطاري.",
+    },
+    fr: {
+      name: "Moteurs électriques TEFC à pattes et à bride",
+      description: "Moteurs industriels fermés ventilés pour pompes, ventilateurs CVC, compresseurs et convoyeurs, cotés sur demande.",
+    },
+    de: {
+      name: "TEFC- & Flansch-Industriemotoren",
+      description: "Oberflächengekühlte Drehstrommotoren in Fuß- und Flanschausführung für Pumpen, Lüfter und Kompressoren auf Anfrage.",
+    },
+    es: {
+      name: "Motores eléctricos TEFC con patas y brida",
+      description: "Motores industriales totalmente cerrados para bombas, ventiladores HVAC, compresores y cintas bajo cotización.",
+    },
+    hi: {
+      name: "TEFC और फ्लैन्ज-माउंट इलेक्ट्रिक मोटर्स",
+      description: "पंप, HVAC पंखे, कंप्रेसर और कन्वेयर के लिए फ्रेम साइज़ और kW रेटिंग के आधार पर इंडस्ट्रियल AC मोटर्स।",
+    },
+  },
+  s121: {
+    ar: {
+      name: "محامل كروية وأسطوانية صناعية",
+      description: "محامل كروية عميقة الأخدود ومحامل أسطوانية ومخروطية دقيقة للمحركات الكهربائية وعلب التروس والمعدات حسب الرمز.",
+    },
+    fr: {
+      name: "Roulements industriels à billes et à rouleaux",
+      description: "Roulements à billes, à rouleaux coniques et à rotule sur rouleaux pour moteurs et machines, sourcés sur référence.",
+    },
+    de: {
+      name: "Industrie-Kugel- & Rollenlager",
+      description: "Rillenkugellager, Kegelrollenlager und Pendelrollenlager für Elektromotoren und Getriebe auf Anfrage beschafft.",
+    },
+    es: {
+      name: "Rodamientos industriales de bolas y rodillos",
+      description: "Rodamientos rígidos de bolas, de rodillos cónicos y esféricos para motores y maquinaria industrial bajo código RFQ.",
+    },
+    hi: {
+      name: "इंडस्ट्रियल बॉल और रोलर बेयरिंग्स",
+      description: "इलेक्ट्रिक मोटर्स, गियरबॉक्स और प्लांट मशीनरी के लिए डीप-ग्रूव, स्फेरिकल और टेपर्ड रोलर बेयरिंग्स।",
+    },
+  },
+  s122: {
+    ar: {
+      name: "وحدات محامل كرسي التحميل والفلانشة",
+      description: "وحدات محامل جاهزة من الحديد الزهر (UCP وUCF وUCFL) لأعمدة الدوران وأنظمة التكييف والناقلات الصناعية.",
+    },
+    fr: {
+      name: "Paliers à semelle et unités à bride",
+      description: "Paliers en fonte montés (UCP, UCF, UCFL) pour arbres industriels, centrales de traitement d'air et convoyeurs.",
+    },
+    de: {
+      name: "Stehlager- & Flanschlager-Einheiten",
+      description: "Vormontierte Grauguss-Stehlager und Flanschlagergehäuse (UCP, UCF, UCFL) für Wellen, Förderbänder und RLT-Anlagen.",
+    },
+    es: {
+      name: "Chumaceras y soportes con rodamiento",
+      description: "Unidades de rodamiento en hierro fundido con soporte de pie y brida (UCP, UCF, UCFL) para ejes e HVAC.",
+    },
+    hi: {
+      name: "पिलो ब्लॉक और फ्लैन्ज्ड बेयरिंग यूनिट्स",
+      description: "शाफ्ट, कन्वेयर और HVAC एयर-हैंडलिंग उपकरणों के लिए कास्ट-आयरन पिलो ब्लॉक (UCP, UCF, UCFL) बेयरिंग यूनिट्स।",
+    },
+  },
 };

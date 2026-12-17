@@ -3776,6 +3776,134 @@
       "indexable": true,
       "updated_at": "2026-12-11",
       "content_hash": "b1c42f529a4e6751"
+    },
+    {
+      "static_id": "s119",
+      "slug": "three-phase-ac-induction-motors-iec-nema",
+      "code": "PNP-MOT-119",
+      "name": "Three-Phase AC Induction Motors (IEC / NEMA)",
+      "ar_name": "محركات حث متردد ثلاثية الطور (IEC / NEMA)",
+      "category": "Motion",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "On Request · TECO · WEG · VEMAT Ref.",
+      "protocols": "IE2 / IE3 / IE4 · 50/60 Hz · IP55 · B3 / B5",
+      "description": "Unbranded sourcing category for cast-iron and aluminum three-phase squirrel-cage AC induction motors referenced to TECO, WEG, VEMAT, or equivalent project specs on RFQ.",
+      "ar_description": "فئة توريد حسب الطلب لمحركات الحث الكهربائي ثلاثية الطور وفق مواصفات TECO أو WEG أو VEMAT أو ما يعادلها.",
+      "image_path": "generic_ac_induction_motor.jpg",
+      "specs": [
+        "Multi-OEM sourcing category (quoted on request; non-distributor supply)",
+        "Protocols: IE2 / IE3 / IE4 · 50/60 Hz · IP55 · B3 / B5",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "updated_at": "2026-12-11",
+      "content_hash": "c982745755c6e5b3"
+    },
+    {
+      "static_id": "s120",
+      "slug": "tefc-and-flange-mount-electric-motors",
+      "code": "PNP-MOT-120",
+      "name": "TEFC & Flange-Mount Electric Motors",
+      "ar_name": "محركات كهربائية TEFC ومثبتة بفلانشة",
+      "category": "Motion",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "On Request · TECO · WEG · VEMAT Ref.",
+      "protocols": "0.37-315 kW · B3 / B5 / B14 · 400V / 690V",
+      "description": "Totally enclosed fan-cooled (TEFC) industrial AC electric motors for pumps, HVAC fans, compressors, and conveyors, quoted by frame size and kW rating on request.",
+      "ar_description": "محركات كهربائية صناعية مبردة بالمروحة للمضخات والمراوح والضواغط حسب القدرة والحجم الإطاري.",
+      "image_path": "generic_tefc_flange_motor.jpg",
+      "specs": [
+        "Multi-OEM sourcing category (quoted on request; non-distributor supply)",
+        "Protocols: 0.37-315 kW · B3 / B5 / B14 · 400V / 690V",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "updated_at": "2026-12-11",
+      "content_hash": "b6ae76b58d4eb18e"
+    },
+    {
+      "static_id": "s121",
+      "slug": "industrial-ball-and-roller-bearings",
+      "code": "PNP-MOT-121",
+      "name": "Industrial Ball & Roller Bearings",
+      "ar_name": "محامل كروية وأسطوانية صناعية",
+      "category": "Motion",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "On Request · Standard Bearing Codes",
+      "protocols": "Deep Groove · Spherical · Tapered · Cylindrical",
+      "description": "Precision radial ball bearings, tapered roller bearings, and spherical roller bearings for electric motors, gearboxes, and plant machinery, sourced to bearing code on RFQ.",
+      "ar_description": "محامل كروية عميقة الأخدود ومحامل أسطوانية ومخروطية دقيقة للمحركات الكهربائية وعلب التروس والمعدات حسب الرمز.",
+      "image_path": "generic_industrial_bearings.jpg",
+      "specs": [
+        "Multi-OEM sourcing category (quoted on request; non-distributor supply)",
+        "Protocols: Deep Groove · Spherical · Tapered · Cylindrical",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Request Lead Time · Dubai Desk",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "updated_at": "2026-12-11",
+      "content_hash": "66cab782f0c993f8"
+    },
+    {
+      "static_id": "s122",
+      "slug": "pillow-block-and-flanged-bearing-units",
+      "code": "PNP-MOT-122",
+      "name": "Pillow Block & Flanged Bearing Units",
+      "ar_name": "وحدات محامل كرسي التحميل والفلانشة",
+      "category": "Motion",
+      "product_type": "component_family",
+      "manufacturer_name": null,
+      "manufacturer_part_number": null,
+      "brandRefs": "On Request · Standard Bearing Housings",
+      "protocols": "UCP · UCF · UCFL · Cast-Iron Housing",
+      "description": "Mounted cast-iron pillow block, square-flange, and two-bolt bearing housing units for industrial shafts, conveyors, and HVAC air-handling equipment on request.",
+      "ar_description": "وحدات محامل جاهزة من الحديد الزهر (UCP وUCF وUCFL) لأعمدة الدوران وأنظمة التكييف والناقلات الصناعية.",
+      "image_path": "generic_pillow_block_bearings.jpg",
+      "specs": [
+        "Multi-OEM sourcing category (quoted on request; non-distributor supply)",
+        "Protocols: UCP · UCF · UCFL · Cast-Iron Housing",
+        "UAE & MENA technical support & BOQ pricing"
+      ],
+      "applications": [
+        "Smart Buildings",
+        "Hospitality & Offices",
+        "Residential Projects"
+      ],
+      "leadTime": "Available on Request · Dubai RFQ",
+      "quote_only": true,
+      "availability_status": null,
+      "indexable": true,
+      "updated_at": "2026-12-11",
+      "content_hash": "d2bdda0bb5bdab6e"
     }
   ],
   "brands": [

@@ -180,20 +180,21 @@ export const TRANSLATIONS = {
     },
     "onRequest": {
       "badge": "Products Available on Request",
-      "title": "Need Any IT, Networking, or Unlisted Hardware?",
-      "subtitle": "Alongside our 118+ listed automation & electrical items, we source any IT hardware, enterprise networking, server/UPS equipment, CCTV/access, or custom OEM part numbers on request.",
+      "title": "Need Any IT, Motors, Bearings, or Unlisted Hardware?",
+      "subtitle": "Alongside our 122+ listed hardware lines, we source AC induction motors (TECO, WEG, VEMAT specs), industrial bearings, IT networking, servers/UPS, CCTV, or custom OEM part numbers on request (independent non-distributor RFQ).",
       "catLabel": "Request Category",
-      "partLabel": "IT Product, Brand, or Part Number *",
-      "partPlaceholder": "e.g. Cisco 24-port PoE switch, 42U rack, APC UPS...",
+      "partLabel": "Product, Brand Ref, Motor Spec, or Part Number *",
+      "partPlaceholder": "e.g. Cisco PoE switch, 7.5kW TECO/WEG motor, 6308 bearing...",
       "addBoq": "Add to BOQ",
       "added": "Added",
       "whatsapp": "WhatsApp",
       "emailBtn": "Email",
-      "validationError": "Enter any IT product, model, brand, or custom specification.",
+      "validationError": "Enter any product, motor spec, bearing code, brand ref, or custom requirement.",
       "options": [
         "IT & Networking Hardware",
         "Servers, Racks & UPS Backup",
         "CCTV, Intercom & Access Control",
+        "AC Induction Motors & Bearings (TECO, WEG, VEMAT Ref.)",
         "Unlisted Automation / OEM Spare",
         "Custom Project Tender BOQ"
       ],
@@ -229,13 +230,13 @@ export const TRANSLATIONS = {
           ]
         },
         {
-          "tag": "SPECIAL-ORDER OEM",
-          "title": "Unlisted Hardware & Spares",
+          "tag": "MOTORS, BEARINGS & OEM",
+          "title": "AC Motors, Bearings & Spares",
           "items": [
-            "Exact OEM Part Numbers & SKUs",
-            "Legacy / Replacement Plant Modules",
-            "Custom Panel & Tender Schedules",
-            "Fast Dubai Air-Freight Sourcing"
+            "AC Induction Motors (TECO, WEG, VEMAT Ref.)",
+            "Industrial Ball, Roller & Pillow Block Bearings",
+            "Exact OEM Part Numbers & Plant Spares",
+            "Fast Dubai Non-Distributor RFQ Sourcing"
           ]
         }
       ]
@@ -297,7 +298,7 @@ export const TRANSLATIONS = {
         },
         {
           "q": "Can you source IT hardware, networking switches, or unlisted OEM parts?",
-          "a": "Yes. Beyond our 118+ listed automation & switchgear SKUs, our Dubai sourcing desk supplies enterprise PoE+ switches, Wi-Fi access points, Cat6A/fiber cabling, server racks, UPS systems, IP CCTV/access control, and any custom OEM part numbers on request."
+          "a": "Yes. Beyond our 122+ listed automation & drive lines, our Dubai sourcing desk supplies enterprise PoE+ switches, Wi-Fi access points, AC induction motors (TECO, WEG, VEMAT spec refs), industrial bearings, server racks, UPS systems, IP CCTV, and custom OEM part numbers on request."
         },
         {
           "q": "Which regions do you deliver to outside Dubai and the UAE?",
@@ -379,8 +380,8 @@ export const TRANSLATIONS = {
       "whoEyebrow": "Who We Are",
       "whoTitle": "Genuine Hardware & Regional Engineering Support",
       "whoP1": "Headquartered in Deira, Dubai, Plums and Pearls FZE LLC is a specialized trading partner delivering building automation, switchgear, industrial control, and IT hardware across the UAE and MENA.",
-      "whoP2": "With a strict focus on authenticity and specification accuracy, we supply 118+ core hardware lines from 84+ globally renowned manufacturers, plus enterprise IT & custom hardware on request, serving local Emirates contractors as well as export clients across Saudi Arabia, Qatar, Oman, and Jordan.",
-      "browseCta": "Browse 118+ Hardware Items",
+      "whoP2": "With a strict focus on authenticity and specification accuracy, we supply 122+ core hardware lines alongside 84+ global manufacturer lines, plus AC induction motors, bearings, and enterprise IT hardware on request, serving Emirates contractors and export clients across Saudi Arabia, Qatar, Oman, and Jordan.",
+      "browseCta": "Browse 122+ Hardware Items",
       "brandsCta": "Explore 84+ OEM Brands",
       "hqLabel": "Headquarters",
       "hqCity": "Deira, Dubai, UAE",
@@ -474,7 +475,7 @@ export const TRANSLATIONS = {
     "notFound": {
       "badge": "Error 404 · Route Not Found",
       "title": "This Page Could Not Be Located",
-      "desc": "The link may be outdated or mistyped. Explore our 118+ automation products, 84 OEM brands, or send us a direct sourcing inquiry from Dubai.",
+      "desc": "The link may be outdated or mistyped. Explore our 122+ automation products, 84+ brand lines, or send us a direct sourcing inquiry from Dubai.",
       "homeBtn": "Back to Home",
       "productsBtn": "Explore Products",
       "brandsBtn": "Brand Partners",
@@ -724,20 +725,21 @@ export const TRANSLATIONS = {
     },
     "onRequest": {
       "badge": "منتجات متوفرة حسب الطلب",
-      "title": "هل تحتاج معدات تقنية معلومات أو قطع غير مدرجة؟",
-      "subtitle": "إلى جانب 118+ منتجاً للأتمتة والكهرباء، نوفر حسب الطلب جميع معدات تقنية المعلومات والشبكات، الخوادم، أنظمة UPS، كاميرات المراقبة، وأرقام القطع الخاصة.",
+      "title": "هل تحتاج معدات IT أو محركات أو محامل أو قطع غير مدرجة؟",
+      "subtitle": "إلى جانب 122+ منتجاً مدرجاً، نوفر حسب الطلب محركات الحث AC (مرجع TECO وWEG وVEMAT) والمحامل الصناعية ومعدات الشبكات والخوادم وUPS وكاميرات المراقبة وأرقام القطع الخاصة.",
       "catLabel": "فئة الطلب",
-      "partLabel": "اسم المنتج، العلامة أو رقم القطعة *",
-      "partPlaceholder": "مثال: سويتش Cisco PoE، راك 42U، UPS APC...",
+      "partLabel": "المنتج، العلامة، مواصفة المحرك أو رقم القطعة *",
+      "partPlaceholder": "مثال: سويتش Cisco PoE، محرك 7.5kW TECO/WEG، رولمان بلي 6308...",
       "addBoq": "أضف لجدول الكميات",
       "added": "تمت الإضافة",
       "whatsapp": "واتساب",
       "emailBtn": "بريد إلكتروني",
-      "validationError": "يرجى إدخال اسم المنتج أو المواصفات المطلوبة.",
+      "validationError": "يرجى إدخال اسم المنتج أو مواصفة المحرك أو المحمل أو القطعة المطلوبة.",
       "options": [
         "أجهزة تقنية المعلومات والشبكات",
         "خوادم، كبائن راك وأنظمة UPS",
         "كاميرات مراقبة IP وأنظمة الدخول",
+        "محركات حث AC ومحامل صناعية (مرجع TECO / WEG / VEMAT)",
         "قطع أتمتة أو غيار OEM غير مدرجة",
         "جدول كميات لمناقصة أو مشروع خاص"
       ],
@@ -773,13 +775,13 @@ export const TRANSLATIONS = {
           ]
         },
         {
-          "tag": "توريد OEM حسب الطلب",
-          "title": "قطع غير مدرجة وبدائل",
+          "tag": "المحركات والمحامل وOEM",
+          "title": "محركات AC والمحامل والغيار",
           "items": [
-            "توفير أرقام القطع الأصلية بدقة",
-            "بدائل ووحدات المصانع القديمة المتوقفة",
-            "توريد كامل جداول المناقصات واللوحات",
-            "شحن جوي سريع عبر مركزنا في دبي"
+            "محركات حث متردد AC (مرجع TECO وWEG وVEMAT)",
+            "محامل كروية وأسطوانية ووحدات UCP/UCF",
+            "أرقام القطع المطلوبة وبدائل المصانع",
+            "توريد حسب الطلب عبر مكتب دبي"
           ]
         }
       ]
@@ -841,7 +843,7 @@ export const TRANSLATIONS = {
         },
         {
           "q": "هل يمكنكم توفير أجهزة تقنية المعلومات أو قطع OEM غير مدرجة؟",
-          "a": "نعم. بالإضافة إلى 118+ منتجاً مدرجاً، يوفّر فريق التوريد في دبي سويتشات PoE+، نقاط وصول Wi-Fi، كابلات الشبكات، كبائن السيرفر، أنظمة UPS، كاميرات IP، وأي رقم قطعة OEM حسب الطلب."
+          "a": "نعم. بالإضافة إلى 122+ منتجاً مدرجاً، يوفّر فريق التوريد في دبي سويتشات PoE+، نقاط وصول Wi-Fi، محركات حث AC (TECO/WEG/VEMAT)، محامل صناعية، كبائن السيرفر، أنظمة UPS، وأي رقم قطعة حسب الطلب."
         },
         {
           "q": "ما هي المناطق التي تشحنون إليها خارج دبي والإمارات؟",
@@ -923,8 +925,8 @@ export const TRANSLATIONS = {
       "whoEyebrow": "من نحن",
       "whoTitle": "معدات أصلية ودعم هندسي إقليمي",
       "whoP1": "تنطلق Plums & Pearls FZE LLC من مقرها في ديرة بدبي كشريك تجاري متخصص في توريد أنظمة أتمتة المباني والقواطع والتحكم الصناعي ومعدات تقنية المعلومات في الإمارات والشرق الأوسط.",
-      "whoP2": "مع التزام صارم بالأصالة ودقة المواصفات، نوفر 118+ خط منتج رئيسي من 84+ شركة تصنيع عالمية رائدة، بالإضافة إلى معدات تقنية المعلومات حسب الطلب، لخدمة المقاولين داخل الإمارات وعملاء التصدير في السعودية وقطر وعُمان والأردن.",
-      "browseCta": "تصفح 118+ منتجاً",
+      "whoP2": "مع التزام صارم بالأصالة ودقة المواصفات، نوفر 122+ خط منتج رئيسي إلى جانب 84+ علامة تصنيع عالمية، بالإضافة إلى المحركات الكهربائية والمحامل ومعدات تقنية المعلومات حسب الطلب، لخدمة المقاولين داخل الإمارات وعملاء التصدير في السعودية وقطر وعُمان والأردن.",
+      "browseCta": "تصفح 122+ منتجاً",
       "brandsCta": "استكشف 84+ علامة OEM",
       "hqLabel": "المقر الرئيسي",
       "hqCity": "ديرة، دبي، الإمارات",
@@ -1018,7 +1020,7 @@ export const TRANSLATIONS = {
     "notFound": {
       "badge": "خطأ 404 · الصفحة غير موجودة",
       "title": "تعذر العثور على الصفحة المطلوبة",
-      "desc": "قد يكون الرابط قديماً أو مكتوباً بشكل غير صحيح. يمكنك تصفح أكثر من 118 منتجاً أو 84 علامة تجارية أو التواصل مع مكتب المبيعات في دبي.",
+      "desc": "قد يكون الرابط قديماً أو مكتوباً بشكل غير صحيح. يمكنك تصفح أكثر من 122 منتجاً أو 84 علامة تجارية أو التواصل مع مكتب المبيعات في دبي.",
       "homeBtn": "العودة للرئيسية",
       "productsBtn": "تصفح المنتجات",
       "brandsBtn": "العلامات التجارية",
@@ -1268,20 +1270,21 @@ export const TRANSLATIONS = {
     },
     "onRequest": {
       "badge": "Produits Disponibles sur Demande",
-      "title": "Besoin de Matériel IT, Réseau ou Référence Spéciale ?",
-      "subtitle": "En plus de nos 118+ références en automatisation, nous sourçons sur demande tout équipement informatique, switch PoE, serveur/onduleur UPS, vidéosurveillance IP et pièces OEM spécifiques.",
+      "title": "Besoin d'IT, Moteurs AC, Roulements ou Référence Spéciale ?",
+      "subtitle": "En plus de nos 122+ références en catalogue, nous sourçons moteurs asynchrones AC (réf. TECO, WEG, VEMAT), roulements industriels, matériel IT, serveurs/UPS, CCTV IP et pièces OEM sur demande.",
       "catLabel": "Catégorie",
-      "partLabel": "Produit IT, Marque ou Référence *",
-      "partPlaceholder": "ex. Switch Cisco PoE 24 ports, baie 42U, onduleur APC...",
+      "partLabel": "Produit, Marque, Moteur ou Référence *",
+      "partPlaceholder": "ex. Switch Cisco PoE, moteur 7.5kW TECO/WEG, roulement 6308...",
       "addBoq": "Ajouter au BOQ",
       "added": "Ajouté",
       "whatsapp": "WhatsApp",
       "emailBtn": "E-mail",
-      "validationError": "Veuillez saisir un produit IT, une marque ou une référence.",
+      "validationError": "Veuillez saisir un produit, moteur, roulement ou une référence.",
       "options": [
         "Matériel IT & Réseau",
         "Serveurs, Baies & Onduleurs UPS",
         "Vidéosurveillance IP & Contrôle d'Accès",
+        "Moteurs AC & Roulements (Réf. TECO, WEG, VEMAT)",
         "Pièce OEM / Automatisme Non Listé",
         "Bordereau BOQ d'Appel d'Offres"
       ],
@@ -1317,13 +1320,13 @@ export const TRANSLATIONS = {
           ]
         },
         {
-          "tag": "SOURCING OEM SPÉCIAL",
-          "title": "Références & Rechanges OEM",
+          "tag": "MOTEURS, ROULEMENTS & OEM",
+          "title": "Moteurs AC, Roulements & Pièces",
           "items": [
-            "Références OEM exactes sur demande",
-            "Modules de rechange ou gammes anciennes",
-            "Bordereaux complets de tableaux et appels d'offres",
-            "Approvisionnement express via Dubaï"
+            "Moteurs asynchrones AC (réf. TECO, WEG, VEMAT)",
+            "Roulements industriels à billes et paliers",
+            "Références exactes & modules de rechange",
+            "Approvisionnement sur devis via Dubaï"
           ]
         }
       ]
@@ -1385,7 +1388,7 @@ export const TRANSLATIONS = {
         },
         {
           "q": "Pouvez-vous sourcer du matériel IT ou des références OEM hors catalogue ?",
-          "a": "Oui. En plus des 118+ articles en catalogue, notre équipe de Dubaï fournit switchs PoE+, bornes Wi-Fi, baies serveurs, onduleurs UPS, vidéosurveillance IP et toute référence OEM spécifique sur demande."
+          "a": "Oui. En plus des 122+ articles en catalogue, notre équipe de Dubaï fournit switchs PoE+, moteurs AC (réf. TECO, WEG, VEMAT), roulements industriels, bornes Wi-Fi, onduleurs UPS, vidéosurveillance IP et toute référence sur demande."
         },
         {
           "q": "Quelles régions livrez-vous hors de Dubaï et des EAU ?",
@@ -1467,8 +1470,8 @@ export const TRANSLATIONS = {
       "whoEyebrow": "Qui Sommes-Nous",
       "whoTitle": "Matériel Authentique & Support Régional",
       "whoP1": "Basée à Deira, Dubaï, Plums and Pearls FZE LLC est un distributeur spécialisé en automatisation du bâtiment, appareillage électrique, contrôle industriel et informatique aux Émirats et en zone MENA.",
-      "whoP2": "Exclusivement axés sur l'authenticité et la précision technique, nous fournissons plus de 118 gammes de matériel de 84+ fabricants mondiaux, ainsi que du matériel IT sur demande, pour les chantiers aux Émirats et à l'export vers l'Arabie Saoudite, le Qatar, Oman et la Jordanie.",
-      "browseCta": "Parcourir 118+ Produits",
+      "whoP2": "Exclusivement axés sur l'authenticité et la précision technique, nous fournissons plus de 122 gammes de matériel et 84+ marques mondiales, ainsi que moteurs AC, roulements et matériel IT sur demande, pour les Émirats, l'Arabie Saoudite, le Qatar, Oman et la Jordanie.",
+      "browseCta": "Parcourir 122+ Produits",
       "brandsCta": "Découvrir 84+ Marques",
       "hqLabel": "Siège Social",
       "hqCity": "Deira, Dubaï, EAU",
@@ -1562,7 +1565,7 @@ export const TRANSLATIONS = {
     "notFound": {
       "badge": "Erreur 404 · Page Introuvable",
       "title": "Cette Page est Introuvable",
-      "desc": "Le lien est peut-être expiré ou incorrect. Parcourez nos 118+ produits d'automatisation, nos 84 marques OEM ou contactez notre bureau de Dubaï.",
+      "desc": "Le lien est peut-être expiré ou incorrect. Parcourez nos 122+ produits d'automatisation, nos 84+ marques ou contactez notre bureau de Dubaï.",
       "homeBtn": "Retour à l'Accueil",
       "productsBtn": "Voir les Produits",
       "brandsBtn": "Marques OEM",
@@ -1812,20 +1815,21 @@ export const TRANSLATIONS = {
     },
     "onRequest": {
       "badge": "Produkte auf Anfrage",
-      "title": "IT-Hardware, Netzwerk oder Sonderartikel benötigt?",
-      "subtitle": "Neben unseren 118+ Automationsartikeln beschaffen wir auf Anfrage jede IT-Hardware, Managed PoE-Switches, Server-Racks, USV-Anlagen, IP-Kameras sowie spezielle OEM-Teilenummern.",
+      "title": "IT-Hardware, Motoren, Lager oder Sonderartikel benötigt?",
+      "subtitle": "Neben unseren 122+ Katalogartikeln beschaffen wir auf Anfrage Drehstrommotoren (TECO-, WEG-, VEMAT-Ref.), Industrielager, IT-Hardware, Server-Racks, USV-Anlagen, IP-Kameras sowie spezielle Teilenummern.",
       "catLabel": "Kategorie",
-      "partLabel": "IT-Produkt, Marke oder Teilenummer *",
-      "partPlaceholder": "z.B. Cisco 24-Port PoE Switch, 42HE Rack, APC USV...",
+      "partLabel": "Produkt, Motorspezifikation oder Teilenummer *",
+      "partPlaceholder": "z.B. Cisco PoE Switch, 7.5kW TECO/WEG Motor, 6308 Lager...",
       "addBoq": "Zur Liste",
       "added": "Hinzugefügt",
       "whatsapp": "WhatsApp",
       "emailBtn": "E-Mail",
-      "validationError": "Bitte geben Sie ein IT-Produkt, eine Marke oder Teilenummer ein.",
+      "validationError": "Bitte geben Sie ein Produkt, Motor-/Lagerdaten oder eine Teilenummer ein.",
       "options": [
         "IT- & Netzwerk-Hardware",
         "Server, Racks & USV-Backup",
         "IP-Video, Intercom & Zutritt",
+        "AC-Drehstrommotoren & Lager (TECO, WEG, VEMAT Ref.)",
         "Nicht gelistete OEM-Ersatzteile",
         "Projekt-Leistungsverzeichnis (BOQ)"
       ],
@@ -1861,13 +1865,13 @@ export const TRANSLATIONS = {
           ]
         },
         {
-          "tag": "OEM-SONDERBESCHAFFUNG",
-          "title": "Ersatzteile & Sonderartikel",
+          "tag": "MOTOREN, LAGER & OEM",
+          "title": "AC-Motoren, Lager & Ersatzteile",
           "items": [
-            "Exakte OEM-Teilenummern & SKUs",
-            "Abgekündigte / Ersatz-Module",
-            "Vollständige Schaltanlagensätze",
-            "Schnelle Beschaffung ab Dubai"
+            "Drehstrom-Asynchronmotoren (TECO, WEG, VEMAT Ref.)",
+            "Kugel-, Rollen- & Stehlagereinheiten (UCP/UCF)",
+            "Exakte Teilenummern & Ersatzmodule",
+            "Schnelle Beschaffung auf Anfrage ab Dubai"
           ]
         }
       ]
@@ -1929,7 +1933,7 @@ export const TRANSLATIONS = {
         },
         {
           "q": "Beschaffen Sie IT-Hardware oder nicht gelistete OEM-Teile?",
-          "a": "Ja. Neben unseren 118+ Automationsartikeln liefert unser Team in Dubai PoE+-Switches, WLAN-Access-Points, Server-Racks, USV-Systeme, IP-Kameras und jede gewünschte OEM-Teilenummer auf Anfrage."
+          "a": "Ja. Neben unseren 122+ Katalogartikeln liefert unser Team in Dubai PoE+-Switches, Drehstrommotoren (TECO, WEG, VEMAT Ref.), Industrielager, Server-Racks, USV-Systeme, IP-Kameras und jede Teilenummer auf Anfrage."
         },
         {
           "q": "In welche Regionen liefern Sie außerhalb von Dubai?",
@@ -2011,8 +2015,8 @@ export const TRANSLATIONS = {
       "whoEyebrow": "Über Uns",
       "whoTitle": "Originalhardware & Regionaler Support",
       "whoP1": "Mit Sitz in Deira, Dubai ist Plums and Pearls FZE LLC Ihr Fachhändler für Gebäudeautomation, Schalttechnik, Industriesteuerung und IT-Hardware in den VAE und MENA.",
-      "whoP2": "Mit Fokus auf Originalqualität liefern wir 118+ Kernprodukte von 84+ führenden Herstellern sowie Enterprise-IT auf Anfrage für Projekte in den Emiraten sowie im Export nach Saudi-Arabien, Katar, Oman und Jordanien.",
-      "browseCta": "118+ Artikel ansehen",
+      "whoP2": "Mit Fokus auf Originalqualität liefern wir 122+ Kernprodukte und 84+ führende Markenlinien sowie Drehstrommotoren, Lager und Enterprise-IT auf Anfrage für Projekte in den Emiraten sowie nach Saudi-Arabien, Katar, Oman und Jordanien.",
+      "browseCta": "122+ Artikel ansehen",
       "brandsCta": "84+ Marken entdecken",
       "hqLabel": "Hauptsitz",
       "hqCity": "Deira, Dubai, VAE",
@@ -2106,7 +2110,7 @@ export const TRANSLATIONS = {
     "notFound": {
       "badge": "Fehler 404 · Seite nicht gefunden",
       "title": "Diese Seite existiert nicht",
-      "desc": "Der Link ist möglicherweise veraltet oder fehlerhaft. Entdecken Sie unsere 118+ Automationsprodukte, 84 OEM-Marken oder kontaktieren Sie unser Team in Dubai.",
+      "desc": "Der Link ist möglicherweise veraltet oder fehlerhaft. Entdecken Sie unsere 122+ Automationsprodukte, 84+ Markenlinien oder kontaktieren Sie unser Team in Dubai.",
       "homeBtn": "Zur Startseite",
       "productsBtn": "Produkte ansehen",
       "brandsBtn": "Markenpartner",
@@ -2356,20 +2360,21 @@ export const TRANSLATIONS = {
     },
     "onRequest": {
       "badge": "Productos Disponibles Bajo Pedido",
-      "title": "¿Necesitas Hardware IT, Redes o Piezas Especiales?",
-      "subtitle": "Además de nuestros 118+ productos listados, suministramos bajo pedido equipos IT, switches PoE, racks y servidores, SAI/UPS, CCTV IP y referencias OEM específicas.",
+      "title": "¿Necesitas IT, Motores AC, Rodamientos o Piezas Especiales?",
+      "subtitle": "Además de nuestros 122+ artículos listados, suministramos bajo pedido motores de inducción AC (ref. TECO, WEG, VEMAT), rodamientos industriales, equipos IT, switches PoE, racks, SAI/UPS y CCTV IP.",
       "catLabel": "Categoría",
-      "partLabel": "Producto IT, Marca o Referencia *",
-      "partPlaceholder": "ej. Switch Cisco PoE 24 puertos, rack 42U, UPS APC...",
+      "partLabel": "Producto, Motor, Rodamiento o Referencia *",
+      "partPlaceholder": "ej. Switch Cisco PoE, motor 7.5kW TECO/WEG, rodamiento 6308...",
       "addBoq": "Añadir al BOQ",
       "added": "Añadido",
       "whatsapp": "WhatsApp",
       "emailBtn": "Correo",
-      "validationError": "Introduce un producto IT, marca o referencia.",
+      "validationError": "Introduce un producto, motor, rodamiento o referencia.",
       "options": [
         "Hardware IT y Redes",
         "Servidores, Racks y SAI/UPS",
         "CCTV IP, Porteros y Acceso",
+        "Motores AC y Rodamientos (Ref. TECO, WEG, VEMAT)",
         "Automatización / Repuesto OEM Especial",
         "Listados BOQ de Licitación"
       ],
@@ -2405,13 +2410,13 @@ export const TRANSLATIONS = {
           ]
         },
         {
-          "tag": "PEDIDO ESPECIAL OEM",
-          "title": "Repuestos y Piezas Fuera de Catálogo",
+          "tag": "MOTORES, RODAMIENTOS Y OEM",
+          "title": "Motores AC, Rodamientos y Piezas",
           "items": [
-            "Referencias exactas y SKUs de fabricante",
-            "Módulos descatalogados o de sustitución",
-            "Suministro completo de cuadros y proyectos",
-            "Importación exprés desde Dubái"
+            "Motores de inducción AC (ref. TECO, WEG, VEMAT)",
+            "Rodamientos de bolas, rodillos y chumaceras",
+            "Referencias exactas y repuestos industriales",
+            "Cotización y suministro rápido desde Dubái"
           ]
         }
       ]
@@ -2473,7 +2478,7 @@ export const TRANSLATIONS = {
         },
         {
           "q": "¿Pueden conseguir hardware IT o repuestos OEM no listados?",
-          "a": "Sí. Además de nuestros 118+ artículos, suministramos switches PoE+, puntos Wi-Fi, racks de servidor, SAI/UPS, CCTV IP y cualquier número de parte OEM bajo pedido desde Dubái."
+          "a": "Sí. Además de nuestros 122+ artículos, suministramos switches PoE+, motores AC (ref. TECO, WEG, VEMAT), rodamientos industriales, puntos Wi-Fi, racks, SAI/UPS, CCTV IP y cualquier referencia bajo pedido desde Dubái."
         },
         {
           "q": "¿A qué países realizan envíos fuera de Dubái y EAU?",
@@ -2555,8 +2560,8 @@ export const TRANSLATIONS = {
       "whoEyebrow": "Quiénes Somos",
       "whoTitle": "Hardware Original y Soporte Técnico Regional",
       "whoP1": "Con sede en Deira, Dubái, Plums and Pearls FZE LLC es un socio especializado en suministro de automatización de edificios, aparamenta, control industrial y hardware IT en EAU y MENA.",
-      "whoP2": "Centrados en autenticidad y precisión técnica, suministramos 118+ líneas de producto de 84+ fabricantes globales, además de equipamiento IT bajo pedido, para contratistas locales y exportación a Arabia Saudita, Catar, Omán y Jordania.",
-      "browseCta": "Ver 118+ Productos",
+      "whoP2": "Centrados en autenticidad y precisión técnica, suministramos 122+ líneas de producto y 84+ marcas globales, además de motores AC, rodamientos y equipos IT bajo pedido, para contratistas en EAU y exportación a Arabia Saudita, Catar, Omán y Jordania.",
+      "browseCta": "Ver 122+ Productos",
       "brandsCta": "Explorar 84+ Marcas",
       "hqLabel": "Sede Central",
       "hqCity": "Deira, Dubái, EAU",
@@ -2650,7 +2655,7 @@ export const TRANSLATIONS = {
     "notFound": {
       "badge": "Error 404 · Página no encontrada",
       "title": "No se Pudo Encontrar Esta Página",
-      "desc": "El enlace puede estar desactualizado o mal escrito. Explora nuestros 118+ productos, 84 marcas OEM o contacta con nuestra oficina en Dubái.",
+      "desc": "El enlace puede estar desactualizado o mal escrito. Explora nuestros 122+ productos, 84+ marcas o contacta con nuestra oficina en Dubái.",
       "homeBtn": "Volver al Inicio",
       "productsBtn": "Ver Productos",
       "brandsBtn": "Marcas OEM",
@@ -2900,20 +2905,21 @@ export const TRANSLATIONS = {
     },
     "onRequest": {
       "badge": "मांग पर उपलब्ध उत्पाद",
-      "title": "क्या आपको IT, नेटवर्किंग या विशेष हार्डवेयर चाहिए?",
-      "subtitle": "हमारे 118+ लिस्टेड ऑटोमेशन आइटम्स के अलावा, हम मांग पर कोई भी IT हार्डवेयर, PoE स्विच, सर्वर रैक, UPS, IP CCTV और विशेष OEM पार्ट नंबर उपलब्ध कराते हैं।",
+      "title": "क्या आपको IT, मोटर्स, बेयरिंग्स या विशेष हार्डवेयर चाहिए?",
+      "subtitle": "हमारे 122+ लिस्टेड आइटम्स के अलावा, हम मांग पर AC इंडक्शन मोटर्स (TECO, WEG, VEMAT रेफ.), इंडस्ट्रियल बेयरिंग्स, IT हार्डवेयर, PoE स्विच, सर्वर रैक, UPS, IP CCTV और विशेष पार्ट नंबर उपलब्ध कराते हैं।",
       "catLabel": "अनुरोध श्रेणी",
-      "partLabel": "IT उत्पाद, ब्रांड या पार्ट नंबर *",
-      "partPlaceholder": "उदा. Cisco PoE स्विच, 42U रैक, APC UPS...",
+      "partLabel": "उत्पाद, मोटर स्पेसिफिकेशन, बेयरिंग कोड या पार्ट नंबर *",
+      "partPlaceholder": "उदा. Cisco PoE स्विच, 7.5kW TECO/WEG मोटर, 6308 बेयरिंग...",
       "addBoq": "BOQ में जोड़ें",
       "added": "जुड़ा",
       "whatsapp": "व्हाट्सएप",
       "emailBtn": "ईमेल",
-      "validationError": "कृपया कोई IT उत्पाद, ब्रांड या विवरण दर्ज करें।",
+      "validationError": "कृपया कोई उत्पाद, मोटर/बेयरिंग विवरण या पार्ट नंबर दर्ज करें।",
       "options": [
         "IT और नेटवर्किंग हार्डवेयर",
         "सर्वर, रैक और UPS बैकअप",
         "IP CCTV, इंटरकॉम और एक्सेस कंट्रोल",
+        "AC इंडक्शन मोटर्स और बेयरिंग्स (TECO, WEG, VEMAT रेफ.)",
         "गैर-सूचीबद्ध ऑटोमेशन / OEM स्पेयर",
         "प्रोजेक्ट टेंडर BOQ"
       ],
@@ -2949,13 +2955,13 @@ export const TRANSLATIONS = {
           ]
         },
         {
-          "tag": "स्पेशल-ऑर्डर OEM",
-          "title": "विशेष हार्डवेयर और स्पेयर पार्ट्स",
+          "tag": "मोटर्स, बेयरिंग्स और OEM",
+          "title": "AC मोटर्स, बेयरिंग्स और स्पेयर",
           "items": [
-            "सटीक OEM पार्ट नंबर और SKU",
-            "पुराने या रिप्लेसमेंट प्लांट मॉड्यूल",
-            "कस्टम पैनल और टेंडर शेड्यूल",
-            "दुबई से तेज़ एयर-फ्रेट सोर्सिंग"
+            "थ्री-फेज़ AC इंडक्शन मोटर्स (TECO, WEG, VEMAT रेफ.)",
+            "बॉल, रोलर और पिलो ब्लॉक बेयरिंग यूनिट्स",
+            "सटीक पार्ट नंबर और रिप्लेसमेंट स्पेयर",
+            "दुबई सोर्सिंग डेस्क द्वारा RFQ कोटेशन"
           ]
         }
       ]
@@ -3017,7 +3023,7 @@ export const TRANSLATIONS = {
         },
         {
           "q": "क्या आप मांग पर IT हार्डवेयर या गैर-सूचीबद्ध OEM पार्ट्स उपलब्ध कराते हैं?",
-          "a": "हाँ। हमारे 118+ लिस्टेड उत्पादों के साथ, हमारी दुबई टीम मांग पर PoE+ स्विच, Wi-Fi एक्सेस पॉइंट, सर्वर रैक, UPS, IP CCTV और कोई भी कस्टम OEM पार्ट नंबर उपलब्ध कराती है।"
+          "a": "हाँ। हमारे 122+ लिस्टेड उत्पादों के साथ, हमारी दुबई टीम मांग पर PoE+ स्विच, AC इंडक्शन मोटर्स (TECO, WEG, VEMAT रेफ.), इंडस्ट्रियल बेयरिंग्स, Wi-Fi एक्सेस पॉइंट, सर्वर रैक, UPS और कोई भी कस्टम पार्ट नंबर उपलब्ध कराती है।"
         },
         {
           "q": "दुबई और यूएई के बाहर आप किन क्षेत्रों में डिलीवरी करते हैं?",
@@ -3099,8 +3105,8 @@ export const TRANSLATIONS = {
       "whoEyebrow": "हम कौन हैं",
       "whoTitle": "असली हार्डवेयर और क्षेत्रीय इंजीनियरिंग सपोर्ट",
       "whoP1": "देरा, दुबई में मुख्यालय के साथ, Plums and Pearls FZE LLC यूएई और MENA में बिल्डिंग ऑटोमेशन, स्विचगियर, इंडस्ट्रियल कंट्रोल और IT हार्डवेयर प्रदान करने वाला एक प्रमुख ट्रेड पार्टनर है।",
-      "whoP2": "असली गुणवत्ता और सटीक स्पेसिफिकेशन पर केंद्रित, हम 84+ विश्व प्रसिद्ध निर्माताओं के 118+ उत्पाद, तथा मांग पर IT हार्डवेयर, यूएई कॉन्ट्रैक्टर्स और सऊदी अरब, कतर, ओमान व जॉर्डन के एक्सपोर्ट ग्राहकों को सप्लाई करते हैं।",
-      "browseCta": "118+ उत्पाद देखें",
+      "whoP2": "असली गुणवत्ता और सटीक स्पेसिफिकेशन पर केंद्रित, हम 84+ विश्व प्रसिद्ध निर्माताओं के 122+ कोर उत्पाद, तथा मांग पर AC मोटर्स, बेयरिंग्स व IT हार्डवेयर यूएई कॉन्ट्रैक्टर्स और सऊदी अरब, कतर, ओमान व जॉर्डन के एक्सपोर्ट ग्राहकों को सप्लाई करते हैं।",
+      "browseCta": "122+ उत्पाद देखें",
       "brandsCta": "84+ OEM ब्रांड्स देखें",
       "hqLabel": "मुख्यालय",
       "hqCity": "देरा, दुबई, यूएई",
@@ -3194,7 +3200,7 @@ export const TRANSLATIONS = {
     "notFound": {
       "badge": "त्रुटि 404 · पेज नहीं मिला",
       "title": "यह पेज उपलब्ध नहीं है",
-      "desc": "यह लिंक पुराना या गलत हो सकता है। हमारे 118+ ऑटोमेशन उत्पाद, 84 OEM ब्रांड देखें या दुबई सेल्स डेस्क से संपर्क करें।",
+      "desc": "यह लिंक पुराना या गलत हो सकता है। हमारे 122+ ऑटोमेशन उत्पाद, 84+ ब्रांड देखें या दुबई सेल्स डेस्क से संपर्क करें।",
       "homeBtn": "होम पर जाएं",
       "productsBtn": "उत्पाद देखें",
       "brandsBtn": "ब्रांड पार्टनर",

@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Can you source IT hardware, networking switches, or unlisted OEM parts?",
-    a: "Yes. Beyond our 118+ listed automation & switchgear SKUs, our Dubai sourcing desk supplies enterprise PoE+ switches, Wi-Fi access points, Cat6A/fiber cabling, server racks, UPS systems, IP CCTV/access control, and any custom OEM part numbers on request.",
+    a: "Yes. Beyond our 122+ listed automation & switchgear lines, our Dubai sourcing desk supplies enterprise PoE+ switches, Wi-Fi access points, AC induction motors (TECO, WEG, VEMAT ref.), industrial bearings, server racks, UPS systems, IP CCTV, and custom OEM part numbers on request.",
   },
   {
     q: "Which regions do you deliver to outside Dubai and the UAE?",
@@ -448,7 +448,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. PRODUCT CATALOG (118+ SKUs) */}
+      {/* 4. PRODUCT CATALOG (122+ SKUs) */}
       <section id="products" className="border-t border-stone-200/80 bg-white py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7">

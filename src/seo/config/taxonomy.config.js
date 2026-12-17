@@ -382,6 +382,40 @@ export const CATEGORY_TAXONOMY = [
     guidance: [],
     faqs: [],
   },
+  {
+    slug: "ac-motors-and-bearings",
+    strictKeywordMatch: true,
+    name: "AC Induction Motors & Industrial Bearings",
+    arName: "محركات الحث المتردد والمحامل الصناعية",
+    dbCategories: ["Motion"],
+    matchKeywords: ["induction motor", "tefc", "bearing", "pillow block", "squirrel-cage", "teco", "weg", "vemat"],
+    protocols: ["IE2 / IE3 / IE4", "B3 / B5 / B14", "UCP / UCF Housings", "50/60 Hz"],
+    image: "/prd/generic_ac_induction_motor.jpg",
+    title: "AC Induction Motors & Bearings Sourcing UAE | Plums & Pearls",
+    arTitle: "توريد محركات الحث المتردد والمحامل في دبي | Plums & Pearls",
+    description:
+      "Source three-phase AC induction motors (TECO, WEG, VEMAT specs on RFQ) and industrial ball, roller, and pillow block bearings via our Dubai sourcing desk.",
+    arDescription:
+      "توريد محركات الحث الكهربائي ثلاثية الطور والمحامل الصناعية ووحدات التثبيت حسب الطلب من مكتبنا في دبي لقطاعات التكييف والمصانع في الإمارات والخليج.",
+    overview:
+      "Plums and Pearls sources unbranded multi-OEM three-phase AC induction motors and rotary bearings on project RFQ. Share motor kW rating, pole count, frame size, mounting (B3/B5/B14), or bearing ISO code for consolidated quotation.",
+    arOverview:
+      "نوفر محركات الحث المتردد الصناعية والمحامل الكروية والأسطوانية ووحدات الكراسي حسب مواصفات المشروع أو رقم القطعة عبر مكتب التوريد في دبي.",
+    guidance: [
+      "Include nameplate kW rating, RPM / poles (2P, 4P, 6P), voltage/frequency (380-415V 50Hz), IEC/NEMA frame size, and mounting code (B3 foot, B5 flange).",
+      "For replacement bearings, specify exact suffix codes for seals (2RS/ZZ), internal radial clearance (C3/CN), and housing series (UCP/UCF).",
+    ],
+    faqs: [
+      {
+        q: "Are you an authorized distributor for TECO, WEG, or VEMAT motors?",
+        a: "No. Plums and Pearls is not an authorized OEM distributor; we operate as an independent B2B sourcing desk quoting required motor specs or part references on project RFQ.",
+      },
+      {
+        q: "Can we bundle AC motors, VFDs, switchgear, and bearings on one BOQ?",
+        a: "Yes. Share your combined mechanical and electrical hardware list to receive one commercial quotation from our Deira, Dubai trade desk.",
+      },
+    ],
+  },
 ];
 
 export function getCategoryBySlug(slug) {

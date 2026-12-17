@@ -5,13 +5,13 @@
 Plums and Pearls FZE LLC operates as a B2B Engineering Hardware Distributor and Procurement Desk (BOQ / RFQ supply) from Eternity Hub, Business Centre, Deira, Dubai, United Arab Emirates (Tel / WhatsApp: +971 55 865 2898 / +971 55 566 0189; Email: sales@plumsnpearls.com).
 
 ## Core Directory Links
-- [Home & Capabilities](https://plumsnpearls.com/): Overview, interactive sector architecture (Residential, Commercial, Industrial), 118+ hardware lines, 28+ OEM manufacturers, Products on Request, and RFQ composer.
+- [Home & Capabilities](https://plumsnpearls.com/): Overview, interactive sector architecture (Residential, Commercial, Industrial), 122+ hardware lines, 84+ OEM brand lines, AC induction motors & bearings on request, and RFQ composer.
 - [MCP Server Card](https://plumsnpearls.com/.well-known/mcp/server-card.json)
 - [About Us](https://plumsnpearls.com/about): Company background, Vision, Mission, procurement scope, and GCC coverage.
 - [OEM Brand Partners](https://plumsnpearls.com/brands): Global OEM brands across KNX, switchgear, sensors, power supplies, and industrial PLCs.
-- [Product Catalog](https://plumsnpearls.com/products): Searchable catalog of 118+ automation, KNX, lighting, switchgear, and electrical hardware lines.
+- [Product Catalog](https://plumsnpearls.com/products): Searchable catalog of 122+ automation, KNX, lighting, switchgear, AC motors, bearings, and electrical hardware lines.
 - [Component Categories](https://plumsnpearls.com/categories): Dedicated category landing pages by protocol and hardware family.
-- [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing): Enterprise PoE+ switches, Wi-Fi, cabling, servers, UPS, CCTV, and unlisted or legacy industrial OEM sourcing.
+- [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing): Enterprise PoE+ switches, Wi-Fi, cabling, servers, UPS, CCTV, AC induction motors (TECO/WEG/VEMAT spec refs), industrial bearings, and unlisted component sourcing.
 - [Technical Knowledge Center](https://plumsnpearls.com/knowledge): Factual engineering guides on KNX, BACnet vs Modbus, DALI-2, GRMS, PLC sizing, and BOQ preparation.
 - [Contact & RFQ](https://plumsnpearls.com/contact): Direct trade desk, WhatsApp/Email RFQ composer, and Deira Dubai office map.
 - [Terms of Service](https://plumsnpearls.com/terms): Commercial RFQ quotation terms, manufacturer specification policy, and BOQ confidentiality.

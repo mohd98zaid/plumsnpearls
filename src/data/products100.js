@@ -401,12 +401,17 @@ const EXTENDED_ITEMS = [
   ["KAISER Halox-O Concrete Casting Box", "Enclosures", "KAISER", "In-Situ Concrete · IP30", "s116_kaiser_halox_box.jpg", "Modular ceiling and wall casting housing designed for poured concrete slab lighting and sensors."],
   ["Hager Volta VU36NC 36-Module Flush DB", "Enclosures", "Hager", "3-Row · 36M · Steel Door", "s117_hager_volta_db.jpg", "Flush-mounted 36-module DIN distribution enclosure with slotted steel door for KNX & MCB rails."],
   ["Hager Orion+ FL214A IP65 Steel Cabinet", "Enclosures", "Hager", "IP65 · IK10 · 600x400x200", "s118_hager_orion_cabinet.jpg", "Dust-tight and water-jet-proof powder-coated steel industrial control cabinet with mounting plate."],
+  ["Three-Phase AC Induction Motors (IEC / NEMA)", "Motion", "On Request · TECO · WEG · VEMAT Ref.", "IE2 / IE3 / IE4 · 50/60 Hz · IP55 · B3 / B5", "generic_ac_induction_motor.jpg", "Unbranded sourcing category for cast-iron and aluminum three-phase squirrel-cage AC induction motors referenced to TECO, WEG, VEMAT, or equivalent project specs on RFQ."],
+  ["TEFC & Flange-Mount Electric Motors", "Motion", "On Request · TECO · WEG · VEMAT Ref.", "0.37-315 kW · B3 / B5 / B14 · 400V / 690V", "generic_tefc_flange_motor.jpg", "Totally enclosed fan-cooled (TEFC) industrial AC electric motors for pumps, HVAC fans, compressors, and conveyors, quoted by frame size and kW rating on request."],
+  ["Industrial Ball & Roller Bearings", "Motion", "On Request · Standard Bearing Codes", "Deep Groove · Spherical · Tapered · Cylindrical", "generic_industrial_bearings.jpg", "Precision radial ball bearings, tapered roller bearings, and spherical roller bearings for electric motors, gearboxes, and plant machinery, sourced to bearing code on RFQ."],
+  ["Pillow Block & Flanged Bearing Units", "Motion", "On Request · Standard Bearing Housings", "UCP · UCF · UCFL · Cast-Iron Housing", "generic_pillow_block_bearings.jpg", "Mounted cast-iron pillow block, square-flange, and two-bolt bearing housing units for industrial shafts, conveyors, and HVAC air-handling equipment on request."],
 ];
 
 const GENERATED_ITEMS = EXTENDED_ITEMS.map((item, idx) => {
   const [name, category, brand, protocols, image_path, description] = item;
   const num = idx + 21;
   const catCode = category.slice(0, 3).toUpperCase();
+  const isOnRequest = brand.includes("On Request");
   return {
     static_id: `s${num}`,
     code: `PNP-${catCode}-${String(num).padStart(3, "0")}`,
@@ -417,7 +422,7 @@ const GENERATED_ITEMS = EXTENDED_ITEMS.map((item, idx) => {
     description,
     image_path,
     specs: [
-      `Genuine ${brand} OEM specification`,
+      isOnRequest ? "Multi-OEM sourcing category (quoted on request; non-distributor supply)" : `Genuine ${brand} OEM specification`,
       `Protocols: ${protocols}`,
       "UAE & MENA technical support & BOQ pricing",
     ],
