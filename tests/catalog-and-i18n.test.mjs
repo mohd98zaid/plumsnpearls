@@ -261,5 +261,13 @@ test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link
   assert.ok(metaDescMatch, "index.html missing meta description");
   const decodedDesc = metaDescMatch[1].replace(/&amp;/g, "&");
   assert.ok(decodedDesc.length >= 120 && decodedDesc.length <= 160, `Meta description length ${decodedDesc.length} outside 120-160`);
+
+  const manifest = JSON.parse(fs.readFileSync("public/catalog.manifest.json", "utf8"));
+  const indexableBrands = manifest.brands.filter((b) => b.indexable);
+  const nonIndexableBrands = manifest.brands.filter((b) => !b.indexable);
+  assert.ok(indexableBrands.length > 0 && nonIndexableBrands.length > 0, "Brand indexability gate should separate SKU-backed and zero-SKU brands");
+  assert.ok(manifest.brands.every((b) => typeof b.ar_specialty === "string" && b.ar_specialty.length > 0));
+  const brandPageSrc = fs.readFileSync("src/pages/BrandDetailPage.jsx", "utf8");
+  assert.match(brandPageSrc, /noindex=\{matchedProducts\.length === 0\}/);
 });
 

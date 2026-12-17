@@ -3,6 +3,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { STATIC_BRANDS, STATIC_PRODUCTS } from "../src/catalog.js";
+import { BRAND_SPECIALTIES } from "../src/data/brandTranslations.js";
+import { PRODUCT_TRANSLATIONS } from "../src/data/productTranslations.js";
 import { SITE_CONFIG } from "../src/seo/config/site.config.js";
 import { SEO_LANGUAGES } from "../src/seo/config/languages.config.js";
 import { CATEGORY_TAXONOMY, matchProductsToTaxonomy } from "../src/seo/config/taxonomy.config.js";
@@ -82,6 +84,7 @@ const catalogManifest = {
     slug: p.slug,
     code: p.code,
     name: p.name,
+    ar_name: PRODUCT_TRANSLATIONS[p.static_id]?.ar?.name || null,
     category: p.category,
     product_type: p.product_type,
     manufacturer_name: p.manufacturer_name,
@@ -89,6 +92,7 @@ const catalogManifest = {
     brandRefs: p.brandRefs,
     protocols: p.protocols,
     description: p.description,
+    ar_description: PRODUCT_TRANSLATIONS[p.static_id]?.ar?.description || null,
     image_path: p.image_path,
     specs: p.specs,
     applications: p.applications,
@@ -105,19 +109,28 @@ const catalogManifest = {
       specs: p.specs,
     }),
   })),
-  brands: STATIC_BRANDS.map((b) => ({
-    id: b.id,
-    slug: b.slug,
-    name: b.name,
-    logo_path: b.logo_path,
-    domain: b.domain,
-    origin: b.origin,
-    specialty: b.specialty,
-    relationship_type: b.relationship_type || "supplier",
-    indexable: true,
-    updated_at: brandsUpdatedAt,
-    content_hash: sha256({ name: b.name, domain: b.domain, origin: b.origin, specialty: b.specialty }),
-  })),
+  brands: STATIC_BRANDS.map((b) => {
+    const matchedCount = STATIC_PRODUCTS.filter(
+      (p) =>
+        (p.brandRefs || "").toLowerCase().includes(b.name.toLowerCase()) ||
+        (p.name || "").toLowerCase().includes(b.name.toLowerCase())
+    ).length;
+    return {
+      id: b.id,
+      slug: b.slug,
+      name: b.name,
+      logo_path: b.logo_path,
+      domain: b.domain,
+      origin: b.origin,
+      specialty: b.specialty,
+      ar_specialty: BRAND_SPECIALTIES[String(b.slug || "").toLowerCase()]?.ar || null,
+      relationship_type: b.relationship_type || "supplier",
+      matched_products_count: matchedCount,
+      indexable: matchedCount > 0,
+      updated_at: brandsUpdatedAt,
+      content_hash: sha256({ name: b.name, domain: b.domain, origin: b.origin, specialty: b.specialty }),
+    };
+  }),
 };
 
 const seoConfigManifest = {

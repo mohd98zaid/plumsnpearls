@@ -308,7 +308,35 @@ class SeoService
                 'isPartOf'  => ['@id' => self::SITE_URL . '/#website'],
                 'about'     => ['@id' => self::SITE_URL . '/#organization'],
             ];
-            $meta['bodyHtml'] = '<p>Eternity Hub, Business Centre, Deira, Dubai, UAE. Wholesale hardware procurement across UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p>';
+            $meta['bodyHtml'] = $lang === 'ar'
+                ? '<section><p>تعمل شركة <strong>بلومز آند بيرلز ش.م.ح</strong> انطلاقاً من ديرة، دبي في دولة الإمارات العربية المتحدة كموزع ومكتب مشتريات هندسي لقطاع الأعمال، حيث نوفر أكثر من '
+                    . $pCount . ' صنفاً من معدات أتمتة المباني KNX، وحدات التحكم الصناعية PLC، القواطع الكهربائية المعيارية، أجهزة الاستشعار، ومصادر الطاقة عبر أكثر من '
+                    . $bCount . ' علامة تجارية عالمية، بالإضافة إلى خدمة توريد أجهزة تقنية المعلومات والمعدات حسب الطلب.</p></section>'
+                    . '<section><h2>نطاق التوريد والقطاعات المخدومة</h2>'
+                    . '<p>نخدم المقاولين ومجمعي اللوحات الكهربائية ومتكاملي الأنظمة والفنادق والمشاريع التجارية والصناعية في دبي وأبوظبي والشارقة والمملكة العربية السعودية وقطر وعُمان والبحرين والكويت والأردن.</p>'
+                    . '<ul>'
+                    . '<li><strong>المباني الذكية والفنادق:</strong> مفاتيح KNX الزجاجية والمعدنية، أنظمة GRMS للغرف الفندقية، وبوابات DALI-2 و BACnet و Modbus.</li>'
+                    . '<li><strong>الأتمتة الصناعية والقواطع:</strong> وحدات Siemens و ABB و WAGO و Beckhoff و Omron، وقواطع MCB/RCBO وحماية الجهد ومغذيات DIN.</li>'
+                    . '<li><strong>تقنية المعلومات حسب الطلب:</strong> محولات الشبكات PoE+، نقاط Wi-Fi، الخوادم، الكابلات الضوئية، أنظمة UPS، وكاميرات المراقبة IP.</li>'
+                    . '</ul></section>'
+                    . '<section><h2>روابط سريعة لطلبات التسعير</h2><ul>'
+                    . '<li><a href="/ar/products">استعراض كتالوج المنتجات</a></li>'
+                    . '<li><a href="/ar/brands">دليل العلامات التجارية العالمية</a></li>'
+                    . '<li><a href="/ar/sourcing">توريد تقنية المعلومات والمعدات حسب الطلب</a></li>'
+                    . '<li><a href="/ar/contact">التواصل وإرسال جدول الكميات BOQ / RFQ</a></li>'
+                    . '</ul></section>'
+                : '<section><p><strong>Plums and Pearls FZE LLC</strong> operates from Eternity Hub, Business Centre, Deira, Dubai, UAE as a B2B engineering hardware distributor and commercial procurement desk. We supply '
+                    . $pCount . '+ KNX building automation, industrial PLC, modular switchgear, presence detection, and DIN-rail power supply lines across '
+                    . $bCount . '+ global OEM brands, backed by dedicated on-request sourcing for enterprise IT infrastructure and legacy OEM part numbers.</p></section>'
+                    . '<section><h2>Core Procurement Capabilities</h2><ul>'
+                    . '<li><strong>Residential &amp; Luxury Villas:</strong> KNX glass and metal switches, capacitive room controllers, blind actuators, weather stations, and DALI-2 dimming control.</li>'
+                    . '<li><strong>Commercial Towers &amp; Hospitality:</strong> GRMS keypads and keycard holders, corridor occupancy sensors, IP Secure routers, BACnet/Modbus gateways, and HVAC actuators.</li>'
+                    . '<li><strong>Industrial Control &amp; Protection:</strong> DIN-rail PLCs, remote I/O, managed industrial Ethernet, MCB/RCBO switchgear, surge arresters, relays, and energy meters.</li>'
+                    . '<li><strong>Enterprise IT on Request:</strong> PoE+ switching, Wi-Fi 6E/7 access points, firewalls, rack servers, UPS backup systems, IP CCTV, and access control hardware.</li>'
+                    . '</ul></section>'
+                    . '<section><h2>UAE &amp; Regional Distribution</h2>'
+                    . '<p>Direct procurement and export coordination from Dubai covering Dubai, Abu Dhabi, Sharjah, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p>'
+                    . '<ul><li><a href="/products">Explore Product Catalog (' . $pCount . '+ Lines)</a></li><li><a href="/brands">View ' . $bCount . '+ OEM Manufacturers</a></li><li><a href="/sourcing">Products on Request &amp; IT Sourcing</a></li><li><a href="/contact">Submit BOQ / Request Commercial Quote</a></li></ul></section>';
         }
         // 3. Brands directory
         elseif ($basePath === '/brands') {
@@ -346,7 +374,10 @@ class SeoService
                 return stripos((string)($p['brandRefs'] ?? ''), (string)$brand['name']) !== false
                     || stripos((string)($p['name'] ?? ''), (string)$brand['name']) !== false;
             }));
-            $meta['bodyHtml'] = self::renderBrandDetailSection($brand, $matchedProducts, $prefix);
+            $hasProducts = !empty($matchedProducts);
+            $meta['robots'] = $hasProducts ? self::INDEX_ROBOTS : self::NOINDEX_ROBOTS;
+            $meta['bilingual'] = $hasProducts;
+            $meta['bodyHtml'] = self::renderBrandDetailSection($brand, $matchedProducts, $categories, $prefix, $lang);
             $meta['graph'][] = [
                 '@type'    => 'CollectionPage',
                 '@id'      => self::SITE_URL . $meta['routePath'] . '#webpage',
@@ -362,7 +393,7 @@ class SeoService
             $meta['title'] = $lang === 'ar' ? 'فئات معدات الأتمتة والكهرباء | بلومز آند بيرلز دبي' : 'Automation, Switchgear & PLC Component Categories | Plums & Pearls Dubai';
             $meta['description'] = 'Explore organized product categories including KNX automation, industrial PLCs, modular switchgear, DALI-2 lighting, presence sensors, and DIN-rail power supplies.';
             $meta['h1'] = $lang === 'ar' ? 'فئات المعدات والأنظمة الهندسية' : 'Component Categories & Engineering Families';
-            $meta['bodyHtml'] = self::renderCategoryIndexSection($categories, $prefix);
+            $meta['bodyHtml'] = self::renderCategoryIndexSection($categories, $prefix, $lang);
         }
         elseif (preg_match('#^/categories/([a-z0-9-]+)$#i', $basePath, $m)) {
             $cat = null;
@@ -443,7 +474,7 @@ class SeoService
                 : (string)($product['description'] ?: ($product['name'] . ' (' . ($product['category'] ?? '') . ') supplied in Dubai, UAE & GCC.'));
             $meta['h1'] = $product['name'];
             $meta['graph'][] = self::productSchemaNode($product, self::SITE_URL . $meta['routePath'], $meta['image']);
-            $meta['bodyHtml'] = self::renderProductDetailSection($product, $products, $prefix);
+            $meta['bodyHtml'] = self::renderProductDetailSection($product, $products, $categories, $brands, $prefix, $lang);
         }
         // 8. Industries, Solutions, Sourcing pillars
         elseif (preg_match('#^/(industries|solutions|sourcing)(?:/([a-z0-9-]+))?$#i', $basePath, $m)) {
@@ -454,12 +485,23 @@ class SeoService
             $item = null;
             if ($slug === '' && $pillarType !== 'sourcing') {
                 // Index overview for /industries or /solutions
-                $breadcrumbs[] = ['name' => ucfirst($pillarGroup), 'path' => $prefix . '/' . $pillarGroup];
-                $meta['title'] = ucfirst($pillarGroup) . ' Component Supply Dubai & UAE | Plums & Pearls';
+                $breadcrumbs[] = ['name' => $lang === 'ar' ? ($pillarGroup === 'industries' ? 'القطاعات' : 'الحلول') : ucfirst($pillarGroup), 'path' => $prefix . '/' . $pillarGroup];
+                $meta['title'] = $lang === 'ar'
+                    ? (($pillarGroup === 'industries' ? 'القطاعات الهندسية' : 'الحلول التقنية') . ' | بلومز آند بيرلز دبي')
+                    : (ucfirst($pillarGroup) . ' Component Supply Dubai & UAE | Plums & Pearls');
                 $meta['description'] = 'Explore verified hardware categories supplied by Plums and Pearls FZE LLC across UAE & GCC.';
-                $meta['h1'] = ucfirst($pillarGroup) . ' Hardware & Component Supply';
-                $links = implode('', array_map(fn($x) => '<li><a href="' . self::esc($prefix . '/' . $pillarGroup . '/' . $x['slug']) . '">' . self::esc($x['name']) . '</a></li>', $pool));
-                $meta['bodyHtml'] = '<ul>' . $links . '</ul>';
+                $meta['h1'] = $lang === 'ar'
+                    ? ($pillarGroup === 'industries' ? 'قطاعات توريد الأتمتة والمعدات الكهربائية' : 'حلول الأتمتة الصناعية والمباني الذكية')
+                    : (ucfirst($pillarGroup) . ' Hardware & Component Supply');
+                $links = implode('', array_map(function ($x) use ($prefix, $pillarGroup, $lang) {
+                    $nm = $lang === 'ar' ? ($x['arName'] ?? $x['name']) : $x['name'];
+                    $sm = $lang === 'ar' ? ($x['arSummary'] ?? $x['summary']) : $x['summary'];
+                    return '<li><a href="' . self::esc($prefix . '/' . $pillarGroup . '/' . $x['slug']) . '"><strong>' . self::esc($nm) . '</strong></a>: ' . self::esc((string)$sm) . '</li>';
+                }, $pool));
+                $intro = $lang === 'ar'
+                    ? '<p>توريد مباشر للمكونات الأصلية من دبي لدعم المشاريع السكنية والفندقية والتجارية والصناعية في الإمارات والخليج.</p>'
+                    : '<p>Plums and Pearls FZE LLC coordinates component-level BOQ and RFQ procurement from Deira, Dubai across residential villas, hospitality GRMS, commercial BMS towers, industrial plants, and enterprise IT infrastructure.</p>';
+                $meta['bodyHtml'] = $intro . '<ul>' . $links . '</ul>';
             } else {
                 foreach ($pool as $candidate) {
                     if (($candidate['slug'] ?? '') === $slug) { $item = $candidate; break; }
@@ -536,7 +578,29 @@ class SeoService
                 'isPartOf'   => ['@id' => self::SITE_URL . '/#website'],
                 'mainEntity' => ['@id' => self::SITE_URL . '/#organization'],
             ];
-            $meta['bodyHtml'] = '<p>Eternity Hub, Business Centre, Deira, Dubai, UAE. Phone / WhatsApp: +971 55 865 2898 · Email: sales@plumsnpearls.com</p>';
+            $meta['bodyHtml'] = $lang === 'ar'
+                ? '<section><h2>مكتب المبيعات وطلبات التسعير في دبي</h2>'
+                    . '<p>تواصلوا مباشرة مع فريق المشتريات والمبيعات الهندسية في مركز أعمال Eternity Hub، ديرة، دبي لتسعير جداول الكميات (BOQ) وأرقام القطع الأصلية وتوريد معدات تقنية المعلومات.</p>'
+                    . '<ul>'
+                    . '<li><strong>العنوان:</strong> مركز أعمال Eternity Hub، ديرة، دبي، الإمارات العربية المتحدة</li>'
+                    . '<li><strong>الهاتف والواتساب المباشر:</strong> <a href="tel:+971558652898">+971 55 865 2898</a> / <a href="tel:+971555660189">+971 55 566 0189</a></li>'
+                    . '<li><strong>البريد الإلكتروني:</strong> <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></li>'
+                    . '<li><strong>ساعات العمل:</strong> الاثنين إلى الجمعة 09:00 - 18:00 · السبت 09:30 - 14:00 (توقيت الإمارات)</li>'
+                    . '</ul></section>'
+                    . '<section><h2>خطوات إرسال طلب تسعير سريع</h2>'
+                    . '<p>للحصول على عرض سعر أسرع، يُرجى إرسال أرقام القطع أو وصف المعدات والكميات المطلوبة وموقع التسليم في الإمارات أو السعودية أو قطر أو عُمان أو البحرين أو الكويت أو الأردن.</p>'
+                    . '<ul><li><a href="/ar/products">استعراض الكتالوج وإضافة الأصناف لقائمة BOQ</a></li><li><a href="/ar/sourcing">طلب معدات تقنية معلومات أو قطع نادرة</a></li></ul></section>'
+                : '<section><h2>Dubai Procurement &amp; Trade Desk Details</h2>'
+                    . '<p>Reach our Deira, Dubai engineering sales team directly for commercial BOQ quotations, OEM component sourcing, KNX/PLC technical scoping, and IT equipment procurement.</p>'
+                    . '<ul>'
+                    . '<li><strong>Headquarters:</strong> Eternity Hub, Business Centre, Deira, Dubai, United Arab Emirates</li>'
+                    . '<li><strong>Phone / Direct Line:</strong> <a href="tel:+971558652898">+971 55 865 2898</a> / <a href="tel:+971555660189">+971 55 566 0189</a></li>'
+                    . '<li><strong>WhatsApp Trade Desk:</strong> <a href="https://wa.me/971558652898">+971 55 865 2898</a></li>'
+                    . '<li><strong>Email / BOQ Submissions:</strong> <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></li>'
+                    . '<li><strong>Operating Hours (GST):</strong> Monday to Friday 09:00 - 18:00, Saturday 09:30 - 14:00</li>'
+                    . '</ul></section>'
+                    . '<section><h2>How to Submit a Fast Commercial RFQ</h2>'
+                    . '<p>Share OEM part numbers, system quantities, preferred brands, and project delivery country across the UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, or Jordan. You can build an interactive shortlist via our BOQ Drawer or request unlisted IT hardware through <a href="/sourcing">Products on Request</a>.</p></section>';
         }
         // 10b. Terms of Service
         elseif ($basePath === '/terms') {
@@ -556,8 +620,18 @@ class SeoService
                 'isPartOf'   => ['@id' => self::SITE_URL . '/#website'],
                 'about'      => ['@id' => self::SITE_URL . '/#organization'],
             ];
-            $meta['bodyHtml'] = '<p>Plums and Pearls FZE LLC supplies engineering hardware on formal written commercial quotations (RFQ / BOQ) from Deira, Dubai across UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p>'
-                . '<p>Customer BOQ files and inquiry details submitted via email, WhatsApp, or website forms are kept confidential and used strictly for quotation and technical verification.</p>';
+            $meta['bodyHtml'] = $lang === 'ar'
+                ? '<section><p>تنظم هذه الشروط استفسارات الأسعار ومراجعة جداول الكميات (BOQ) وتوريد معدات الأتمتة والكهرباء وتقنية المعلومات بالجملة عبر شركة بلومز آند بيرلز ش.م.ح في دبي.</p>'
+                    . '<h2>1. أساس التوريد وعروض الأسعار</h2><p>تعمل الشركة كموزع ومكتب مشتريات لقطاع الأعمال، وتصدر الأسعار ومهل التسليم حصراً عبر عروض أسعار تجارية مكتوبة.</p>'
+                    . '<h2>2. مواصفات المصنّعين</h2><p>تخضع المواصفات الكهربائية وبيانات التشغيل الرسمية لوثائق المصنّع الأصلي وتأكيد الطلب المعتمد.</p>'
+                    . '<h2>3. الطلبات والتوريد الإقليمي</h2><p>تعتمد مواعيد التسليم على التوفر ومهل المصنّعين وأوامر الشراء المؤكدة في الإمارات والسعودية وقطر وعُمان والبحرين والكويت والأردن.</p>'
+                    . '<h2>4. سرية بيانات العملاء وجداول الكميات</h2><p>تُستخدم بيانات التواصل وجداول الكميات المرسلة حصراً لإعداد العروض التجارية والتحقق الفني دون مشاركتها مع أطراف غير معنية.</p></section>'
+                : '<section><p>These terms govern commercial enquiries, Bill of Quantities (BOQ) reviews, and wholesale engineering hardware supply by Plums and Pearls FZE LLC from Dubai, UAE.</p>'
+                    . '<h2>1. B2B Quotation &amp; Wholesale Supply Basis</h2><p>Plums and Pearls FZE LLC operates as a B2B distributor and procurement desk. Formal pricing, lead times, and delivery terms are issued solely in written commercial quotations (RFQ / BOQ responses).</p>'
+                    . '<h2>2. Manufacturer Specifications &amp; Part Verification</h2><p>Published technical ratings and standards (KNX, DALI-2, IEC switchgear, PLC modules) remain subject to official manufacturer technical documentation and order confirmation.</p>'
+                    . '<h2>3. Orders, Lead Times &amp; Regional Supply</h2><p>Timelines depend on allocation, manufacturer lead times, and confirmed LPO / settlement terms across the UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p>'
+                    . '<h2>4. Inquiry Privacy &amp; BOQ Confidentiality</h2><p>Contact details and BOQ files submitted via WhatsApp, email, or website forms are used strictly to prepare quotations and verify technical compatibility.</p>'
+                    . '<h2>5. Governing Law &amp; Contact</h2><p>Commercial transactions are governed by applicable laws of the United Arab Emirates. Questions may be directed to <a href="/contact">sales@plumsnpearls.com</a>.</p></section>';
         }
         // 11. Unknown Route -> Genuine HTTP 404
         else {
@@ -598,19 +672,24 @@ class SeoService
         $prefix = $lang === 'ar' ? '/ar' : '';
         $pCount = count($products);
         $bCount = count($brands);
+        $isAr = ($lang === 'ar');
 
         $topCats = implode('', array_map(
             fn($c) => '<li><a href="' . self::esc($prefix . '/categories/' . $c['slug']) . '">'
-                . self::esc($lang === 'ar' ? ($c['arName'] ?? $c['name']) : $c['name']) . '</a>: '
-                . self::esc((string)($c['description'] ?? '')) . '</li>',
+                . self::esc($isAr ? ($c['arName'] ?? $c['name']) : $c['name']) . '</a>: '
+                . self::esc((string)($isAr ? ($c['arOverview'] ?? $c['description'] ?? '') : ($c['description'] ?? ''))) . '</li>',
             $categories
         ));
 
         $topProds = implode('', array_map(
-            fn($p) => '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">'
-                . self::esc((string)$p['name']) . '</a> (' . self::esc((string)($p['category'] ?? '')) . ' · '
-                . self::esc((string)($p['brandRefs'] ?? '')) . '): '
-                . self::esc((string)($p['description'] ?? '')) . '</li>',
+            function ($p) use ($prefix, $isAr) {
+                $name = $isAr ? ($p['ar_name'] ?? $p['name']) : $p['name'];
+                $desc = $isAr ? ($p['ar_description'] ?? $p['description'] ?? '') : ($p['description'] ?? '');
+                return '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">'
+                    . self::esc((string)$name) . '</a> (' . self::esc((string)($p['category'] ?? '')) . ' · '
+                    . self::esc((string)($p['brandRefs'] ?? '')) . '): '
+                    . self::esc((string)$desc) . '</li>';
+            },
             array_slice($products, 0, 20)
         ));
 
@@ -618,6 +697,25 @@ class SeoService
             fn($b) => '<a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a>',
             $brands
         ));
+
+        if ($isAr) {
+            return '<section><p>تعمل شركة <strong>بلومز آند بيرلز ش.م.ح</strong> من مركز أعمال Eternity Hub في ديرة، دبي كموزع ومكتب مشتريات هندسي لقطاع الأعمال في الإمارات والسعودية وقطر وعُمان والبحرين والكويت والأردن. نوفر أكثر من '
+                . $pCount . ' خطاً من معدات أتمتة المباني KNX، وحدات التحكم الصناعية PLC، القواطع المعيارية، أجهزة الاستشعار، ومغذيات DIN عبر '
+                . $bCount . '+ علامة تجارية عالمية، بالإضافة إلى تأمين معدات تقنية المعلومات والمكونات حسب الطلب.</p></section>'
+                . '<section><h2>القطاعات الهندسية المخدومة</h2>'
+                . '<h3>الفلل السكنية والمباني الفاخرة</h3><p>مفاتيح KNX الزجاجية والمعدنية، لوحات التحكم اللمسية، أنظمة التعتيم DALI-2، مشغلات الستائر، ومحطات الطقس من JUNG و Gira و Zennio و MDT و Somfy.</p>'
+                . '<h3>الأبراج التجارية والفنادق (GRMS / BMS)</h3><p>لوحات الغرف الفندقية DND/MUR، أجهزة توجيه KNX IP الآمنة، بوابات BACnet و Modbus، حساسات الحضور، وصمامات التكييف.</p>'
+                . '<h3>الأتمتة الصناعية ولوحات القواطع</h3><p>وحدات PLC صناعية (Siemens و ABB و WAGO و Beckhoff و Omron)، قواطع MCB/RCBO، حماية الجهد، عدادات الطاقة، ومصادر طاقة DIN-Rail.</p></section>'
+                . '<section><h2>فئات المعدات (' . count($categories) . ' فئة هندسية)</h2><ul>' . $topCats . '</ul></section>'
+                . '<section><h2>أبرز خطوط الأتمتة والتحكم والقواطع (' . $pCount . '+ منتج)</h2><ul>' . $topProds . '</ul><p><a href="/ar/products">استعراض كافة منتجات الكتالوج</a></p></section>'
+                . '<section><h2>توريد أجهزة تقنية المعلومات والقطع حسب الطلب</h2>'
+                . '<p>نوفر عبر مكتب المشتريات في دبي محولات الشبكات PoE+، نقاط Wi-Fi، جدران الحماية، الخوادم، أنظمة التخزين، الكابلات الضوئية، أنظمة UPS، وكاميرات المراقبة، إضافة إلى تأمين أرقام القطع الصناعية غير المدرجة عند الطلب.</p>'
+                . '<ul><li><a href="/ar/sourcing">توريد تقنية المعلومات والمعدات حسب الطلب</a></li><li><a href="/ar/knowledge">مركز المعرفة الهندسية</a></li><li><a href="/ar/contact">التواصل المباشر وطلب عرض سعر BOQ</a></li></ul></section>'
+                . '<section><h2>العلامات التجارية العالمية المتوفرة (' . $bCount . '+ علامة)</h2><p>' . $brandLinks . '.</p></section>'
+                . '<section><h2>الأسئلة الشائعة للمشتريات</h2>'
+                . '<h3>هل توفرون أنظمة أتمتة المباني KNX و DALI-2 متكاملة؟</h3><p>نعم، نوفر مزودات الطاقة والمفاتيح والمشغلات والبوابات والحساسات والكابلات المعتمدة.</p>'
+                . '<h3>هل يمكنكم تأمين معدات تقنية المعلومات أو أرقام قطع غير مدرجة؟</h3><p>نعم، شاركونا جدول الكميات عبر واتساب (+971 55 865 2898) أو البريد sales@plumsnpearls.com للحصول على عرض سعر تجاري سريع من دبي.</p></section>';
+        }
 
         return '<section><p>Plums and Pearls FZE LLC is an engineering hardware distributor and B2B procurement desk in Deira, Dubai, United Arab Emirates. We supply '
             . $pCount . '+ KNX smart building automation, industrial PLC control, modular switchgear, DALI-2 lighting control, presence detectors, DIN-rail power supplies, and IT infrastructure hardware across '
@@ -640,51 +738,153 @@ class SeoService
 
     private static function renderProductsCatalogSection(array $products, string $prefix, string $lang): string
     {
-        $items = implode('', array_map(function ($p) use ($prefix) {
+        $isAr = ($lang === 'ar');
+        $subset = $isAr ? array_slice($products, 0, 24) : $products;
+        $items = implode('', array_map(function ($p) use ($prefix, $isAr) {
             $id = $p['static_id'] ?: $p['id'];
-            return '<li><a href="' . self::esc($prefix . '/product/' . $id) . '">' . self::esc((string)$p['name']) . '</a> - ' . self::esc((string)($p['category'] ?? '')) . ': ' . self::esc((string)($p['description'] ?? '')) . '</li>';
-        }, $products));
-        return '<section><ul>' . $items . '</ul></section>';
+            $name = $isAr ? ($p['ar_name'] ?? $p['name']) : $p['name'];
+            $desc = $isAr ? ($p['ar_description'] ?? $p['description'] ?? '') : ($p['description'] ?? '');
+            return '<li><a href="' . self::esc($prefix . '/product/' . $id) . '">' . self::esc((string)$name) . '</a> - ' . self::esc((string)($p['category'] ?? '')) . ': ' . self::esc((string)$desc) . '</li>';
+        }, $subset));
+
+        $intro = $isAr
+            ? '<p>تستعرض هذه الصفحة أبرز مجموعات الأتمتة الصناعية وأتمتة المباني KNX والقواطع المعيارية المتوفرة للتوريد عبر مكتب دبي (' . count($products) . '+ منتجاً، مع توفر البحث الكامل وإعداد قائمة BOQ تفاعلياً).</p>'
+            : '<p>Browse ' . count($products) . '+ wholesale industrial automation, KNX smart building, switchgear, presence detection, and power supply lines supplied from Deira, Dubai across UAE and GCC markets.</p>';
+        $footer = $isAr
+            ? '<p><a href="/ar/categories">تصفح الفئات الهندسية</a> · <a href="/ar/sourcing">تأمين أجهزة تقنية المعلومات والقطع حسب الطلب</a> · <a href="/ar/contact">طلب تسعير BOQ</a></p>'
+            : '';
+
+        return '<section>' . $intro . '<ul>' . $items . '</ul>' . $footer . '</section>';
     }
 
-    private static function renderProductDetailSection(array $p, array $allProducts, string $prefix): string
+    private static function renderProductDetailSection(array $p, array $allProducts, array $categories, array $brands, string $prefix, string $lang): string
     {
+        $isAr = ($lang === 'ar');
+        $name = $isAr ? ($p['ar_name'] ?? $p['name']) : $p['name'];
+        $desc = $isAr ? ($p['ar_description'] ?? $p['description'] ?? '') : ($p['description'] ?? '');
         $specsHtml = implode('', array_map(fn($s) => '<li>' . self::esc((string)$s) . '</li>', $p['specs'] ?? []));
+        $appsList = array_filter(is_array($p['applications'] ?? null) ? $p['applications'] : []);
+        $appsHtml = implode('', array_map(fn($a) => '<li>' . self::esc((string)$a) . '</li>', $appsList));
+
+        $catLinks = [];
+        foreach ($categories as $c) {
+            if (in_array((string)($p['category'] ?? ''), $c['dbCategories'] ?? [], true)) {
+                $cName = $isAr ? ($c['arName'] ?? $c['name']) : $c['name'];
+                $catLinks[] = '<a href="' . self::esc($prefix . '/categories/' . $c['slug']) . '">' . self::esc($cName) . '</a>';
+            }
+        }
+
+        $brandHtmlLinks = [];
+        $refsLower = strtolower((string)($p['brandRefs'] ?? '') . ' ' . (string)($p['name'] ?? ''));
+        foreach ($brands as $b) {
+            if (stripos($refsLower, strtolower((string)$b['name'])) !== false) {
+                $brandHtmlLinks[] = '<a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a>';
+            }
+        }
+
         $rel = array_slice(array_filter($allProducts, fn($x) => ($x['name'] ?? '') !== ($p['name'] ?? '') && ($x['category'] ?? '') === ($p['category'] ?? '')), 0, 4);
-        $relHtml = implode('', array_map(fn($r) => '<li><a href="' . self::esc($prefix . '/product/' . ($r['static_id'] ?: $r['id'])) . '">' . self::esc((string)$r['name']) . '</a></li>', $rel));
-        return '<p>' . self::esc((string)($p['description'] ?? '')) . '</p>'
-            . '<p><strong>Category:</strong> ' . self::esc((string)($p['category'] ?? '')) . ' | <strong>Protocols:</strong> ' . self::esc((string)($p['protocols'] ?? '')) . '</p>'
-            . ($specsHtml ? '<h2>Technical Highlights</h2><ul>' . $specsHtml . '</ul>' : '')
-            . ($relHtml ? '<h2>Related Components</h2><ul>' . $relHtml . '</ul>' : '');
+        $relHtml = implode('', array_map(function ($r) use ($prefix, $isAr) {
+            $rName = $isAr ? ($r['ar_name'] ?? $r['name']) : $r['name'];
+            return '<li><a href="' . self::esc($prefix . '/product/' . ($r['static_id'] ?: $r['id'])) . '">' . self::esc((string)$rName) . '</a></li>';
+        }, $rel));
+
+        $leadText = (string)($p['leadTime'] ?? 'Commercial quotation on RFQ · Dubai, UAE');
+
+        return '<section><p>' . self::esc((string)$desc) . '</p>'
+            . '<p><strong>Category:</strong> ' . self::esc((string)($p['category'] ?? ''))
+            . ' | <strong>Protocols:</strong> ' . self::esc((string)($p['protocols'] ?? ''))
+            . ' | <strong>Lead Time &amp; Basis:</strong> ' . self::esc($leadText) . '</p>'
+            . (!empty($brandHtmlLinks) ? '<p><strong>OEM Manufacturers:</strong> ' . implode(', ', $brandHtmlLinks) . '</p>' : '<p><strong>OEM Brands:</strong> ' . self::esc((string)($p['brandRefs'] ?? '')) . '</p>')
+            . (!empty($catLinks) ? '<p><strong>Related Component Family:</strong> ' . implode(', ', array_slice($catLinks, 0, 3)) . '</p>' : '')
+            . '</section>'
+            . ($specsHtml ? '<section><h2>Technical Highlights &amp; Electrical Scope</h2><ul>' . $specsHtml . '</ul></section>' : '')
+            . ($appsHtml ? '<section><h2>Typical Project Applications</h2><ul>' . $appsHtml . '</ul></section>' : '')
+            . '<section><h2>Commercial RFQ &amp; GCC Delivery</h2><p>Supplied on wholesale quotation from Eternity Hub, Deira, Dubai by Plums and Pearls FZE LLC across the UAE (Dubai, Abu Dhabi, Sharjah), Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan. Add ' . self::esc((string)$name) . ' to your BOQ or <a href="' . self::esc($prefix . '/contact') . '">request pricing via WhatsApp / Email</a>.</p></section>'
+            . ($relHtml ? '<section><h2>Related Components</h2><ul>' . $relHtml . '</ul></section>' : '');
     }
 
     private static function renderBrandDirectorySection(array $brands, string $lang): string
     {
         $prefix = $lang === 'ar' ? '/ar' : '';
-        $items = implode('', array_map(fn($b) => '<li><a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a> - ' . self::esc((string)($b['specialty'] ?? '')) . '</li>', $brands));
-        return '<ul>' . $items . '</ul>';
+        $isAr = ($lang === 'ar');
+        $items = implode('', array_map(function ($b) use ($prefix, $isAr) {
+            $spec = $isAr ? ($b['ar_specialty'] ?? $b['specialty'] ?? '') : ($b['specialty'] ?? '');
+            return '<li><a href="' . self::esc($prefix . '/brands/' . ($b['slug'] ?? '')) . '">' . self::esc((string)$b['name']) . '</a> - ' . self::esc((string)$spec) . '</li>';
+        }, $brands));
+        return '<section><p>' . ($isAr ? 'توريد المعدات الأصلية من أبرز المصنّعين العالميين في الأتمتة والكهرباء وتقنية المعلومات عبر دبي.' : 'Explore supported global OEM manufacturers supplied on B2B RFQ terms from Dubai across UAE and GCC.') . '</p><ul>' . $items . '</ul></section>';
     }
 
-    private static function renderBrandDetailSection(array $brand, array $matchedProducts, string $prefix): string
+    private static function renderBrandDetailSection(array $brand, array $matchedProducts, array $categories, string $prefix, string $lang): string
     {
-        $items = implode('', array_map(fn($p) => '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">' . self::esc((string)$p['name']) . '</a></li>', $matchedProducts));
-        return '<p>' . self::esc((string)($brand['specialty'] ?? '')) . '</p>'
-            . '<p>Origin: ' . self::esc((string)($brand['origin'] ?? 'Global')) . ' | Domain: ' . self::esc((string)($brand['domain'] ?? 'Automation')) . '</p>'
-            . ($items ? '<h2>Related Catalogue Lines</h2><ul>' . $items . '</ul>' : '');
+        $isAr = ($lang === 'ar');
+        $spec = $isAr ? ($brand['ar_specialty'] ?? $brand['specialty'] ?? '') : ($brand['specialty'] ?? '');
+        $items = implode('', array_map(function ($p) use ($prefix, $isAr) {
+            $pName = $isAr ? ($p['ar_name'] ?? $p['name']) : $p['name'];
+            return '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">' . self::esc((string)$pName) . '</a> - ' . self::esc((string)($p['protocols'] ?? '')) . '</li>';
+        }, $matchedProducts));
+
+        $catSlugs = [];
+        foreach ($matchedProducts as $mp) {
+            foreach ($categories as $c) {
+                if (in_array((string)($mp['category'] ?? ''), $c['dbCategories'] ?? [], true)) {
+                    $catSlugs[$c['slug']] = $isAr ? ($c['arName'] ?? $c['name']) : $c['name'];
+                }
+            }
+        }
+        $catListHtml = '';
+        if (!empty($catSlugs)) {
+            $catListHtml = '<h2>Related Engineering Categories</h2><ul>' . implode('', array_map(
+                fn($slug, $label) => '<li><a href="' . self::esc($prefix . '/categories/' . $slug) . '">' . self::esc($label) . '</a></li>',
+                array_keys($catSlugs),
+                array_values($catSlugs)
+            )) . '</ul>';
+        } elseif (($brand['domain'] ?? '') === 'IT & Networking') {
+            $catListHtml = '<h2>IT Hardware Sourcing Categories</h2><ul>'
+                . '<li><a href="' . self::esc($prefix . '/sourcing/it-hardware') . '">Enterprise IT Hardware on Request</a></li>'
+                . '<li><a href="' . self::esc($prefix . '/sourcing/networking-equipment') . '">Networking Switches &amp; Security Hardware</a></li>'
+                . '<li><a href="' . self::esc($prefix . '/sourcing/servers-and-storage') . '">Enterprise Servers &amp; Storage</a></li></ul>';
+        } else {
+            $catListHtml = '<h2>Related Component Sourcing</h2><ul>'
+                . '<li><a href="' . self::esc($prefix . '/sourcing') . '">Products on Request &amp; Unlisted OEM Sourcing</a></li>'
+                . '<li><a href="' . self::esc($prefix . '/categories') . '">Browse Automation &amp; Switchgear Categories</a></li></ul>';
+        }
+
+        $procNote = $isAr
+            ? '<section><h2>التوريد وطلبات التسعير في الإمارات والخليج</h2><p>تتولى شركة بلومز آند بيرلز ش.م.ح في ديرة، دبي تسعير وتأمين مكونات ' . self::esc((string)$brand['name']) . ' الأصلية لطلبات المشاريع وجداول الكميات في الإمارات والسعودية وقطر وعُمان والبحرين والكويت والأردن. <a href="/ar/contact">أرسل أرقام القطع الآن</a>.</p></section>'
+            : '<section><h2>UAE &amp; GCC Procurement Scope</h2><p>Plums and Pearls FZE LLC processes commercial RFQ and Bill of Quantities (BOQ) enquiries for ' . self::esc((string)$brand['name']) . ' components from Deira, Dubai across the United Arab Emirates, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan. Share exact manufacturer part numbers via <a href="/contact">our Dubai trade desk</a> or WhatsApp (+971 55 865 2898) for lead time and quotation support.</p></section>';
+
+        return '<section><p>' . self::esc((string)$spec) . '</p>'
+            . '<p><strong>Origin:</strong> ' . self::esc((string)($brand['origin'] ?? 'Global')) . ' | <strong>Domain:</strong> ' . self::esc((string)($brand['domain'] ?? 'Automation')) . '</p></section>'
+            . ($items ? '<section><h2>' . count($matchedProducts) . ' Catalog Lines Referencing ' . self::esc((string)$brand['name']) . '</h2><ul>' . $items . '</ul></section>' : '')
+            . '<section>' . $catListHtml . '</section>'
+            . $procNote;
     }
 
-    private static function renderCategoryIndexSection(array $categories, string $prefix): string
+    private static function renderCategoryIndexSection(array $categories, string $prefix, string $lang = 'en'): string
     {
-        $items = implode('', array_map(fn($c) => '<li><a href="' . self::esc($prefix . '/categories/' . $c['slug']) . '">' . self::esc($c['name']) . '</a> - ' . self::esc($c['description']) . '</li>', $categories));
-        return '<ul>' . $items . '</ul>';
+        $isAr = ($lang === 'ar');
+        $items = implode('', array_map(function ($c) use ($prefix, $isAr) {
+            $name = $isAr ? ($c['arName'] ?? $c['name']) : $c['name'];
+            $desc = $isAr ? ($c['arDescription'] ?? $c['arOverview'] ?? $c['description']) : $c['description'];
+            return '<li><a href="' . self::esc($prefix . '/categories/' . $c['slug']) . '">' . self::esc((string)$name) . '</a> - ' . self::esc((string)$desc) . '</li>';
+        }, $categories));
+        return '<section><p>' . ($isAr ? 'استعرض فئات أنظمة أتمتة المباني KNX وأتمتة PLC الصناعية والقواطع المعيارية والحساسات ومغذيات الطاقة.' : 'Structured B2B product families supplied from Deira, Dubai across UAE and GCC projects.') . '</p><ul>' . $items . '</ul></section>';
     }
 
     private static function renderCategoryDetailSection(array $cat, array $catProducts, string $prefix, string $lang): string
     {
-        $ov = $lang === 'ar' ? ($cat['arOverview'] ?? $cat['overview']) : $cat['overview'];
-        $items = implode('', array_map(fn($p) => '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">' . self::esc((string)$p['name']) . '</a></li>', $catProducts));
-        return '<p>' . self::esc((string)$ov) . '</p>'
-            . ($items ? '<h2>Relevant Components</h2><ul>' . $items . '</ul>' : '');
+        $isAr = ($lang === 'ar');
+        $ov = $isAr ? ($cat['arOverview'] ?? $cat['overview']) : $cat['overview'];
+        $items = implode('', array_map(function ($p) use ($prefix, $isAr) {
+            $pName = $isAr ? ($p['ar_name'] ?? $p['name']) : $p['name'];
+            return '<li><a href="' . self::esc($prefix . '/product/' . ($p['static_id'] ?: $p['id'])) . '">' . self::esc((string)$pName) . '</a></li>';
+        }, $catProducts));
+        $proc = $isAr
+            ? '<p><a href="/ar/contact">اطلب عرض سعر تجاري من دبي</a></p>'
+            : '<p>Available on wholesale BOQ and RFQ terms from Deira, Dubai across UAE &amp; GCC. <a href="/contact">Submit inquiry</a>.</p>';
+        return '<section><p>' . self::esc((string)$ov) . '</p></section>'
+            . ($items ? '<section><h2>' . ($isAr ? 'المنتجات المتوفرة ضمن الفئة' : 'Relevant Components') . '</h2><ul>' . $items . '</ul></section>' : '')
+            . $proc;
     }
 
     private static function renderPillarSection(array $item, string $prefix, string $lang): string

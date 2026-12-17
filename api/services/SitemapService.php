@@ -47,7 +47,7 @@ class SitemapService
         $artDates = array_map(fn($a) => $a['updatedAt'] ?? null, $cfg['knowledge'] ?? []);
 
         $products = CatalogService::getUnifiedProducts($db, false);
-        $brands   = CatalogService::getUnifiedBrands($db, false);
+        $brands   = array_values(array_filter(CatalogService::getUnifiedBrands($db, false), fn($b) => !isset($b['indexable']) || (bool)$b['indexable']));
 
         $partLastMods = [
             self::BASE . '/sitemaps/pages.xml'     => self::maxDate(array_values($cfg['pageLastMod'] ?? [])),
@@ -108,6 +108,7 @@ class SitemapService
             $brands = CatalogService::getUnifiedBrands($db, false);
             $seen = [];
             foreach ($brands as $b) {
+                if (isset($b['indexable']) && !$b['indexable']) continue;
                 $slug = (string)($b['slug'] ?? CatalogService::slugify((string)($b['name'] ?? '')));
                 if ($slug === '') continue;
                 $loc = self::BASE . '/brands/' . rawurlencode($slug);

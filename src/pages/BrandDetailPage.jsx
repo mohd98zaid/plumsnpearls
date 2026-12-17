@@ -98,6 +98,8 @@ export function BrandDetailPage() {
         description={description}
         path={brandPath}
         lang={effectiveLang}
+        noindex={matchedProducts.length === 0}
+        hasArabicTranslation={matchedProducts.length > 0}
         jsonLd={jsonLd}
       />
 
