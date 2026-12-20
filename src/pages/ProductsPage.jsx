@@ -129,12 +129,12 @@ export function ProductsPage() {
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-stone-600 sm:text-sm">
             {t("pages.productsLead")}
           </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="no-scrollbar mt-4 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {CATEGORY_TAXONOMY.slice(0, 8).map((c) => (
               <Link
                 key={c.slug}
                 to={lp(`/categories/${c.slug}`)}
-                className="rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#5b1d48] hover:border-[#5b1d48]"
+                className="shrink-0 whitespace-nowrap rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#5b1d48] hover:border-[#5b1d48]"
               >
                 {tCategoryHub(c.slug, c.name)}
               </Link>
@@ -168,7 +168,7 @@ export function ProductsPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:w-auto">
+            <div className="flex flex-col gap-2 sm:flex-row sm:w-auto">
               <select
                 aria-label={t("catalog.allOemBrands")}
                 value={brandFilter}

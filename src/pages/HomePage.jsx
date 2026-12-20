@@ -202,7 +202,7 @@ export function HomePage() {
                 {t("hero.lead")}
               </p>
 
-              <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
+              <div className="mt-5 flex flex-col gap-2 min-[430px]:grid min-[430px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-row sm:flex-wrap sm:gap-3">
                 <a
                   href="#products"
                   className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#16121d] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#16121d]/15 transition hover:-translate-y-0.5 hover:bg-[#5b1d48] sm:w-auto sm:px-7 sm:py-3.5 sm:text-sm"

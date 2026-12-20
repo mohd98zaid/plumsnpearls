@@ -78,7 +78,7 @@ export function AboutPage() {
           </div>
 
           <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#5b1d48]/20 bg-white px-3 py-1 text-[11px] font-semibold text-[#5b1d48] shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-[#5b1d48]" />
                 {t("about.whoEyebrow")} · {t("about.hqCity")}
@@ -104,25 +104,25 @@ export function AboutPage() {
                 ))}
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2 sm:mt-7 sm:gap-3">
+              <div className="mt-5 flex flex-col gap-2 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
                 <Link
                   to={lp("/products")}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#16121d] px-4 py-2.5 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#5b1d48] sm:flex-none sm:px-6 sm:py-3 sm:text-xs"
+                  className="hover-btn-glow inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#16121d] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#5b1d48] sm:px-6 sm:py-3"
                 >
                   {t("about.browseCta")}
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </Link>
                 <Link
                   to={lp("/contact")}
-                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[11px] font-bold text-[#16121d] transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:px-6 sm:py-3 sm:text-xs"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-stone-300 bg-white px-4 py-2.5 text-xs font-bold text-[#16121d] transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:px-6 sm:py-3"
                 >
                   {t("about.reqQuote")}
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="bg-dark-grid relative overflow-hidden rounded-[26px] border border-[#5b1d48]/30 bg-[#16101f] p-5 text-white shadow-[0_24px_60px_rgba(22,18,29,0.18)] sm:p-6">
+            <div className="min-w-0 lg:col-span-6">
+              <div className="bg-dark-grid relative overflow-hidden rounded-[24px] border border-[#5b1d48]/30 bg-[#16101f] p-4 text-white shadow-[0_24px_60px_rgba(22,18,29,0.18)] sm:rounded-[26px] sm:p-6">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent"
@@ -130,9 +130,9 @@ export function AboutPage() {
                 <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#7a2460]/45 blur-[65px]" />
                 <div className="pointer-events-none absolute -bottom-12 -left-10 h-40 w-40 rounded-full bg-amber-400/20 blur-[65px]" />
 
-                <div className="relative flex items-center justify-between gap-2">
+                <div className="relative flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-200">
-                    <Building2 className="h-3 w-3" />
+                    <Building2 className="h-3 w-3 shrink-0" />
                     Deira, Dubai · Trade Desk
                   </span>
                   <span className="rounded-full border border-emerald-400/25 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
@@ -140,7 +140,7 @@ export function AboutPage() {
                   </span>
                 </div>
 
-                <div className="relative mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="relative mt-4 grid grid-cols-2 gap-2 sm:gap-3">
                   {[
                     { icon: Layers, title: "KNX & Smart Building", sub: "Keypads, Actuators, DALI-2" },
                     { icon: Cpu, title: "Industrial PLC & Drives", sub: "SCADA, I/O, Switchgear" },
@@ -151,13 +151,13 @@ export function AboutPage() {
                     return (
                       <div
                         key={item.title}
-                        className="group hover-card-dark rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-sm sm:p-3.5"
+                        className="group hover-card-dark min-w-0 rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 backdrop-blur-sm sm:p-3.5"
                       >
                         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200 transition group-hover:scale-105 group-hover:bg-amber-300/25">
                           <Icon className="h-4 w-4" />
                         </div>
-                        <p className="mt-2.5 text-xs font-bold text-white sm:text-sm">{item.title}</p>
-                        <p className="mt-0.5 text-[11px] text-stone-300">{item.sub}</p>
+                        <p className="mt-2 text-xs font-bold leading-snug text-white sm:mt-2.5 sm:text-sm">{item.title}</p>
+                        <p className="mt-0.5 text-[10px] leading-snug text-stone-300 sm:text-[11px]">{item.sub}</p>
                       </div>
                     );
                   })}
