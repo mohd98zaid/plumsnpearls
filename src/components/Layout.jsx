@@ -58,7 +58,7 @@ function LanguageSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t("header.langLabel")}
-        className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-700 shadow-sm transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:gap-1.5 sm:px-3 sm:py-2"
+        className="nav-action-pill inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-700 shadow-sm hover:border-[#5b1d48] hover:text-[#5b1d48] sm:gap-1.5 sm:px-3 sm:py-2"
       >
         <Globe className="h-3.5 w-3.5 text-[#5b1d48]" />
         <span>{currentMeta.label}</span>
@@ -611,10 +611,10 @@ export function SiteLayout({ children }) {
                       to={lp(item.to)}
                       end={item.end}
                       className={({ isActive }) =>
-                        `block whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                        `block whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium ${
                           isActive || forceProductsActive
-                            ? "bg-[#16121d] font-semibold text-white"
-                            : "text-stone-600 hover:bg-stone-100 hover:text-[#16121d]"
+                            ? "nav-pill-active bg-[#16121d] font-semibold text-white"
+                            : "nav-pill-item text-stone-600"
                         }`
                       }
                     >
@@ -632,7 +632,7 @@ export function SiteLayout({ children }) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-200 bg-white px-2.5 py-2 text-xs font-semibold text-stone-700 shadow-sm transition hover:border-[#5b1d48] hover:text-[#5b1d48] sm:px-3"
+              className="nav-action-pill inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-200 bg-white px-2.5 py-2 text-xs font-semibold text-stone-700 shadow-sm hover:border-[#5b1d48] hover:text-[#5b1d48] sm:px-3"
               aria-label="Search catalog and brands"
             >
               <Search className="h-3.5 w-3.5 text-[#5b1d48]" />
@@ -642,11 +642,11 @@ export function SiteLayout({ children }) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#5b1d48]/25 bg-[#5b1d48]/10 px-2.5 py-1.5 text-xs font-bold text-[#5b1d48] transition hover:bg-[#5b1d48] hover:text-white sm:gap-1.5 sm:px-3 sm:py-2"
+              className="group nav-action-pill inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#5b1d48]/25 bg-[#5b1d48]/10 px-2.5 py-1.5 text-xs font-bold text-[#5b1d48] hover:bg-[#5b1d48] hover:text-white sm:gap-1.5 sm:px-3 sm:py-2"
             >
-              <ClipboardList className="h-3.5 w-3.5" />
+              <ClipboardList className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
               <span>{t("header.boq")}</span>
-              <span className="rounded-full bg-[#5b1d48] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+              <span className="rounded-full bg-[#5b1d48] px-1.5 py-0.5 font-mono text-[10px] font-bold text-white transition-colors duration-200 group-hover:bg-amber-300 group-hover:text-[#16121d]">
                 {totalCount}
               </span>
             </button>
@@ -655,7 +655,7 @@ export function SiteLayout({ children }) {
               href={`https://wa.me/${CONTACT.whatsappNumber}`}
               target="_blank"
               rel="noopener"
-              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500 sm:inline-flex"
+              className="hover-btn-glow hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-500 sm:inline-flex"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               {t("header.whatsapp")}
