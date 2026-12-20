@@ -20,7 +20,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import logoImg from "../../img/logo.webp";
+const logoImg = `${import.meta.env.BASE_URL}img/logo.webp`;
 import {
   CONTACT,
   STATIC_BRANDS,

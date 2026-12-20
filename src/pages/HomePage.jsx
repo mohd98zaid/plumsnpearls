@@ -15,7 +15,7 @@ import {
   Truck,
   Zap,
 } from "lucide-react";
-import heroImg from "../../img/hero_automation.webp";
+const heroImg = `${import.meta.env.BASE_URL}img/hero_automation.webp`;
 import {
   CONTACT,
   SECTOR_ARCHITECTURE,

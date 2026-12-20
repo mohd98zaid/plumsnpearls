@@ -741,7 +741,7 @@ class SeoService
         foreach ($brandsByDomain as $domName => $liList) {
             $brandGroupsHtml .= '<h3>' . self::esc($domName) . '</h3><ul>' . implode('', $liList) . '</ul>';
         }
-        $heroImgTag = '<p><img src="/img/hero_automation.jpg" alt="Architectural KNX glass touch keypad and DIN-rail automation cabinet" width="1200" height="750" loading="eager" /></p>';
+        $heroImgTag = '<p><img src="/img/hero_automation.webp" alt="Architectural KNX glass touch keypad and DIN-rail automation cabinet" width="1200" height="750" loading="eager" fetchpriority="high" /></p>';
 
         if ($isAr) {
             return '<section>' . $heroImgTag . '<p>تعمل شركة <strong>بلومز آند بيرلز ش.م.ح</strong> من مركز أعمال Eternity Hub في ديرة، دبي كموزع ومكتب مشتريات هندسي لقطاع الأعمال في الإمارات والسعودية وقطر وعُمان والبحرين والكويت والأردن. نوفر أكثر من '
