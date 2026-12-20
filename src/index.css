@@ -74,7 +74,8 @@
   animation: marquee-scroll 95s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee:hover,
+.animate-marquee:focus-within {
   animation-play-state: paused;
 }
 
@@ -187,12 +188,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+
   .hover-card-luxe,
   .hover-card-luxe::before,
   .hover-card-dark,
   .hover-card-dark::after,
   .hover-btn-glow,
   .hover-btn-glow::after,
+  .nav-pill-item,
+  .nav-pill-item::after,
+  .nav-pill-active,
+  .nav-action-pill,
+  .footer-link,
   .marquee-logo {
     transition: none !important;
   }
@@ -200,9 +210,36 @@
   .hover-card-luxe:hover,
   .hover-card-dark:hover,
   .hover-btn-glow:hover,
+  .nav-pill-item:hover,
+  .nav-pill-active:hover,
+  .nav-action-pill:hover,
+  .footer-link:hover,
   .marquee-logo:hover {
     transform: none !important;
   }
+}
+
+/* Accessible keyboard focus indicators (hidden on mouse click) */
+:focus-visible {
+  outline: 2px solid #5b1d48;
+  outline-offset: 2px;
+}
+
+footer :focus-visible,
+.hover-card-dark:focus-visible,
+.hover-card-dark :focus-visible {
+  outline-color: #fcd34d;
+}
+
+/* Footer link subtle slide & warm gold hover */
+.footer-link {
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-link:hover {
+  transform: translateX(3px);
+  color: #fcd34d;
 }
 
 /* Navbar pill & action hover polish */

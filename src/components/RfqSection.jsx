@@ -116,7 +116,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
 
         <div className="grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-start">
           <div className="grid min-w-0 gap-2.5 sm:gap-3.5 lg:col-span-5">
-            <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
+            <div className="hover-card-luxe flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
               <div className="flex min-w-0 gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5b1d48]/10 text-[#5b1d48]">
                   <Phone className="h-5 w-5" />
@@ -141,7 +141,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
               </button>
             </div>
 
-            <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
+            <div className="hover-card-luxe flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
               <div className="flex min-w-0 gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-700">
                   <MessageCircle className="h-5 w-5" />
@@ -162,13 +162,13 @@ export function RfqSection({ id = "contact", showMap = false }) {
                 href={`https://wa.me/${CONTACT.whatsappNumber}`}
                 target="_blank"
                 rel="noopener"
-                className="shrink-0 whitespace-nowrap rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500"
+                className="hover-btn-glow shrink-0 whitespace-nowrap rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
               >
                 {t("rfq.open")}
               </a>
             </div>
 
-            <div className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
+            <div className="hover-card-luxe flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:items-start sm:p-5">
               <div className="flex min-w-0 gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5b1d48]/10 text-[#5b1d48]">
                   <Mail className="h-5 w-5" />
@@ -190,7 +190,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
               </button>
             </div>
 
-            <div className="flex gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:gap-3.5 sm:p-5">
+            <div className="hover-card-luxe flex gap-3 rounded-2xl border border-stone-200 bg-[#faf9f6] p-3.5 sm:gap-3.5 sm:p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
                 <MapPin className="h-5 w-5" />
               </div>

@@ -693,26 +693,26 @@ export function SiteLayout({ children }) {
             <div>
               <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.explore")}</h4>
               <ul className="space-y-2.5 text-xs">
-                <li><Link to={lp("/")} className="hover:text-white">{t("nav.home")}</Link></li>
-                <li><Link to={lp("/about")} className="hover:text-white">{t("nav.about")}</Link></li>
-                <li><Link to={lp("/brands")} className="hover:text-white">{t("nav.brands")}</Link></li>
-                <li><Link to={lp("/products")} className="hover:text-white">{t("nav.products")}</Link></li>
-                <li><Link to={lp("/sourcing")} className="hover:text-white">{t("footer.productsOnRequest")}</Link></li>
-                <li><Link to={lp("/knowledge")} className="hover:text-white">{t("footer.knowledgeCenter")}</Link></li>
-                <li><Link to={lp("/contact")} className="hover:text-white">{t("nav.contact")}</Link></li>
-                <li><Link to={lp("/terms")} className="hover:text-white">{t("footer.terms")}</Link></li>
+                <li><Link to={lp("/")} className="footer-link">{t("nav.home")}</Link></li>
+                <li><Link to={lp("/about")} className="footer-link">{t("nav.about")}</Link></li>
+                <li><Link to={lp("/brands")} className="footer-link">{t("nav.brands")}</Link></li>
+                <li><Link to={lp("/products")} className="footer-link">{t("nav.products")}</Link></li>
+                <li><Link to={lp("/sourcing")} className="footer-link">{t("footer.productsOnRequest")}</Link></li>
+                <li><Link to={lp("/knowledge")} className="footer-link">{t("footer.knowledgeCenter")}</Link></li>
+                <li><Link to={lp("/contact")} className="footer-link">{t("nav.contact")}</Link></li>
+                <li><Link to={lp("/terms")} className="footer-link">{t("footer.terms")}</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.categories")}</h4>
               <ul className="space-y-2.5 text-xs">
-                <li><Link to={lp("/categories/knx-automation")} className="hover:text-white">{t("footer.catAutomation")}</Link></li>
-                <li><Link to={lp("/categories/industrial-plc")} className="hover:text-white">{t("footer.catControl")}</Link></li>
-                <li><Link to={lp("/categories/knx-actuators")} className="hover:text-white">{t("footer.catMotion")}</Link></li>
-                <li><Link to={lp("/categories/switchgear")} className="hover:text-white">{t("footer.catSwitchgear")}</Link></li>
-                <li><Link to={lp("/categories/din-rail-power-supplies")} className="hover:text-white">{t("footer.catPower")}</Link></li>
-                <li><Link to={lp("/categories")} className="text-amber-300 hover:text-white">{t("footer.allCategories")}</Link></li>
+                <li><Link to={lp("/categories/knx-automation")} className="footer-link">{t("footer.catAutomation")}</Link></li>
+                <li><Link to={lp("/categories/industrial-plc")} className="footer-link">{t("footer.catControl")}</Link></li>
+                <li><Link to={lp("/categories/knx-actuators")} className="footer-link">{t("footer.catMotion")}</Link></li>
+                <li><Link to={lp("/categories/switchgear")} className="footer-link">{t("footer.catSwitchgear")}</Link></li>
+                <li><Link to={lp("/categories/din-rail-power-supplies")} className="footer-link">{t("footer.catPower")}</Link></li>
+                <li><Link to={lp("/categories")} className="footer-link text-amber-300">{t("footer.allCategories")}</Link></li>
               </ul>
             </div>
 
