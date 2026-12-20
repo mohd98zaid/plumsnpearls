@@ -20,30 +20,25 @@
       "addressRegion": "Dubai",
       "addressCountry": "AE",
       "countryName": "United Arab Emirates",
-      "mapsUrl": "https://maps.google.com/?q=Eternity+Hub+Business+Centre+Deira+Dubai",
+      "mapsUrl": "https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh",
       "geo": {
-        "latitude": 25.2733,
-        "longitude": 55.3078
+        "latitude": 25.2785812,
+        "longitude": 55.3121585
       }
     },
     "openingHours": [
       {
         "dayOfWeek": [
+          "Sunday",
           "Monday",
           "Tuesday",
           "Wednesday",
           "Thursday",
-          "Friday"
-        ],
-        "opens": "09:00",
-        "closes": "18:00"
-      },
-      {
-        "dayOfWeek": [
+          "Friday",
           "Saturday"
         ],
-        "opens": "09:30",
-        "closes": "14:00"
+        "opens": "10:00",
+        "closes": "18:00"
       }
     ],
     "markets": {
@@ -138,7 +133,9 @@
       ],
       "allowTrainingByDefault": false
     },
-    "sameAs": []
+    "sameAs": [
+      "https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh"
+    ]
   },
   "languages": {
     "defaultLang": "en",
@@ -216,36 +213,36 @@
     ]
   },
   "pageLastMod": {
-    "/": "2026-12-12",
+    "/": "2026-12-17",
     "/about": "2026-12-17",
     "/brands": "2026-12-17",
-    "/products": "2026-12-11",
-    "/categories": "2026-12-11",
-    "/industries": "2026-12-11",
-    "/solutions": "2026-12-11",
-    "/sourcing": "2026-12-11",
+    "/products": "2026-12-17",
+    "/categories": "2026-12-17",
+    "/industries": "2026-12-17",
+    "/solutions": "2026-12-17",
+    "/sourcing": "2026-12-17",
     "/knowledge": "2026-12-11",
     "/contact": "2026-12-11",
     "/terms": "2026-12-12"
   },
   "arPageLastMod": {
-    "/ar": "2026-12-12",
+    "/ar": "2026-12-17",
     "/ar/about": "2026-12-17",
     "/ar/brands": "2026-12-17",
-    "/ar/products": "2026-12-12",
-    "/ar/categories": "2026-12-12",
-    "/ar/industries": "2026-12-12",
-    "/ar/solutions": "2026-12-12",
-    "/ar/sourcing": "2026-12-12",
-    "/ar/knowledge": "2026-12-12",
-    "/ar/contact": "2026-12-12",
-    "/ar/terms": "2026-12-12"
+    "/ar/products": "2026-12-17",
+    "/ar/categories": "2026-12-17",
+    "/ar/industries": "2026-12-17",
+    "/ar/solutions": "2026-12-17",
+    "/ar/sourcing": "2026-12-17",
+    "/ar/knowledge": "2026-12-17",
+    "/ar/contact": "2026-12-17",
+    "/ar/terms": "2026-12-17"
   },
   "taxonomyLastMod": {
-    "categories": "2026-12-11",
-    "industries": "2026-12-11",
-    "solutions": "2026-12-11",
-    "sourcing": "2026-12-11",
+    "categories": "2026-12-17",
+    "industries": "2026-12-17",
+    "solutions": "2026-12-17",
+    "sourcing": "2026-12-17",
     "knowledge": "2026-12-11"
   },
   "categories": [

@@ -331,7 +331,7 @@ export function RfqSection({ id = "contact", showMap = false }) {
             <iframe
               key={mapRenderKey}
               title="Plums and Pearls FZE LLC · Deira, Dubai Location Map"
-              src="https://maps.google.com/maps?q=Eternity%20Hub%20Business%20Centre%20Deira%20Dubai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Plums+and+Pearls+FZE+LLC,+Al+Murar,+Dubai&ll=25.2785812,55.3121585&z=18&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ width: "100%", height: "100%", display: "block" }}

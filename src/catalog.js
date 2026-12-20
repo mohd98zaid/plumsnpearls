@@ -14,7 +14,7 @@ export const CONTACT = {
   email: "sales@plumsnpearls.com",
   addressLine1: "Eternity Hub, Business Centre",
   addressLine2: "Deira, Dubai, United Arab Emirates",
-  mapsUrl: "https://maps.google.com/?q=Eternity+Hub+Business+Centre+Deira+Dubai",
+  mapsUrl: "https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh",
 };
 
 export function enrichProduct(p, idx = 0) {

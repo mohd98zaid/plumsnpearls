@@ -121,7 +121,8 @@ export function HomePage() {
         addressRegion: "Dubai",
         addressCountry: "AE",
       },
-      geo: { "@type": "GeoCoordinates", latitude: 25.2733, longitude: 55.3078 },
+      hasMap: "https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh",
+      geo: { "@type": "GeoCoordinates", latitude: 25.2785812, longitude: 55.3121585 },
     },
     {
       "@type": "FAQPage",

@@ -18,22 +18,17 @@ export const SITE_CONFIG = {
     addressRegion: "Dubai",
     addressCountry: "AE",
     countryName: "United Arab Emirates",
-    mapsUrl: "https://maps.google.com/?q=Eternity+Hub+Business+Centre+Deira+Dubai",
+    mapsUrl: "https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh",
     geo: {
-      latitude: 25.2733,
-      longitude: 55.3078,
+      latitude: 25.2785812,
+      longitude: 55.3121585,
     },
   },
   openingHours: [
     {
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
+      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "10:00",
       closes: "18:00",
-    },
-    {
-      dayOfWeek: ["Saturday"],
-      opens: "09:30",
-      closes: "14:00",
     },
   ],
   markets: {
@@ -69,7 +64,9 @@ export const SITE_CONFIG = {
     trainingBots: ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"],
     allowTrainingByDefault: false,
   },
-  sameAs: [],
+  sameAs: [
+    "https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh",
+  ],
 };
 
 export function slugify(input = "") {
