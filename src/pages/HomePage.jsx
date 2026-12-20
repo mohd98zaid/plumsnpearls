@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import heroImg from "../../img/hero_automation.jpg";
 import {
+  CONTACT,
   SECTOR_ARCHITECTURE,
   STATIC_BRANDS,
   STATIC_PRODUCTS,
