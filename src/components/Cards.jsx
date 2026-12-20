@@ -20,7 +20,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
 
   return (
     <article
-      className={`group flex overflow-hidden rounded-2xl border border-stone-200/80 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5b1d48]/30 hover:shadow-[0_14px_30px_rgba(24,14,32,0.08)] sm:flex-col sm:rounded-3xl ${
+      className={`group hover-card-luxe flex rounded-2xl border border-stone-200/80 bg-white sm:flex-col sm:rounded-3xl ${
         mobileRow ? "flex-row" : "flex-col"
       }`}
     >
@@ -81,7 +81,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
         <div className="mt-auto flex items-center gap-1.5 pt-1.5 sm:gap-2 sm:pt-3">
           <Link
             to={lp(`/product/${id}`)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#16121d] px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#5b1d48] sm:px-3.5 sm:py-2 sm:text-xs"
+            className="hover-btn-glow inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#16121d] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#5b1d48] sm:px-3.5 sm:py-2 sm:text-xs"
           >
             <span className="truncate">{t("catalog.viewDetails")}</span>
             <ArrowUpRight className="h-3 w-3 shrink-0" />
@@ -118,7 +118,7 @@ export function BrandVisual({ brand }) {
         height={48}
         loading="lazy"
         decoding="async"
-        className="h-auto max-h-12 w-auto max-w-full object-contain"
+        className="h-auto max-h-12 w-auto max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-105"
       />
     );
   }
@@ -144,13 +144,13 @@ export function BrandTileCompact({ brand }) {
   return (
     <Link
       to={to}
-      className="group flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-stone-200/80 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#5b1d48]/30 hover:shadow-[0_14px_30px_rgba(24,14,32,0.06)]"
+      className="group hover-card-luxe flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-stone-200/80 bg-white p-4"
     >
       <div className="flex h-14 items-center justify-center rounded-xl bg-white p-1.5">
         <BrandVisual brand={brand} />
       </div>
       <div className="flex min-w-0 items-center justify-center gap-1.5 border-t border-stone-100 pt-2 sm:justify-between sm:pt-2.5">
-        <span className="truncate font-display text-[11px] font-bold text-[#16121d] sm:text-sm">
+        <span className="truncate font-display text-[11px] font-bold text-[#16121d] transition-colors group-hover:text-[#5b1d48] sm:text-sm">
           {brand.name}
         </span>
         <span className="hidden shrink-0 text-[11px] font-medium text-stone-400 sm:inline">
@@ -177,7 +177,7 @@ export function BrandDirectoryCard({ brand }) {
   };
 
   return (
-    <article className="flex flex-col gap-5 rounded-3xl border border-stone-200/80 bg-white p-6 transition hover:border-[#5b1d48]/30 hover:shadow-[0_18px_36px_rgba(24,14,32,0.06)] sm:flex-row sm:items-center">
+    <article className="group hover-card-luxe flex flex-col gap-5 rounded-3xl border border-stone-200/80 bg-white p-6 sm:flex-row sm:items-center">
       <Link
         to={brandHref}
         className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-white p-3 sm:w-36"

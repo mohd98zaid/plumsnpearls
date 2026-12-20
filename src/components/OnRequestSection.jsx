@@ -121,13 +121,13 @@ export function OnRequestSection({ compact = false }) {
               return (
                 <article
                   key={lane.tag}
-                  className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md transition hover:border-amber-300/40 sm:p-5"
+                  className="group hover-card-dark flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md sm:p-5"
                 >
-                  <div className="mb-2 flex items-center justify-between gap-1.5 sm:mb-3">
+                  <div className="relative z-10 mb-2 flex items-center justify-between gap-1.5 sm:mb-3">
                     <span className="truncate text-[9px] font-bold uppercase tracking-wider text-amber-300 sm:text-[10px]">
                       {lane.tag}
                     </span>
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber-200 sm:h-9 sm:w-9 sm:rounded-xl">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber-200 transition-all duration-300 group-hover:scale-105 group-hover:bg-amber-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
                       <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </div>
                   </div>
@@ -190,7 +190,7 @@ export function OnRequestSection({ compact = false }) {
                 <button
                   type="button"
                   onClick={handleAddToBoq}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber-300 px-3.5 py-2.5 text-xs font-bold text-[#16121d] transition hover:bg-amber-200 sm:px-4 sm:py-3"
+                  className="hover-btn-glow inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber-300 px-3.5 py-2.5 text-xs font-bold text-[#16121d] hover:bg-amber-200 sm:px-4 sm:py-3"
                 >
                   {addedMsg ? <Check className="h-4 w-4 shrink-0" /> : <Plus className="h-4 w-4 shrink-0" />}
                   {addedMsg ? t("onRequest.added") : t("onRequest.addBoq")}

@@ -266,7 +266,7 @@ export function HomePage() {
                   height={36}
                   loading="eager"
                   decoding="async"
-                  className="h-7 w-auto max-w-[124px] shrink-0 object-contain opacity-85 transition hover:opacity-100 sm:h-8"
+                  className="marquee-logo h-7 w-auto max-w-[124px] shrink-0 object-contain opacity-85 sm:h-8"
                 />
               </span>
             ))}

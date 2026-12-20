@@ -86,3 +86,121 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Signature plum & gold hover polish */
+.hover-card-luxe {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-card-luxe::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #5b1d48, #c4923e, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hover-card-luxe:hover {
+  transform: translateY(-4px);
+  border-color: rgba(91, 29, 72, 0.38);
+  box-shadow: 0 18px 36px -12px rgba(91, 29, 72, 0.16), 0 0 0 1px rgba(196, 146, 62, 0.18);
+}
+
+.hover-card-luxe:hover::before {
+  transform: scaleX(1);
+}
+
+.hover-card-dark {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background-color 0.28s ease;
+}
+
+.hover-card-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at 50% 0%, rgba(252, 211, 77, 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.hover-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(252, 211, 77, 0.45);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.55), 0 0 24px -10px rgba(252, 211, 77, 0.25);
+}
+
+.hover-card-dark:hover::after {
+  opacity: 1;
+}
+
+.hover-btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, background-color 0.22s ease;
+}
+
+.hover-btn-glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.hover-btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(91, 29, 72, 0.4);
+}
+
+.hover-btn-glow:hover::after {
+  left: 140%;
+}
+
+.marquee-logo {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+}
+
+.marquee-logo:hover {
+  transform: scale(1.12) translateY(-1px);
+  opacity: 1;
+  filter: drop-shadow(0 6px 10px rgba(91, 29, 72, 0.14));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-card-luxe,
+  .hover-card-luxe::before,
+  .hover-card-dark,
+  .hover-card-dark::after,
+  .hover-btn-glow,
+  .hover-btn-glow::after,
+  .marquee-logo {
+    transition: none !important;
+  }
+
+  .hover-card-luxe:hover,
+  .hover-card-dark:hover,
+  .hover-btn-glow:hover,
+  .marquee-logo:hover {
+    transform: none !important;
+  }
+}
