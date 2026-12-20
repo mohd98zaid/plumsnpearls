@@ -33,6 +33,7 @@ import { buildOrganizationSchema, buildWebsiteSchema, wrapGraph } from "../seo/c
 import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
+import { getBrandEasterEgg } from "../data/brandEasterEggs.js";
 
 const FAQS = [
   {
@@ -67,6 +68,7 @@ export function HomePage() {
   const [activeDomain, setActiveDomain] = useState("All");
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [hoveredBrand, setHoveredBrand] = useState(null);
 
   useEffect(() => {
     fetchProducts().then(setProducts);
@@ -253,12 +255,24 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. CLEAN OEM MARQUEE */}
-      <div className="border-b border-stone-200/80 bg-white py-3.5 sm:py-5" aria-label="Featured OEM Partners">
+      {/* 2. CLEAN OEM MARQUEE WITH HOVER EASTER EGGS */}
+      <div
+        className="relative border-b border-stone-200/80 bg-white py-3.5 sm:py-5"
+        aria-label="Featured OEM Partners"
+        onMouseLeave={() => setHoveredBrand(null)}
+      >
         <div className="marquee-mask overflow-hidden">
           <div className="animate-marquee flex w-max items-center gap-8 sm:gap-11">
             {[...marqueeBrands, ...marqueeBrands].map((b, i) => (
-              <span key={`${b.name}-${i}`} className="flex h-10 shrink-0 items-center justify-center px-1">
+              <Link
+                key={`${b.name}-${i}`}
+                to={lp(`/brands/${b.slug}`)}
+                onMouseEnter={() => setHoveredBrand(b)}
+                onFocus={() => setHoveredBrand(b)}
+                onBlur={() => setHoveredBrand(null)}
+                className="flex h-10 shrink-0 items-center justify-center rounded-xl px-2 transition hover:bg-[#5b1d48]/[0.05]"
+                aria-label={`${b.name}: ${getBrandEasterEgg(b)}`}
+              >
                 <img
                   src={resolveBrandLogo(b.logo_path)}
                   alt={`${b.name} OEM automation partner logo`}
@@ -268,9 +282,29 @@ export function HomePage() {
                   decoding="async"
                   className="marquee-logo h-7 w-auto max-w-[124px] shrink-0 object-contain opacity-85 sm:h-8"
                 />
-              </span>
+              </Link>
             ))}
           </div>
+        </div>
+
+        {/* Floating Easter-egg caption pill (zero layout shift) */}
+        <div
+          aria-live="polite"
+          className={`pointer-events-none absolute inset-x-0 -bottom-4 z-20 flex justify-center px-3 transition-all duration-250 ${
+            hoveredBrand ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+          }`}
+        >
+          {hoveredBrand && (
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-amber-300/40 bg-[#16101f]/95 px-3.5 py-1.5 text-[11px] text-white shadow-[0_12px_28px_-8px_rgba(22,16,31,0.55)] backdrop-blur-md sm:text-xs">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
+              <span className="shrink-0 font-display font-bold text-amber-300">
+                {hoveredBrand.name}
+              </span>
+              <span className="truncate text-stone-200">
+                {getBrandEasterEgg(hoveredBrand)}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
