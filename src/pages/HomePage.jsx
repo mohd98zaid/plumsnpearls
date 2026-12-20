@@ -15,7 +15,7 @@ import {
   Truck,
   Zap,
 } from "lucide-react";
-import heroImg from "../../img/hero_automation.jpg";
+import heroImg from "../../img/hero_automation.webp";
 import {
   CONTACT,
   SECTOR_ARCHITECTURE,
@@ -305,7 +305,7 @@ export function HomePage() {
                   alt={`${b.name} OEM automation partner logo`}
                   width={136}
                   height={36}
-                  loading="eager"
+                  loading={i < 6 ? "eager" : "lazy"}
                   decoding="async"
                   className="marquee-logo h-7 w-auto max-w-[124px] shrink-0 object-contain opacity-85 sm:h-8"
                 />

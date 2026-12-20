@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
-import logoImg from "../../img/logo.png";
+import logoImg from "../../img/logo.webp";
 import SeoHead from "../components/SeoHead.jsx";
 import { CONTACT, STATIC_BRANDS, STATIC_PRODUCTS } from "../catalog.js";
 import { buildLocalizedPath } from "../seo/config/languages.config.js";

@@ -20,7 +20,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import logoImg from "../../img/logo.png";
+import logoImg from "../../img/logo.webp";
 import {
   CONTACT,
   STATIC_BRANDS,
