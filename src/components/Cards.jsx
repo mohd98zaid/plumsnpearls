@@ -203,7 +203,7 @@ export function BrandDirectoryCard({ brand }) {
           )}
         </div>
       </div>
-      <p className="line-clamp-2 text-xs leading-relaxed text-stone-600">
+      <p className="line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-stone-600">
         {tBrandSpecialty(brand)}
       </p>
       <div className="mt-auto flex items-center gap-2 border-t border-stone-100 pt-3">

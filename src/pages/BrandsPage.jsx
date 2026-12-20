@@ -12,7 +12,8 @@ export function BrandsPage() {
   const { t, tDomain, tOrigin, tBrandSpecialty, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(639);
+  const isTabletOrBelow = useIsMobile(1023);
   const [searchParams] = useSearchParams();
   const [brands, setBrands] = useState(STATIC_BRANDS);
   const [domain, setDomain] = useState("All");
@@ -44,7 +45,7 @@ export function BrandsPage() {
     return domOk && txtOk;
   });
 
-  const collapseLimit = isMobile ? 3 : 8;
+  const collapseLimit = isMobile ? 3 : isTabletOrBelow ? 8 : 9;
   const isCollapsed = domain === "All" && !q && !showAll;
   const visibleBrands = isCollapsed ? filtered.slice(0, collapseLimit) : filtered;
 
@@ -180,7 +181,7 @@ export function BrandsPage() {
 
           {visibleBrands.length ? (
             <>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+              <div className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
                 {visibleBrands.map((b) => (
                   <BrandDirectoryCard key={b.id || b.name} brand={b} />
                 ))}

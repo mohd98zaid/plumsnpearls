@@ -208,7 +208,7 @@ export function AboutPage() {
                 {t("about.whoP2")}
               </p>
 
-              <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3">
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
                 {[
                   { icon: Layers, val: `${STATIC_BRANDS.length}+`, label: t("hero.statBrands") },
                   { icon: Building2, val: `${STATIC_PRODUCTS.length}+`, label: t("hero.statSkus") },
