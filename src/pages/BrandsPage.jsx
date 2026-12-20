@@ -86,75 +86,111 @@ export function BrandsPage() {
         noindex={Boolean(q)}
         jsonLd={brandsJsonLd}
       />
-      <section className="bg-arch-grid border-b border-stone-200/80 py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-4 flex items-center gap-2 text-xs font-medium text-stone-500">
+      <section className="bg-arch-grid relative overflow-hidden border-b border-stone-200/80 py-7 sm:py-10">
+        <div className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-[#5b1d48]/10 blur-[90px]" />
+        <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[#c4923e]/12 blur-[90px]" />
+        <div className="relative mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="mb-2.5 flex items-center gap-2 text-xs font-medium text-stone-500">
             <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
             <span>/</span>
             <span className="font-semibold text-[#5b1d48]">{t("pages.brandsCrumb")}</span>
           </div>
-          <h1 className="max-w-3xl text-3xl font-bold text-[#16121d] sm:text-5xl">
-            {t("pages.brandsTitle")}
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
-            {t("pages.brandsLead")}
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h1 className="text-2xl font-bold text-[#16121d] sm:text-4xl">
+                {t("pages.brandsTitle")}
+              </h1>
+              <p className="mt-2 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                {t("pages.brandsLead")}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="rounded-full border border-[#5b1d48]/20 bg-white px-3 py-1 text-[11px] font-bold text-[#5b1d48] shadow-xs">
+                {brands.length}+ {t("nav.brands")}
+              </span>
+              <span className="rounded-full border border-stone-200 bg-white px-3 py-1 text-[11px] font-semibold text-stone-700 shadow-xs">
+                {domains.length - 1} Sectors
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5" role="tablist">
-              {domains.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  role="tab"
-                  aria-selected={domain === d}
-                  onClick={() => setDomain(d)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
-                    domain === d
-                      ? "bg-[#16121d] text-white"
-                      : "border border-stone-200 bg-[#faf9f6] text-stone-600 hover:border-[#5b1d48] hover:text-[#5b1d48]"
-                  }`}
-                >
-                  {tDomain(d)}
-                </button>
-              ))}
+      <section className="bg-white py-6 sm:py-10">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0" role="tablist">
+              {domains.map((d) => {
+                const cnt = d === "All" ? brands.length : brands.filter((b) => b.domain === d).length;
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    role="tab"
+                    aria-selected={domain === d}
+                    onClick={() => setDomain(d)}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                      domain === d
+                        ? "bg-[#16121d] text-white shadow-xs"
+                        : "border border-stone-200 bg-[#faf9f6] text-stone-600 hover:border-[#5b1d48] hover:text-[#5b1d48]"
+                    }`}
+                  >
+                    <span>{tDomain(d)}</span>
+                    <span
+                      className={`rounded-full px-1.5 font-mono text-[10px] ${
+                        domain === d ? "bg-amber-300/20 text-amber-200" : "bg-white text-stone-500"
+                      }`}
+                    >
+                      {cnt}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <div className="relative w-full shrink-0 lg:w-72">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5b1d48]/70" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("brands.searchPlaceholder")}
-                className="w-full rounded-full border border-stone-200 bg-[#faf9f6] py-2.5 pl-10 pr-4 text-sm text-[#16121d] outline-none focus:border-[#5b1d48] focus:bg-white"
+                className="w-full rounded-full border border-stone-200 bg-[#faf9f6] py-2 pl-10 pr-4 text-xs text-[#16121d] outline-none transition focus:border-[#5b1d48] focus:bg-white sm:text-sm"
               />
             </div>
           </div>
 
-          <div className="mb-5">
+          <div className="mb-3.5 flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-stone-500">
               {t("brands.showingCount", { shown: visibleBrands.length, filtered: filtered.length, total: brands.length })}
             </p>
+            {(domain !== "All" || q) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setDomain("All");
+                  setQuery("");
+                }}
+                className="text-xs font-semibold text-[#5b1d48] hover:underline"
+              >
+                Reset
+              </button>
+            )}
           </div>
 
           {visibleBrands.length ? (
             <>
-              <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
                 {visibleBrands.map((b) => (
                   <BrandDirectoryCard key={b.id || b.name} brand={b} />
                 ))}
               </div>
               {domain === "All" && !q && filtered.length > collapseLimit && (
-                <div className="mt-8 flex justify-center">
+                <div className="mt-6 flex justify-center">
                   <button
                     type="button"
                     onClick={() => setShowAll((v) => !v)}
-                    className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-[#faf9f6] px-6 py-3 text-xs font-bold text-[#16121d] transition hover:border-[#16121d]"
+                    className="hover-btn-glow inline-flex items-center gap-2 rounded-full border border-[#5b1d48]/25 bg-[#faf9f6] px-6 py-2.5 text-xs font-bold text-[#16121d] hover:border-[#5b1d48] hover:bg-[#5b1d48] hover:text-white"
                   >
                     {showAll
                       ? t("pages.brandsCollapse")
@@ -164,7 +200,7 @@ export function BrandsPage() {
               )}
             </>
           ) : (
-            <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-10 text-center">
+            <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-8 text-center">
               <h3 className="text-lg font-bold text-[#16121d]">{t("brands.noMatchTitle", { query })}</h3>
               <p className="mt-2 text-sm text-stone-600">
                 {t("brands.noMatchDesc")}
@@ -174,31 +210,35 @@ export function BrandsPage() {
         </div>
       </section>
 
-      <section className="py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-[#16101f] p-8 text-white sm:p-10">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
+      <section className="py-6 sm:py-10">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="bg-dark-grid relative flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-[24px] border border-white/10 bg-[#16101f] p-6 text-white sm:p-8">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/50 to-transparent"
+            />
+            <div className="relative">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-amber-300">
                 {t("brands.ctaEyebrow")}
               </span>
-              <h2 className="mt-1 text-2xl font-bold">{t("brands.ctaTitle")}</h2>
-              <p className="mt-1 text-sm text-stone-300">
+              <h2 className="mt-1 text-xl font-bold sm:text-2xl">{t("brands.ctaTitle")}</h2>
+              <p className="mt-1 text-xs text-stone-300 sm:text-sm">
                 {t("brands.ctaDesc")}
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="relative flex flex-wrap gap-2.5">
               <a
                 href={`https://wa.me/${CONTACT.whatsappNumber}`}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-xs font-bold text-white hover:bg-emerald-500"
+                className="hover-btn-glow inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500"
               >
                 <MessageCircle className="h-4 w-4" />
                 {t("brands.ctaWaBtn")}
               </a>
               <Link
                 to={lp("/contact")}
-                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-xs font-bold text-[#16121d] hover:bg-amber-200"
+                className="hover-btn-glow inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2.5 text-xs font-bold text-[#16121d] hover:bg-amber-200"
               >
                 {t("brands.ctaRfqBtn")}
               </Link>

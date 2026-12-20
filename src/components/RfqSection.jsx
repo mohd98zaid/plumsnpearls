@@ -4,7 +4,7 @@ import { CONTACT } from "../catalog.js";
 import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useLang } from "../context/LanguageContext.jsx";
 
-export function RfqSection({ id = "contact", showMap = false }) {
+export function RfqSection({ id = "contact", showMap = false, hideHeader = false }) {
   const { t, tObj, lang } = useLang();
   const [copiedKey, setCopiedKey] = useState("");
   const mapContainerRef = useRef(null);
@@ -102,17 +102,19 @@ export function RfqSection({ id = "contact", showMap = false }) {
   return (
     <section id={id} className="border-t border-stone-200 bg-white py-7 text-[#16121d] sm:py-16">
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-        <div className="mb-5 max-w-2xl sm:mb-9">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
-            {t("rfq.eyebrow")}
-          </span>
-          <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#16121d] sm:mt-2 sm:text-4xl">
-            {t("rfq.title")}
-          </h2>
-          <p className="mt-2 text-xs text-stone-600 sm:mt-3 sm:text-base">
-            {t("rfq.subtitle")}
-          </p>
-        </div>
+        {!hideHeader && (
+          <div className="mb-5 max-w-2xl sm:mb-9">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              {t("rfq.eyebrow")}
+            </span>
+            <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#16121d] sm:mt-2 sm:text-4xl">
+              {t("rfq.title")}
+            </h2>
+            <p className="mt-2 text-xs text-stone-600 sm:mt-3 sm:text-base">
+              {t("rfq.subtitle")}
+            </p>
+          </div>
+        )}
 
         <div className="grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-start">
           <div className="grid min-w-0 gap-2.5 sm:gap-3.5 lg:col-span-5">
@@ -324,20 +326,35 @@ export function RfqSection({ id = "contact", showMap = false }) {
         </div>
 
         {showMap && (
-          <div
-            ref={mapContainerRef}
-            className="mt-6 h-80 w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 shadow-sm sm:mt-10 sm:h-[420px] sm:rounded-3xl"
-          >
-            <iframe
-              key={mapRenderKey}
-              title="Plums and Pearls FZE LLC · Deira, Dubai Location Map"
-              src="https://maps.google.com/maps?q=Plums+and+Pearls+FZE+LLC,+Al+Murar,+Dubai&ll=25.2785812,55.3121585&z=18&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="100%"
-              style={{ width: "100%", height: "100%", display: "block" }}
-              className="border-0"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm sm:mt-8 sm:rounded-3xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/80 bg-[#faf9f6] px-4 py-3 sm:px-5">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#5b1d48]" />
+                <span className="text-xs font-bold text-[#16121d] sm:text-sm">
+                  {t("footer.addressLine1")} · {t("footer.addressLine2")}
+                </span>
+              </div>
+              <a
+                href={CONTACT.mapsUrl}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1 rounded-full border border-[#5b1d48]/25 bg-white px-3 py-1 text-[11px] font-bold text-[#5b1d48] transition hover:bg-[#5b1d48] hover:text-white"
+              >
+                {t("rfq.openMaps")}
+              </a>
+            </div>
+            <div ref={mapContainerRef} className="h-72 w-full bg-stone-100 sm:h-[380px]">
+              <iframe
+                key={mapRenderKey}
+                title="Plums and Pearls FZE LLC · Deira, Dubai Location Map"
+                src="https://maps.google.com/maps?q=Plums+and+Pearls+FZE+LLC,+Al+Murar,+Dubai&ll=25.2785812,55.3121585&z=18&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ width: "100%", height: "100%", display: "block" }}
+                className="border-0"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
         )}
       </div>

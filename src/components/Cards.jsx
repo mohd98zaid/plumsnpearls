@@ -177,61 +177,64 @@ export function BrandDirectoryCard({ brand }) {
   };
 
   return (
-    <article className="group hover-card-luxe flex flex-col gap-5 rounded-3xl border border-stone-200/80 bg-white p-6 sm:flex-row sm:items-center">
-      <Link
-        to={brandHref}
-        className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl border border-stone-100 bg-white p-3 sm:w-36"
-      >
-        <BrandVisual brand={brand} />
-      </Link>
-      <div className="min-w-0 flex-1">
-        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5b1d48]">
-            {brand.domain ? tDomain(brand.domain) : t("brands.oemPartner")}
-          </span>
+    <article className="group hover-card-luxe flex h-full flex-col gap-3 rounded-2xl border border-stone-200/80 bg-white p-4 sm:p-5">
+      <div className="flex items-center gap-3">
+        <Link
+          to={brandHref}
+          className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-stone-100 bg-[#faf9f6]/60 p-2 transition group-hover:border-[#5b1d48]/20 group-hover:bg-white"
+        >
+          <BrandVisual brand={brand} />
+        </Link>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="truncate text-[10px] font-bold uppercase tracking-wider text-[#5b1d48]">
+              {brand.domain ? tDomain(brand.domain) : t("brands.oemPartner")}
+            </span>
+          </div>
+          <h3 className="mt-0.5 truncate text-base font-bold text-[#16121d]">
+            <Link to={brandHref} className="transition-colors hover:text-[#5b1d48]">
+              {brand.name}
+            </Link>
+          </h3>
           {brand.origin && (
-            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-medium text-stone-600">
+            <span className="mt-1 inline-block rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-medium text-stone-600">
               {tOrigin(brand.origin)}
             </span>
           )}
         </div>
-        <h3 className="text-lg font-bold text-[#16121d]">
-          <Link to={brandHref} className="hover:text-[#5b1d48]">
-            {brand.name}
-          </Link>
-        </h3>
-        <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
-          {tBrandSpecialty(brand)}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Link
-            to={brandHref}
-            className="inline-flex items-center gap-1 rounded-full bg-[#16121d] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#5b1d48]"
-          >
-            {t("brands.viewLines", { name: brand.name })}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-          <button
-            type="button"
-            onClick={handleQuoteBrand}
-            className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#16121d] transition hover:border-[#5b1d48]"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            {t("brands.addToBoq")}
-          </button>
-          <a
-            href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
-              `Hi Plums & Pearls, I am looking for ${brand.name} components.`
-            )}`}
-            target="_blank"
-            rel="noopener"
-            onClick={() => trackSeoEvent("click_whatsapp", { brand: brand.name })}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5b1d48] hover:underline"
-          >
-            {t("brands.whatsappDesk")}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
+      </div>
+      <p className="line-clamp-2 text-xs leading-relaxed text-stone-600">
+        {tBrandSpecialty(brand)}
+      </p>
+      <div className="mt-auto flex items-center gap-2 border-t border-stone-100 pt-3">
+        <Link
+          to={brandHref}
+          className="hover-btn-glow inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#16121d] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#5b1d48]"
+        >
+          <span className="truncate">{t("brands.viewLines", { name: brand.name })}</span>
+          <ArrowUpRight className="h-3 w-3 shrink-0" />
+        </Link>
+        <button
+          type="button"
+          onClick={handleQuoteBrand}
+          className="inline-flex shrink-0 items-center justify-center gap-1 rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#16121d] transition hover:border-[#5b1d48] hover:text-[#5b1d48]"
+          aria-label={`${t("brands.addToBoq")} ${brand.name}`}
+        >
+          <Plus className="h-3 w-3" />
+          <span className="hidden sm:inline">{t("brands.addToBoq")}</span>
+        </button>
+        <a
+          href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
+            `Hi Plums & Pearls, I am looking for ${brand.name} components.`
+          )}`}
+          target="_blank"
+          rel="noopener"
+          onClick={() => trackSeoEvent("click_whatsapp", { brand: brand.name })}
+          className="inline-flex shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+          aria-label={`${t("brands.whatsappDesk")} ${brand.name}`}
+        >
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
       </div>
     </article>
   );

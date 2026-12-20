@@ -368,7 +368,7 @@ export const TRANSLATIONS = {
       "closeAria": "Close quick view"
     },
     "searchModal": {
-      "placeholder": "Search {count}+ hardware SKUs, 84 OEM brands, KNX, DALI-2...",
+      "placeholder": "Search {count}+ hardware SKUs, 97 OEM brands, KNX, DALI-2...",
       "hardwareSkus": "Hardware SKUs ({count} matches)",
       "viewAll": "View all {count}",
       "oemPartners": "OEM Brand Partners",
@@ -913,7 +913,7 @@ export const TRANSLATIONS = {
       "closeAria": "إغلاق المعاينة"
     },
     "searchModal": {
-      "placeholder": "ابحث في {count}+ منتجاً، 84 علامة OEM، KNX، DALI-2...",
+      "placeholder": "ابحث في {count}+ منتجاً، 97 علامة OEM، KNX، DALI-2...",
       "hardwareSkus": "المنتجات المتطابقة ({count})",
       "viewAll": "عرض الكل ({count})",
       "oemPartners": "العلامات التجارية المعتمدة",
@@ -1458,7 +1458,7 @@ export const TRANSLATIONS = {
       "closeAria": "Fermer l'aperçu"
     },
     "searchModal": {
-      "placeholder": "Rechercher {count}+ références, 84 marques OEM, KNX, DALI-2...",
+      "placeholder": "Rechercher {count}+ références, 97 marques OEM, KNX, DALI-2...",
       "hardwareSkus": "Références Matériel ({count} résultats)",
       "viewAll": "Voir tout ({count})",
       "oemPartners": "Partenaires OEM",
@@ -2003,7 +2003,7 @@ export const TRANSLATIONS = {
       "closeAria": "Vorschau schließen"
     },
     "searchModal": {
-      "placeholder": "{count}+ Artikel, 84 OEM-Marken, KNX, DALI-2 suchen...",
+      "placeholder": "{count}+ Artikel, 97 OEM-Marken, KNX, DALI-2 suchen...",
       "hardwareSkus": "Passende Artikel ({count})",
       "viewAll": "Alle {count} zeigen",
       "oemPartners": "OEM-Markenpartner",
@@ -2548,7 +2548,7 @@ export const TRANSLATIONS = {
       "closeAria": "Cerrar vista rápida"
     },
     "searchModal": {
-      "placeholder": "Buscar {count}+ artículos, 84 marcas OEM, KNX, DALI-2...",
+      "placeholder": "Buscar {count}+ artículos, 97 marcas OEM, KNX, DALI-2...",
       "hardwareSkus": "Equipos en Catálogo ({count} resultados)",
       "viewAll": "Ver todos ({count})",
       "oemPartners": "Marcas OEM Asociadas",
@@ -3093,7 +3093,7 @@ export const TRANSLATIONS = {
       "closeAria": "त्वरित दृश्य बंद करें"
     },
     "searchModal": {
-      "placeholder": "{count}+ हार्डवेयर SKU, 84 OEM ब्रांड्स, KNX, DALI-2 खोजें...",
+      "placeholder": "{count}+ हार्डवेयर SKU, 97 OEM ब्रांड्स, KNX, DALI-2 खोजें...",
       "hardwareSkus": "कैटलॉग उत्पाद ({count} परिणाम)",
       "viewAll": "सभी {count} देखें",
       "oemPartners": "OEM ब्रांड पार्टनर्स",

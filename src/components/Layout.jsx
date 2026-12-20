@@ -9,6 +9,7 @@ import {
   Globe,
   Home,
   Mail,
+  MapPin,
   MessageCircle,
   Minus,
   Package,
@@ -24,6 +25,7 @@ import {
   CONTACT,
   STATIC_BRANDS,
   STATIC_PRODUCTS,
+  resolveBrandLogo,
   resolveProductImg,
 } from "../catalog.js";
 import { buildLocalizedPath, stripLangPrefix } from "../seo/config/languages.config.js";
@@ -403,8 +405,9 @@ function QuickViewModal() {
 
 function QuickSearchModal() {
   const { searchOpen, setSearchOpen, requestProduct } = useBoq();
-  const { t, tDomain, tProductName, lang } = useLang();
+  const { t, tCat, tDomain, tProductName, lang } = useLang();
   const [q, setQ] = useState("");
+  const [scope, setScope] = useState("all");
   const navigate = useNavigate();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
@@ -435,15 +438,15 @@ function QuickSearchModal() {
       p.protocols.toLowerCase().includes(term) ||
       p.brandRefs.toLowerCase().includes(term)
   );
-  const productMatches = allProductMatches.slice(0, 8);
-
-  const brandMatches = STATIC_BRANDS.filter(
+  const allBrandMatches = STATIC_BRANDS.filter(
     (b) =>
       !term ||
       b.name.toLowerCase().includes(term) ||
       b.domain.toLowerCase().includes(term) ||
       b.origin.toLowerCase().includes(term)
-  ).slice(0, 5);
+  );
+  const productMatches = allProductMatches.slice(0, scope === "products" ? 12 : 6);
+  const brandMatches = allBrandMatches.slice(0, scope === "brands" ? 12 : 4);
 
   const go = (path) => {
     setSearchOpen(false);
@@ -463,99 +466,213 @@ function QuickSearchModal() {
     }
   };
 
+  const showProducts = scope !== "brands";
+  const showBrands = scope !== "products";
+
   return (
-    <div className="fixed inset-0 z-[1260] flex items-start justify-center bg-black/55 p-4 pt-20 backdrop-blur-md">
+    <div className="fixed inset-0 z-[1260] flex items-start justify-center bg-[#120d19]/65 p-3 pt-12 backdrop-blur-md sm:p-4 sm:pt-16">
       <div className="absolute inset-0" onClick={() => setSearchOpen(false)} />
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-stone-200 bg-white text-[#16121d] shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-stone-200 px-5 py-4">
-          <Search className="h-4 w-4 text-[#5b1d48]" />
-          <input
-            type="search"
-            autoFocus
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t("searchModal.placeholder", { count: STATIC_PRODUCTS.length })}
-            className="flex-1 bg-transparent text-sm text-[#16121d] placeholder:text-stone-400 focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => setSearchOpen(false)}
-            className="rounded-lg border border-stone-200 px-2 py-1 font-mono text-[10px] text-stone-500"
-          >
-            ESC
-          </button>
+      <div className="relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/60 bg-white text-[#16121d] shadow-[0_32px_90px_-16px_rgba(22,16,31,0.55),0_0_0_1px_rgba(91,29,72,0.1)]">
+        {/* Top gradient hairline */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#5b1d48] to-amber-400/70"
+        />
+
+        {/* Sleek borderless search bar with subtle plum wrapper focus */}
+        <div className="border-b border-stone-200/80 bg-[#faf9f6]/90 px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-stone-200/90 bg-white px-3.5 py-2 shadow-xs transition focus-within:border-[#5b1d48]/45 focus-within:ring-2 focus-within:ring-[#5b1d48]/12">
+            <Search className="h-4 w-4 shrink-0 text-[#5b1d48]" />
+            <input
+              type="search"
+              autoFocus
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={t("searchModal.placeholder", { count: STATIC_PRODUCTS.length })}
+              className="flex-1 bg-transparent text-sm text-[#16121d] placeholder:text-stone-400 focus:outline-none focus-visible:!outline-none"
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => setQ("")}
+                className="rounded-full p-1 text-stone-400 transition hover:bg-stone-100 hover:text-[#16121d]"
+                aria-label="Clear search"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(false)}
+              className="shrink-0 rounded-lg border border-stone-200 bg-stone-50 px-2 py-1 font-mono text-[10px] font-semibold text-stone-500 transition hover:border-[#5b1d48]/30 hover:text-[#5b1d48]"
+            >
+              ESC
+            </button>
+          </div>
+
+          {/* Scope filter chips */}
+          <div className="mt-2.5 flex items-center gap-1.5">
+            {[
+              { id: "all", label: tCat("All"), count: allProductMatches.length + allBrandMatches.length },
+              { id: "products", label: t("nav.products"), count: allProductMatches.length },
+              { id: "brands", label: t("nav.brands"), count: allBrandMatches.length },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setScope(tab.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                  scope === tab.id
+                    ? "bg-[#16121d] text-white shadow-xs"
+                    : "border border-stone-200 bg-white text-stone-600 hover:border-[#5b1d48]/40 hover:text-[#5b1d48]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0 font-mono text-[10px] ${
+                    scope === tab.id ? "bg-amber-300/20 text-amber-200" : "bg-stone-100 text-stone-500"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="max-h-96 space-y-5 overflow-y-auto p-5">
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
-                {t("searchModal.hardwareSkus", { count: allProductMatches.length })}
-              </p>
-              {allProductMatches.length > 8 && (
-                <button
-                  type="button"
-                  onClick={() => go(`/products${term ? `?q=${encodeURIComponent(q.trim())}` : ""}`)}
-                  className="text-xs font-semibold text-[#5b1d48] underline"
-                >
-                  {t("searchModal.viewAll", { count: allProductMatches.length })} &rarr;
-                </button>
-              )}
-            </div>
-            <div className="space-y-1">
-              {productMatches.map((p) => (
-                <button
-                  key={p.static_id}
-                  type="button"
-                  onClick={() => go(`/product/${p.static_id}`)}
-                  className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-stone-100"
-                >
-                  <span className="truncate font-semibold text-[#16121d]">{tProductName(p)}</span>
-                  <span className="shrink-0 text-xs text-stone-500">{p.brandRefs}</span>
-                </button>
-              ))}
-              {term && productMatches.length === 0 && (
-                <p className="rounded-xl bg-stone-50 px-3 py-2.5 text-xs text-stone-600">
-                  {t("searchModal.noMatches", { query: q.trim() })}
+        {/* Scrollable results body */}
+        <div className="thin-scroll flex-1 space-y-4 overflow-y-auto p-3.5 sm:p-4">
+          {showProducts && (
+            <div>
+              <div className="mb-2 flex items-center justify-between px-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#5b1d48]">
+                  {t("searchModal.hardwareSkus", { count: allProductMatches.length })}
                 </p>
-              )}
+                {allProductMatches.length > productMatches.length && (
+                  <button
+                    type="button"
+                    onClick={() => go(`/products${term ? `?q=${encodeURIComponent(q.trim())}` : ""}`)}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5b1d48] hover:underline"
+                  >
+                    {t("searchModal.viewAll", { count: allProductMatches.length })}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+              <div className="grid gap-1 sm:grid-cols-1">
+                {productMatches.map((p) => (
+                  <button
+                    key={p.static_id}
+                    type="button"
+                    onClick={() => go(`/product/${p.static_id}`)}
+                    className="group flex w-full items-center gap-3 rounded-2xl border border-transparent px-2.5 py-2 text-left transition hover:border-[#5b1d48]/18 hover:bg-[#5b1d48]/[0.04]"
+                  >
+                    <img
+                      src={resolveProductImg(p.image_path)}
+                      alt=""
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      className="h-10 w-10 shrink-0 rounded-xl border border-stone-200/80 bg-stone-100 object-cover transition-transform duration-200 group-hover:scale-105"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-[#16121d] transition-colors group-hover:text-[#5b1d48] sm:text-sm">
+                        {tProductName(p)}
+                      </p>
+                      <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-stone-500">
+                        <span className="rounded bg-stone-100 px-1.5 py-0 font-semibold text-stone-600">
+                          {tCat(p.category)}
+                        </span>
+                        <span className="truncate">{p.brandRefs}</span>
+                      </p>
+                    </div>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-stone-300 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#5b1d48]" />
+                  </button>
+                ))}
+                {term && productMatches.length === 0 && (
+                  <p className="rounded-2xl border border-stone-200/80 bg-[#faf9f6] px-3.5 py-3 text-xs text-stone-600">
+                    {t("searchModal.noMatches", { query: q.trim() })}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
-          <div>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-stone-500">
-              {t("searchModal.oemPartners")}
-            </p>
-            <div className="space-y-1">
-              {brandMatches.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => go(`/brands/${b.slug}`)}
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-stone-100"
-                >
-                  <span className="font-semibold text-[#16121d]">{b.name}</span>
-                  <span className="text-xs text-stone-500">{tDomain(b.domain)}</span>
-                </button>
-              ))}
+          {showBrands && (
+            <div>
+              <div className="mb-2 flex items-center justify-between px-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                  {t("searchModal.oemPartners")}
+                </p>
+                {allBrandMatches.length > brandMatches.length && (
+                  <button
+                    type="button"
+                    onClick={() => go(`/brands${term ? `?q=${encodeURIComponent(q.trim())}` : ""}`)}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5b1d48] hover:underline"
+                  >
+                    {t("searchModal.viewAll", { count: allBrandMatches.length })}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+              <div className="grid gap-1.5 sm:grid-cols-2">
+                {brandMatches.map((b) => {
+                  const logo = resolveBrandLogo(b.logo_path);
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => go(`/brands/${b.slug}`)}
+                      className="group flex w-full items-center gap-2.5 rounded-2xl border border-stone-200/70 bg-white px-2.5 py-2 text-left transition hover:border-[#5b1d48]/30 hover:bg-[#5b1d48]/[0.03]"
+                    >
+                      <span className="flex h-8 w-12 shrink-0 items-center justify-center rounded-lg border border-stone-100 bg-white p-1">
+                        {logo ? (
+                          <img src={logo} alt="" width={40} height={24} loading="lazy" className="max-h-5 w-auto object-contain" />
+                        ) : (
+                          <span className="text-[10px] font-bold text-[#5b1d48]">{b.name.slice(0, 3)}</span>
+                        )}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-bold text-[#16121d] group-hover:text-[#5b1d48]">{b.name}</p>
+                        <p className="truncate text-[10px] text-stone-500">{tDomain(b.domain)}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           {term && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#5b1d48]/20 bg-[#faf9f6] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#5b1d48]/20 bg-[#faf9f6] p-3">
               <span className="text-xs font-medium text-stone-700">
                 {t("searchModal.requestPrompt", { query: q.trim() })}
               </span>
               <button
                 type="button"
                 onClick={handleRequestFromSearch}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#5b1d48] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#461537]"
+                className="hover-btn-glow inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#5b1d48] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#461537]"
               >
                 {t("searchModal.requestBtn", { query: q.trim() })}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
+        </div>
+
+        {/* Clean modal footer */}
+        <div className="flex items-center justify-between border-t border-stone-200/80 bg-[#faf9f6]/90 px-4 py-2 text-[11px] text-stone-500 sm:px-5">
+          <span className="flex items-center gap-1.5">
+            <kbd className="rounded border border-stone-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-stone-600">Ctrl+K</kbd>
+            <span>{t("header.search")}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => go("/sourcing")}
+            className="font-semibold text-[#5b1d48] hover:underline"
+          >
+            {t("footer.productsOnRequest")} &rarr;
+          </button>
         </div>
       </div>
     </div>
@@ -666,33 +783,66 @@ export function SiteLayout({ children }) {
 
       <main id="main-content">{children}</main>
 
-      {/* Dark Architectural Footer with mobile floating taskbar clearance */}
+      {/* Compact Dark Architectural Footer with mobile floating taskbar clearance */}
       <footer
-        className="border-t border-white/10 bg-[#120d19] pb-28 pt-16 text-stone-400 lg:pb-12"
+        className="relative overflow-hidden border-t border-white/10 bg-[#120d19] pb-24 pt-9 text-stone-400 lg:pb-6 lg:pt-10"
         role="contentinfo"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <Link to={lp("/")} className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1">
-                  <img src={logoImg} alt="Plums and Pearls Logo" width={40} height={40} loading="lazy" className="h-full w-full object-contain" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/45 to-transparent"
+        />
+        <div className="pointer-events-none absolute -top-24 left-1/4 h-48 w-96 rounded-full bg-[#5b1d48]/22 blur-[90px]" />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-7 border-b border-white/10 pb-7 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <Link to={lp("/")} className="inline-flex items-center gap-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1 shadow-xs">
+                  <img src={logoImg} alt="Plums and Pearls Logo" width={36} height={36} loading="lazy" className="h-full w-full object-contain" />
                 </div>
                 <div>
                   <div className="font-display text-sm font-bold text-white">Plums &amp; Pearls</div>
-                  <div className="text-[11px] font-medium text-amber-300">
+                  <div className="text-[10px] font-semibold tracking-wide text-amber-300">
                     FZE LLC · Dubai, UAE
                   </div>
                 </div>
               </Link>
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-stone-400">
+              <p className="mt-3 max-w-xs text-xs leading-relaxed text-stone-400">
                 {t("footer.blurb")}
               </p>
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                <a
+                  href={`https://wa.me/${CONTACT.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
+                >
+                  <MessageCircle className="h-3 w-3" />
+                  {t("header.whatsapp")}
+                </a>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-stone-200 transition hover:border-amber-300/40 hover:text-amber-200"
+                >
+                  <Mail className="h-3 w-3" />
+                  Email
+                </a>
+                <a
+                  href={CONTACT.mapsUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-stone-200 transition hover:border-amber-300/40 hover:text-amber-200"
+                >
+                  <MapPin className="h-3 w-3" />
+                  Maps
+                </a>
+              </div>
             </div>
 
-            <div>
-              <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.explore")}</h4>
-              <ul className="space-y-2.5 text-xs">
+            <div className="lg:col-span-3">
+              <h4 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-white">{t("footer.explore")}</h4>
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
                 <li><Link to={lp("/")} className="footer-link">{t("nav.home")}</Link></li>
                 <li><Link to={lp("/about")} className="footer-link">{t("nav.about")}</Link></li>
                 <li><Link to={lp("/brands")} className="footer-link">{t("nav.brands")}</Link></li>
@@ -700,34 +850,32 @@ export function SiteLayout({ children }) {
                 <li><Link to={lp("/sourcing")} className="footer-link">{t("footer.productsOnRequest")}</Link></li>
                 <li><Link to={lp("/knowledge")} className="footer-link">{t("footer.knowledgeCenter")}</Link></li>
                 <li><Link to={lp("/contact")} className="footer-link">{t("nav.contact")}</Link></li>
-                <li><Link to={lp("/terms")} className="footer-link">{t("footer.terms")}</Link></li>
               </ul>
             </div>
 
-            <div>
-              <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.categories")}</h4>
-              <ul className="space-y-2.5 text-xs">
+            <div className="lg:col-span-3">
+              <h4 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-white">{t("footer.categories")}</h4>
+              <ul className="space-y-1.5 text-xs">
                 <li><Link to={lp("/categories/knx-automation")} className="footer-link">{t("footer.catAutomation")}</Link></li>
                 <li><Link to={lp("/categories/industrial-plc")} className="footer-link">{t("footer.catControl")}</Link></li>
-                <li><Link to={lp("/categories/knx-actuators")} className="footer-link">{t("footer.catMotion")}</Link></li>
                 <li><Link to={lp("/categories/switchgear")} className="footer-link">{t("footer.catSwitchgear")}</Link></li>
-                <li><Link to={lp("/categories/din-rail-power-supplies")} className="footer-link">{t("footer.catPower")}</Link></li>
-                <li><Link to={lp("/categories")} className="footer-link text-amber-300">{t("footer.allCategories")}</Link></li>
+                <li><Link to={lp("/categories/ac-motors-and-bearings")} className="footer-link">AC Motors &amp; Bearings</Link></li>
+                <li><Link to={lp("/categories")} className="footer-link font-semibold text-amber-300">{t("footer.allCategories")}</Link></li>
               </ul>
             </div>
 
-            <div>
-              <h4 className="mb-3 font-display text-sm font-bold text-white">{t("footer.office")}</h4>
-              <ul className="space-y-2.5 text-xs">
-                <li>{t("footer.addressLine1")}</li>
+            <div className="lg:col-span-2">
+              <h4 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-white">{t("footer.office")}</h4>
+              <ul className="space-y-1.5 text-xs">
+                <li className="text-stone-300">{t("footer.addressLine1")}</li>
                 <li>{t("footer.addressLine2")}</li>
                 <li>
-                  <a href="tel:+971558652898" className="text-stone-200 hover:text-amber-300">
+                  <a href="tel:+971558652898" className="font-medium text-stone-200 transition hover:text-amber-300">
                     +971 55 865 2898
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${CONTACT.email}`} className="text-stone-200 hover:text-amber-300">
+                  <a href={`mailto:${CONTACT.email}`} className="break-all text-stone-300 transition hover:text-amber-300">
                     {CONTACT.email}
                   </a>
                 </li>
@@ -735,12 +883,13 @@ export function SiteLayout({ children }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-stone-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-4 text-[11px] text-stone-500">
             <p>&copy; {new Date().getFullYear()} {t("footer.rights")}</p>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link to={lp("/terms")} className="text-stone-400 underline-offset-4 hover:text-white hover:underline">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link to={lp("/terms")} className="text-stone-400 underline-offset-4 transition hover:text-amber-300 hover:underline">
                 {t("footer.terms")}
               </Link>
+              <span className="text-stone-600">·</span>
               <span>{t("footer.serving")}</span>
             </div>
           </div>

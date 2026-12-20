@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
-import heroImg from "../../img/hero_automation.jpg";
 import logoImg from "../../img/logo.png";
 import SeoHead from "../components/SeoHead.jsx";
 import { CONTACT, STATIC_BRANDS, STATIC_PRODUCTS } from "../catalog.js";
@@ -123,41 +122,70 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-[26px] border border-stone-200 bg-[#16101f] p-2 shadow-[0_24px_60px_rgba(22,18,29,0.14)]">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[20px]">
-                  <img
-                    src={heroImg}
-                    alt="KNX automation panel and Dubai engineering hub showcase"
-                    width={960}
-                    height={600}
-                    loading="eager"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#16101f]/90 via-[#16101f]/20 to-transparent" />
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#120d19]/85 px-3.5 py-2.5 text-white backdrop-blur-xl">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
-                        <img src={logoImg} alt="Plums and Pearls Emblem" width={36} height={36} className="h-full w-full object-contain" />
+              <div className="bg-dark-grid relative overflow-hidden rounded-[26px] border border-[#5b1d48]/30 bg-[#16101f] p-5 text-white shadow-[0_24px_60px_rgba(22,18,29,0.18)] sm:p-6">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent"
+                />
+                <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#7a2460]/45 blur-[65px]" />
+                <div className="pointer-events-none absolute -bottom-12 -left-10 h-40 w-40 rounded-full bg-amber-400/20 blur-[65px]" />
+
+                <div className="relative flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-200">
+                    <Building2 className="h-3 w-3" />
+                    Deira, Dubai · Trade Desk
+                  </span>
+                  <span className="rounded-full border border-emerald-400/25 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                    10:00 - 18:00 GST
+                  </span>
+                </div>
+
+                <div className="relative mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+                  {[
+                    { icon: Layers, title: "KNX & Smart Building", sub: "Keypads, Actuators, DALI-2" },
+                    { icon: Cpu, title: "Industrial PLC & Drives", sub: "SCADA, I/O, Switchgear" },
+                    { icon: Zap, title: "AC Motors & Bearings", sub: "IEC/NEMA & Industrial Units" },
+                    { icon: Server, title: "Enterprise IT on RFQ", sub: "Switches, Racks, UPS, CCTV" },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.title}
+                        className="group hover-card-dark rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-sm sm:p-3.5"
+                      >
+                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200 transition group-hover:scale-105 group-hover:bg-amber-300/25">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <p className="mt-2.5 text-xs font-bold text-white sm:text-sm">{item.title}</p>
+                        <p className="mt-0.5 text-[11px] text-stone-300">{item.sub}</p>
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
-                          {t("about.hqLabel")}
-                        </p>
-                        <p className="truncate text-xs font-bold text-white sm:text-sm">
-                          {t("footer.addressLine1")}, {t("about.hqCity")}
-                        </p>
-                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="relative mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#120d19]/90 px-3.5 py-2.5 backdrop-blur-xl">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-1">
+                      <img src={logoImg} alt="Plums and Pearls Emblem" width={32} height={32} className="h-full w-full object-contain" />
                     </div>
-                    <a
-                      href={`https://wa.me/${CONTACT.whatsappNumber}`}
-                      target="_blank"
-                      rel="noopener"
-                      className="hidden shrink-0 items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-500 sm:inline-flex"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      {t("header.whatsapp")}
-                    </a>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+                        {t("about.hqLabel")}
+                      </p>
+                      <p className="truncate text-xs font-bold text-white sm:text-sm">
+                        {t("footer.addressLine1")}, {t("about.hqCity")}
+                      </p>
+                    </div>
                   </div>
+                  <a
+                    href={`https://wa.me/${CONTACT.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener"
+                    className="hover-btn-glow hidden shrink-0 items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-500 sm:inline-flex"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    {t("header.whatsapp")}
+                  </a>
                 </div>
               </div>
             </div>
