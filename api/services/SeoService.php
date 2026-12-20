@@ -621,7 +621,7 @@ class SeoService
                     . '<li><strong>العنوان:</strong> مركز أعمال Eternity Hub، ديرة، دبي، الإمارات العربية المتحدة</li>'
                     . '<li><strong>الهاتف والواتساب المباشر:</strong> <a href="tel:+971558652898">+971 55 865 2898</a> / <a href="tel:+971555660189">+971 55 566 0189</a></li>'
                     . '<li><strong>البريد الإلكتروني:</strong> <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></li>'
-                    . '<li><strong>ساعات العمل:</strong> الاثنين إلى الجمعة 09:00 - 18:00 · السبت 09:30 - 14:00 (توقيت الإمارات)</li>'
+                    . '<li><strong>ساعات العمل:</strong> يومياً (الأحد إلى السبت) 10:00 - 18:00 (توقيت الإمارات)</li>'
                     . '</ul></section>'
                     . '<section><h2>خطوات إرسال طلب تسعير سريع</h2>'
                     . '<p>للحصول على عرض سعر أسرع، يُرجى إرسال أرقام القطع أو وصف المعدات والكميات المطلوبة وموقع التسليم في الإمارات أو السعودية أو قطر أو عُمان أو البحرين أو الكويت أو الأردن.</p>'
@@ -633,7 +633,7 @@ class SeoService
                     . '<li><strong>Phone / Direct Line:</strong> <a href="tel:+971558652898">+971 55 865 2898</a> / <a href="tel:+971555660189">+971 55 566 0189</a></li>'
                     . '<li><strong>WhatsApp Trade Desk:</strong> <a href="https://wa.me/971558652898">+971 55 865 2898</a></li>'
                     . '<li><strong>Email / BOQ Submissions:</strong> <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></li>'
-                    . '<li><strong>Operating Hours (GST):</strong> Monday to Friday 09:00 - 18:00, Saturday 09:30 - 14:00</li>'
+                    . '<li><strong>Operating Hours (GST):</strong> Sunday to Saturday, 10:00 - 18:00</li>'
                     . '</ul></section>'
                     . '<section><h2>How to Submit a Fast Commercial RFQ</h2>'
                     . '<p>Share OEM part numbers, system quantities, preferred brands, and project delivery country across the UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, or Jordan. You can build an interactive shortlist via our BOQ Drawer or request unlisted IT hardware through <a href="/sourcing">Products on Request</a>.</p></section>';

@@ -152,7 +152,7 @@ class SitemapService
             $indDate = self::fmtDate($taxLastMod['industries'] ?? null);
             $solDate = self::fmtDate($taxLastMod['solutions'] ?? null);
             // Index genuine Arabic translations only (priority MENA search markets)
-            foreach (['/ar', '/ar/about', '/ar/brands', '/ar/products', '/ar/categories', '/ar/sourcing', '/ar/knowledge', '/ar/contact', '/ar/terms'] as $p) {
+            foreach (['/ar', '/ar/about', '/ar/brands', '/ar/products', '/ar/categories', '/ar/industries', '/ar/solutions', '/ar/sourcing', '/ar/knowledge', '/ar/contact', '/ar/terms'] as $p) {
                 $out .= self::urlEntry(self::BASE . $p, self::fmtDate($arPageLastMod[$p] ?? null));
             }
             foreach ($cfg['categories'] ?? [] as $c) {

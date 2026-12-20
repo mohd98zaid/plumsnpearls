@@ -288,5 +288,12 @@ test("AI visibility fixes: DB guard, Content-Signal, sitemap lastmod, Terms link
   assert.match(seoSvc, /function fitDescription/);
   assert.equal(fs.existsSync("src/seo/core/keywords.js"), false);
   assert.equal(fs.existsSync("run.bat"), false);
+
+  // Verified Google Maps sameAs & GBP hours parity
+  assert.ok(Array.isArray(seoCfg.site?.sameAs) && seoCfg.site.sameAs.length >= 1, "sameAs must contain verified Google Maps profile");
+  assert.ok(seoCfg.site.sameAs.every((u) => !String(u).includes("authuser=")), "sameAs URL must not include personal authuser param");
+  assert.ok(!seoSvc.includes("09:00 - 18:00"), "SeoService.php contact HTML should match verified 10:00 - 18:00 GBP hours");
+  assert.match(sitemapSvc, /'\/ar\/industries'/);
+  assert.match(sitemapSvc, /'\/ar\/solutions'/);
 });
 
