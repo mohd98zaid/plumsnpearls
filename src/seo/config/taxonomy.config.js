@@ -394,7 +394,7 @@ export const CATEGORY_TAXONOMY = [
     title: "AC Induction Motors & Bearings Sourcing UAE | Plums & Pearls",
     arTitle: "توريد محركات الحث المتردد والمحامل في دبي | Plums & Pearls",
     description:
-      "Source three-phase AC induction motors (TECO, WEG, VEMAT specs on RFQ) and industrial ball, roller, and pillow block bearings via our Dubai sourcing desk.",
+      "Source three-phase AC induction motors and industrial ball, roller, and pillow block bearings via our Dubai sourcing desk on project RFQ.",
     arDescription:
       "توريد محركات الحث الكهربائي ثلاثية الطور والمحامل الصناعية ووحدات التثبيت حسب الطلب من مكتبنا في دبي لقطاعات التكييف والمصانع في الإمارات والخليج.",
     overview:
@@ -407,7 +407,7 @@ export const CATEGORY_TAXONOMY = [
     ],
     faqs: [
       {
-        q: "Are you an authorized distributor for TECO, WEG, or VEMAT motors?",
+        q: "Are you an authorized distributor for these motor or bearing brands?",
         a: "No. Plums and Pearls is not an authorized OEM distributor; we operate as an independent B2B sourcing desk quoting required motor specs or part references on project RFQ.",
       },
       {

@@ -213,10 +213,10 @@
     ]
   },
   "pageLastMod": {
-    "/": "2026-12-17",
+    "/": "2026-12-20",
     "/about": "2026-12-17",
-    "/brands": "2026-12-17",
-    "/products": "2026-12-17",
+    "/brands": "2026-12-20",
+    "/products": "2026-12-20",
     "/categories": "2026-12-17",
     "/industries": "2026-12-17",
     "/solutions": "2026-12-17",
@@ -226,10 +226,10 @@
     "/terms": "2026-12-12"
   },
   "arPageLastMod": {
-    "/ar": "2026-12-17",
+    "/ar": "2026-12-20",
     "/ar/about": "2026-12-17",
-    "/ar/brands": "2026-12-17",
-    "/ar/products": "2026-12-17",
+    "/ar/brands": "2026-12-20",
+    "/ar/products": "2026-12-20",
     "/ar/categories": "2026-12-17",
     "/ar/industries": "2026-12-17",
     "/ar/solutions": "2026-12-17",
@@ -1307,7 +1307,7 @@
       "image": "/prd/generic_ac_induction_motor.jpg",
       "title": "AC Induction Motors & Bearings Sourcing UAE | Plums & Pearls",
       "arTitle": "توريد محركات الحث المتردد والمحامل في دبي | Plums & Pearls",
-      "description": "Source three-phase AC induction motors (TECO, WEG, VEMAT specs on RFQ) and industrial ball, roller, and pillow block bearings via our Dubai sourcing desk.",
+      "description": "Source three-phase AC induction motors and industrial ball, roller, and pillow block bearings via our Dubai sourcing desk on project RFQ.",
       "arDescription": "توريد محركات الحث الكهربائي ثلاثية الطور والمحامل الصناعية ووحدات التثبيت حسب الطلب من مكتبنا في دبي لقطاعات التكييف والمصانع في الإمارات والخليج.",
       "overview": "Plums and Pearls sources unbranded multi-OEM three-phase AC induction motors and rotary bearings on project RFQ. Share motor kW rating, pole count, frame size, mounting (B3/B5/B14), or bearing ISO code for consolidated quotation.",
       "arOverview": "نوفر محركات الحث المتردد الصناعية والمحامل الكروية والأسطوانية ووحدات الكراسي حسب مواصفات المشروع أو رقم القطعة عبر مكتب التوريد في دبي.",
@@ -1317,7 +1317,7 @@
       ],
       "faqs": [
         {
-          "q": "Are you an authorized distributor for TECO, WEG, or VEMAT motors?",
+          "q": "Are you an authorized distributor for these motor or bearing brands?",
           "a": "No. Plums and Pearls is not an authorized OEM distributor; we operate as an independent B2B sourcing desk quoting required motor specs or part references on project RFQ."
         },
         {
@@ -1780,7 +1780,7 @@
       "arDescription": "توريد أي أجهزة شبكات وخوادم وUPS وكاميرات مراقبة أو أرقام قطع صناعية غير مدرجة حسب الطلب من دبي.",
       "eyebrow": "Sourcing Desk · Dubai Trade Procurement",
       "scopeNote": "Custom procurement desk serving contractors, panel builders, hotels, and IT teams across UAE, KSA, Qatar, Oman, Bahrain, Kuwait, and Jordan.",
-      "summary": "Our Deira, Dubai procurement desk consolidates standard catalog automation orders with custom part numbers, AC induction motors (TECO, WEG, VEMAT spec refs), industrial bearings, enterprise IT equipment, and hard-to-find OEM replacements into one commercial quotation.",
+      "summary": "Our Deira, Dubai procurement desk consolidates standard catalog automation orders with custom part numbers, AC induction motors, industrial bearings, enterprise IT equipment, and hard-to-find OEM replacements into one commercial quotation.",
       "arSummary": "مكتب التوريد في دبي يوفر تسعيراً موحداً لجميع احتياجات المشاريع من الأتمتة والمحركات الكهربائية والمحامل وأجهزة تقنية المعلومات والقطع النادرة.",
       "standards": [
         "Multi-OEM Quotes",
@@ -1804,7 +1804,7 @@
       ],
       "highlights": [
         "Submit exact manufacturer part numbers, BOQ Excel/PDF lines, or functional specs",
-        "Source AC induction motors (TECO, WEG, VEMAT spec refs) and industrial bearings on RFQ",
+        "Source AC induction motors and industrial bearings on RFQ",
         "Consolidate IT switches, racks, UPS, and automation panels on one schedule"
       ]
     },
@@ -1815,7 +1815,7 @@
       "arName": "توريد مكونات الأتمتة الصناعية والمحركات",
       "title": "Industrial Motors, Bearings & PLC Sourcing | Plums & Pearls",
       "arTitle": "توريد قطع الأتمتة والمحركات والمحامل حسب الرقم | الإمارات",
-      "description": "Quote specific PLC modules, HMI panels, three-phase AC induction motors (TECO, WEG, VEMAT specs), industrial bearings, VFD drives, and sensor order codes on RFQ.",
+      "description": "Quote specific PLC modules, HMI panels, three-phase AC induction motors, industrial bearings, VFD drives, and sensor order codes on RFQ.",
       "arDescription": "تسعير وحدات PLC والشاشات ومحركات الحث المتردد والمحامل الصناعية حسب رقم القطعة والمواصفة.",
       "eyebrow": "Custom Sourcing · Industrial Automation & Motion",
       "scopeNote": "Independent multi-OEM component sourcing desk based on buyer part codes or technical specifications (non-distributor).",

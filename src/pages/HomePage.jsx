@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Can you source IT hardware, networking switches, or unlisted OEM parts?",
-    a: "Yes. Beyond our 122+ listed automation & switchgear lines, our Dubai sourcing desk supplies enterprise PoE+ switches, Wi-Fi access points, AC induction motors (TECO, WEG, VEMAT ref.), industrial bearings, server racks, UPS systems, IP CCTV, and custom OEM part numbers on request.",
+    a: "Yes. Beyond our 122+ listed automation & switchgear lines, our Dubai sourcing desk supplies enterprise PoE+ switches, Wi-Fi access points, AC induction motors, industrial bearings, server racks, UPS systems, IP CCTV, and custom OEM part numbers on request.",
   },
   {
     q: "Which regions do you deliver to outside Dubai and the UAE?",

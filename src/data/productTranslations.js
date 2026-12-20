@@ -530,23 +530,23 @@ export const PRODUCT_TRANSLATIONS = {
   s119: {
     ar: {
       name: "محركات حث متردد ثلاثية الطور (IEC / NEMA)",
-      description: "فئة توريد حسب الطلب لمحركات الحث الكهربائي ثلاثية الطور وفق مواصفات TECO أو WEG أو VEMAT أو ما يعادلها.",
+      description: "فئة توريد حسب الطلب لمحركات الحث الكهربائي ثلاثية الطور وفق مواصفات المشروع.",
     },
     fr: {
       name: "Moteurs asynchrones triphasés AC (IEC / NEMA)",
-      description: "Approvisionnement sur demande de moteurs électriques triphasés selon spécifications TECO, WEG, VEMAT ou équivalent.",
+      description: "Approvisionnement sur demande de moteurs électriques triphasés selon spécifications projet.",
     },
     de: {
       name: "Drehstrom-Asynchronmotoren (IEC / NEMA)",
-      description: "Beschaffungskategorie auf Anfrage für Drehstrommotoren gemäß TECO-, WEG-, VEMAT- oder Projektspezifikation.",
+      description: "Beschaffungskategorie auf Anfrage für Drehstrommotoren gemäß Projektspezifikation.",
     },
     es: {
       name: "Motores de inducción AC trifásicos (IEC / NEMA)",
-      description: "Categoría de suministro bajo pedido para motores trifásicos según especificaciones TECO, WEG, VEMAT o equivalentes.",
+      description: "Categoría de suministro bajo pedido para motores trifásicos según especificaciones del proyecto.",
     },
     hi: {
       name: "थ्री-फेज़ AC इंडक्शन मोटर्स (IEC / NEMA)",
-      description: "RFQ पर TECO, WEG, VEMAT या समकक्ष प्रोजेक्ट स्पेसिफिकेशन के अनुसार थ्री-फेज़ AC इंडक्शन मोटर्स की सोर्सिंग।",
+      description: "RFQ पर प्रोजेक्ट स्पेसिफिकेशन के अनुसार थ्री-फेज़ AC इंडक्शन मोटर्स की सोर्सिंग।",
     },
   },
   s120: {

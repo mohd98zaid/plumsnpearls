@@ -292,7 +292,7 @@ export const SOURCING_PAGES = [
     eyebrow: "Sourcing Desk · Dubai Trade Procurement",
     scopeNote: "Custom procurement desk serving contractors, panel builders, hotels, and IT teams across UAE, KSA, Qatar, Oman, Bahrain, Kuwait, and Jordan.",
     summary:
-      "Our Deira, Dubai procurement desk consolidates standard catalog automation orders with custom part numbers, AC induction motors (TECO, WEG, VEMAT spec refs), industrial bearings, enterprise IT equipment, and hard-to-find OEM replacements into one commercial quotation.",
+      "Our Deira, Dubai procurement desk consolidates standard catalog automation orders with custom part numbers, AC induction motors, industrial bearings, enterprise IT equipment, and hard-to-find OEM replacements into one commercial quotation.",
     arSummary:
       "مكتب التوريد في دبي يوفر تسعيراً موحداً لجميع احتياجات المشاريع من الأتمتة والمحركات الكهربائية والمحامل وأجهزة تقنية المعلومات والقطع النادرة.",
     standards: ["Multi-OEM Quotes", "Part-Number Matching", "GCC Export Docs"],
@@ -300,7 +300,7 @@ export const SOURCING_PAGES = [
     brandNames: ["Siemens", "ABB", "Schneider Electric", "WAGO", "Phoenix Contact", "Legrand", "Eaton"],
     highlights: [
       "Submit exact manufacturer part numbers, BOQ Excel/PDF lines, or functional specs",
-      "Source AC induction motors (TECO, WEG, VEMAT spec refs) and industrial bearings on RFQ",
+      "Source AC induction motors and industrial bearings on RFQ",
       "Consolidate IT switches, racks, UPS, and automation panels on one schedule",
     ],
   },
@@ -312,7 +312,7 @@ export const SOURCING_PAGES = [
     title: "Industrial Motors, Bearings & PLC Sourcing | Plums & Pearls",
     arTitle: "توريد قطع الأتمتة والمحركات والمحامل حسب الرقم | الإمارات",
     description:
-      "Quote specific PLC modules, HMI panels, three-phase AC induction motors (TECO, WEG, VEMAT specs), industrial bearings, VFD drives, and sensor order codes on RFQ.",
+      "Quote specific PLC modules, HMI panels, three-phase AC induction motors, industrial bearings, VFD drives, and sensor order codes on RFQ.",
     arDescription: "تسعير وحدات PLC والشاشات ومحركات الحث المتردد والمحامل الصناعية حسب رقم القطعة والمواصفة.",
     eyebrow: "Custom Sourcing · Industrial Automation & Motion",
     scopeNote: "Independent multi-OEM component sourcing desk based on buyer part codes or technical specifications (non-distributor).",
