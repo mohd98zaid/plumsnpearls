@@ -112,7 +112,7 @@ const CARD_COPY = {
     ],
     regionsHeading: "Supply Regions",
     regions: "UAE · Saudi Arabia · Qatar · Oman · Bahrain · Kuwait · Jordan · Worldwide Export",
-    footerNote: "Digital Contact Card · Unlisted QR Hub",
+    footerNote: "plumsnpearls.com",
     waPrefill:
       "Hello Plums and Pearls FZE LLC, I scanned your QR contact card and would like to connect.",
     langSwitchLabel: "العربية",
@@ -200,7 +200,7 @@ const CARD_COPY = {
     ],
     regionsHeading: "نطاق التوريد",
     regions: "الإمارات · السعودية · قطر · عُمان · البحرين · الكويت · الأردن · تصدير عالمي",
-    footerNote: "بطاقة تواصل رقمية عبر رمز QR",
+    footerNote: "plumsnpearls.com",
     waPrefill:
       "مرحباً شركة بلومز آند بيرلز ش.م.ح، قمت بمسح بطاقة QR وأرغب بالتواصل معكم.",
     langSwitchLabel: "EN",
@@ -608,10 +608,9 @@ export function CardPage() {
                 {copy.regionsHeading}
               </p>
               <p className="mt-1 text-[11.5px] leading-relaxed text-stone-400">{copy.regions}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-stone-500">
+              <div className="mt-3 flex flex-col items-center gap-1 text-[11px] text-stone-500">
                 <span>© 2026 Plums and Pearls FZE LLC</span>
-                <span aria-hidden="true">·</span>
-                <Link to={localizedHome} className="text-stone-400 underline-offset-2 hover:text-amber-200 hover:underline">
+                <Link to={localizedHome} dir="ltr" className="text-stone-400 underline-offset-2 hover:text-amber-200 hover:underline">
                   {copy.footerNote}
                 </Link>
               </div>
