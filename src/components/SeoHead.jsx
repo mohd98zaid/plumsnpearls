@@ -38,6 +38,7 @@ export default function SeoHead({
   image,
   type = "website",
   noindex = false,
+  robots = null,
   hasArabicTranslation = true,
   jsonLd = null,
 }) {
@@ -73,7 +74,7 @@ export default function SeoHead({
       upsertMeta("name", "keywords", keywords);
     }
 
-    upsertMeta("name", "robots", meta.robots);
+    upsertMeta("name", "robots", robots || meta.robots);
     upsertMeta("property", "og:type", meta.ogType);
     upsertMeta("property", "og:locale", meta.ogLocale);
     upsertMeta("property", "og:url", meta.canonicalUrl);
@@ -109,6 +110,7 @@ export default function SeoHead({
     meta.title,
     meta.description,
     meta.robots,
+    robots,
     meta.ogType,
     meta.ogLocale,
     meta.canonicalUrl,

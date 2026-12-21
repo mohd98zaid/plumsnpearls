@@ -669,6 +669,32 @@ class SeoService
                     . '<h2>4. Inquiry Privacy &amp; BOQ Confidentiality</h2><p>Contact details and BOQ files submitted via WhatsApp, email, or website forms are used strictly to prepare quotations and verify technical compatibility.</p>'
                     . '<h2>5. Governing Law &amp; Contact</h2><p>Commercial transactions are governed by applicable laws of the United Arab Emirates. Questions may be directed to <a href="/contact">sales@plumsnpearls.com</a>.</p></section>';
         }
+        // 10c. Standalone Unlisted QR Digital Contact Card (noindex, nofollow; excluded from sitemap & main nav)
+        elseif ($basePath === '/card') {
+            $meta['status'] = 200;
+            $meta['robots'] = 'noindex, nofollow';
+            $meta['bilingual'] = false;
+            $meta['title'] = $lang === 'ar'
+                ? 'بلومز آند بيرلز ش.م.ح | بطاقة التواصل الرقمية'
+                : 'Plums & Pearls FZE LLC | Digital Contact Card';
+            $meta['description'] = $lang === 'ar'
+                ? 'بطاقة التواصل الرقمية الرسمية لشركة بلومز آند بيرلز ش.م.ح في ديرة، دبي: واتساب، الهاتف، البريد الإلكتروني، خرائط جوجل، وتصفح الكتالوج.'
+                : 'Official digital contact card for Plums and Pearls FZE LLC in Deira, Dubai: WhatsApp, phone, email, Google Maps directions, and catalog links.';
+            $meta['canonical'] = self::SITE_URL . $meta['routePath'];
+            $meta['h1'] = 'Plums & Pearls FZE LLC';
+            $meta['bodyHtml'] = '<section><p>B2B building &amp; industrial automation, switchgear, AC motors &amp; bearings, and enterprise IT hardware sourcing from Deira, Dubai, UAE.</p>'
+                . '<ul>'
+                . '<li><strong>Address:</strong> Eternity Hub, Business Centre, Omar Bin Al Khattab St, Al Murar, Deira, Dubai, UAE</li>'
+                . '<li><strong>Phone (Sales):</strong> <a href="tel:+971558652898">+971 55 865 2898</a></li>'
+                . '<li><strong>Phone (Direct):</strong> <a href="tel:+971555660189">+971 55 566 0189</a></li>'
+                . '<li><strong>WhatsApp:</strong> <a href="https://wa.me/971558652898">Chat on WhatsApp</a></li>'
+                . '<li><strong>Email:</strong> <a href="mailto:sales@plumsnpearls.com">sales@plumsnpearls.com</a></li>'
+                . '<li><strong>Hours:</strong> Sunday to Saturday, 10:00 - 18:00 GST</li>'
+                . '<li><strong>Map:</strong> <a href="https://www.google.com/maps/place/Plums+and+Pearls+FZE+LLC/@25.2785812,55.3121585,19z/data=!4m6!3m5!1s0x3e5f430070ef539b:0xbd63675a9b867209!8m2!3d25.2785812!4d55.3121585!16s%2Fg%2F11_14y_qvh">Open in Google Maps</a></li>'
+                . '</ul>'
+                . '<nav><a href="/">Main Website</a> · <a href="/products">Product Catalog</a> · <a href="/brands">OEM Brands</a> · <a href="/sourcing">Products on Request</a> · <a href="/about">About</a> · <a href="/contact">Contact &amp; RFQ</a></nav></section>';
+            return $meta;
+        }
         // 11. Unknown Route -> Genuine HTTP 404
         else {
             return self::notFound($meta, $basePath, $lang);

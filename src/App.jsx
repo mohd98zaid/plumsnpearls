@@ -16,6 +16,7 @@ const ContactPage = lazy(() => import("./pages/ContactPage.jsx").then((m) => ({ 
 const TermsPage = lazy(() => import("./pages/TermsPage.jsx").then((m) => ({ default: m.TermsPage })));
 const ProductsPage = lazy(() => import("./pages/ProductsPage.jsx").then((m) => ({ default: m.ProductsPage })));
 const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage.jsx").then((m) => ({ default: m.ProductDetailPage })));
+const CardPage = lazy(() => import("./pages/CardPage.jsx").then((m) => ({ default: m.CardPage })));
 
 const ROUTE_DEFS = [
   ["/", <HomePage />],
@@ -48,22 +49,33 @@ export function App() {
     <BrowserRouter basename={routerBase}>
       <LanguageProvider>
         <BoqProvider>
-          <SiteLayout>
-            <Suspense fallback={<div className="min-h-[50vh]" aria-busy="true" />}>
-              <Routes>
-                {ROUTE_DEFS.map(([path, element]) => (
-                  <React.Fragment key={path}>
-                    <Route path={path} element={element} />
-                    <Route
-                      path={path === "/" ? "/ar" : `/ar${path}`}
-                      element={element}
-                    />
-                  </React.Fragment>
-                ))}
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-          </SiteLayout>
+          <Suspense fallback={<div className="min-h-screen bg-[#120d19]" aria-busy="true" />}>
+            <Routes>
+              <Route path="/card" element={<CardPage />} />
+              <Route path="/ar/card" element={<CardPage />} />
+              <Route
+                path="/*"
+                element={
+                  <SiteLayout>
+                    <Suspense fallback={<div className="min-h-[50vh]" aria-busy="true" />}>
+                      <Routes>
+                        {ROUTE_DEFS.map(([path, element]) => (
+                          <React.Fragment key={path}>
+                            <Route path={path} element={element} />
+                            <Route
+                              path={path === "/" ? "/ar" : `/ar${path}`}
+                              element={element}
+                            />
+                          </React.Fragment>
+                        ))}
+                        <Route path="*" element={<NotFoundPage />} />
+                      </Routes>
+                    </Suspense>
+                  </SiteLayout>
+                }
+              />
+            </Routes>
+          </Suspense>
         </BoqProvider>
       </LanguageProvider>
     </BrowserRouter>
