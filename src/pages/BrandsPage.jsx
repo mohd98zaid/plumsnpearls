@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { MessageCircle, Search } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Mail, MessageCircle, Search } from "lucide-react";
 import { CONTACT, STATIC_BRANDS, fetchBrands } from "../catalog.js";
 import { BrandDirectoryCard } from "../components/Cards.jsx";
 import SeoHead from "../components/SeoHead.jsx";
 import { buildLocalizedPath } from "../seo/config/languages.config.js";
+import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 
 export function BrandsPage() {
   const { t, tDomain, tOrigin, tBrandSpecialty, lang } = useLang();
+  const { requestProduct } = useBoq();
+  const navigate = useNavigate();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
   const isMobile = useIsMobile(639);
@@ -48,6 +51,28 @@ export function BrandsPage() {
   const collapseLimit = isMobile ? 3 : isTabletOrBelow ? 8 : 9;
   const isCollapsed = domain === "All" && !q && !showAll;
   const visibleBrands = isCollapsed ? filtered.slice(0, collapseLimit) : filtered;
+
+  const trimmedQuery = query.trim();
+  const handleBrandEnquiry = () => {
+    if (!trimmedQuery) return;
+    requestProduct(trimmedQuery);
+    navigate(lp("/"));
+    setTimeout(() => {
+      document.getElementById("on-request")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 180);
+  };
+  const waEnquiryHref = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
+    trimmedQuery
+      ? `Hello Plums and Pearls FZE LLC, I would like to enquire about brand sourcing for: ${trimmedQuery}`
+      : "Hello Plums and Pearls FZE LLC, I would like to enquire about a brand."
+  )}`;
+  const emailEnquiryHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+    trimmedQuery ? `Brand Sourcing Enquiry: ${trimmedQuery}` : "Brand Sourcing Enquiry"
+  )}&body=${encodeURIComponent(
+    trimmedQuery
+      ? `Hello Plums & Pearls Team,\n\nPlease share availability and sourcing options for the brand: ${trimmedQuery}\n`
+      : "Hello Plums & Pearls Team,\n\nPlease share availability and sourcing options.\n"
+  )}`;
 
   const brandsJsonLd = {
     "@context": "https://schema.org",
@@ -154,7 +179,7 @@ export function BrandsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("brands.searchPlaceholder")}
-                className="w-full rounded-full border border-stone-200 bg-[#faf9f6] py-2 pl-10 pr-4 text-xs text-[#16121d] outline-none transition focus:border-[#5b1d48] focus:bg-white sm:text-sm"
+                className="w-full rounded-full border border-stone-200 bg-[#faf9f6] py-2 pl-10 pr-4 text-xs text-[#16121d] outline-none transition-colors focus:border-[#5b1d48] focus:bg-white focus:ring-2 focus:ring-[#5b1d48]/15 focus-visible:outline-none sm:text-sm"
               />
             </div>
           </div>
@@ -200,10 +225,37 @@ export function BrandsPage() {
             </>
           ) : (
             <div className="rounded-3xl border border-stone-200 bg-[#faf9f6] p-8 text-center">
-              <h3 className="text-lg font-bold text-[#16121d]">{t("brands.noMatchTitle", { query })}</h3>
-              <p className="mt-2 text-sm text-stone-600">
+              <h3 className="text-lg font-bold text-[#16121d]">{t("brands.noMatchTitle", { query: trimmedQuery })}</h3>
+              <p className="mx-auto mt-2 max-w-lg text-sm text-stone-600">
                 {t("brands.noMatchDesc")}
               </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                {trimmedQuery && (
+                  <button
+                    type="button"
+                    onClick={handleBrandEnquiry}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5b1d48] px-6 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#461537]"
+                  >
+                    {t("catalog.requestCta", { query: trimmedQuery })}
+                  </button>
+                )}
+                <a
+                  href={waEnquiryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-500"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t("brands.ctaWaBtn")}
+                </a>
+                <a
+                  href={emailEnquiryHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-bold text-[#16121d] transition-colors hover:border-[#5b1d48] hover:text-[#5b1d48]"
+                >
+                  <Mail className="h-4 w-4" />
+                  {CONTACT.email}
+                </a>
+              </div>
             </div>
           )}
         </div>
