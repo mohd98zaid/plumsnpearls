@@ -6,9 +6,9 @@ import {
   Mail,
   MessageCircle,
   Network,
+  PackageSearch,
   Plus,
   Server,
-  Sparkles,
 } from "lucide-react";
 import { CONTACT } from "../catalog.js";
 import { trackSeoEvent } from "../seo/core/analytics.js";
@@ -99,12 +99,9 @@ export function OnRequestSection({ compact = false }) {
     >
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <div className="bg-dark-grid relative overflow-hidden rounded-3xl bg-[#16101f] p-4 text-white shadow-2xl sm:rounded-[32px] sm:p-9 lg:p-11">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-[#7e2262]/30 blur-[110px]" />
-          <div className="pointer-events-none absolute -bottom-16 left-10 h-64 w-64 rounded-full bg-amber-400/15 blur-[110px]" />
-
           <div className="relative max-w-2xl">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-[11px] font-semibold text-amber-200 sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5" />
+              <PackageSearch className="h-3.5 w-3.5" />
               {t("onRequest.badge")}
             </div>
             <h2 className="mt-3 text-xl font-bold tracking-tight text-white sm:mt-4 sm:text-4xl">
@@ -127,7 +124,7 @@ export function OnRequestSection({ compact = false }) {
                     <span className="truncate text-[9px] font-bold uppercase tracking-wider text-amber-300 sm:text-[10px]">
                       {lane.tag}
                     </span>
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber-200 transition-all duration-300 group-hover:scale-105 group-hover:bg-amber-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber-200 transition-colors duration-200 group-hover:bg-amber-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
                       <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </div>
                   </div>

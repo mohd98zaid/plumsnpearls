@@ -67,9 +67,6 @@ export function AboutPage() {
 
       {/* 1. Light Architectural Split Intro matching Site Brand Flow */}
       <section className="bg-arch-grid relative overflow-hidden border-b border-stone-200/80 py-7 sm:py-14">
-        <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#5b1d48]/10 blur-[110px]" />
-        <div className="pointer-events-none absolute right-0 top-10 h-72 w-72 rounded-full bg-[#b9893e]/12 blur-[110px]" />
-
         <div className="relative mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-3 flex items-center gap-2 text-xs font-medium text-stone-500">
             <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>
@@ -125,10 +122,8 @@ export function AboutPage() {
               <div className="bg-dark-grid relative overflow-hidden rounded-[24px] border border-[#5b1d48]/30 bg-[#16101f] p-4 text-white shadow-[0_24px_60px_rgba(22,18,29,0.18)] sm:rounded-[26px] sm:p-6">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#c4923e]/80"
                 />
-                <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#7a2460]/45 blur-[65px]" />
-                <div className="pointer-events-none absolute -bottom-12 -left-10 h-40 w-40 rounded-full bg-amber-400/20 blur-[65px]" />
 
                 <div className="relative flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-200">

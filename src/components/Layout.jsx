@@ -790,9 +790,8 @@ export function SiteLayout({ children }) {
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#d4a24e]/35"
         />
-        <div className="pointer-events-none absolute -top-24 left-1/4 h-48 w-96 rounded-full bg-[#5b1d48]/22 blur-[90px]" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-7 border-b border-white/10 pb-7 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
@@ -916,9 +915,9 @@ export function SiteLayout({ children }) {
                 end={item.end}
                 className={({ isActive }) => {
                   const active = isActive || forceProductsActive;
-                  return `group relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-[22px] px-1 py-1.5 text-[10px] leading-none transition-all duration-200 active:scale-95 ${
+                  return `group relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-[22px] px-1 py-1.5 text-[10px] leading-none transition-[background-color,color,transform] duration-200 active:scale-95 ${
                     active
-                      ? "bg-gradient-to-b from-[#7a2460] to-[#4c153d] font-bold text-white shadow-[0_8px_20px_-4px_rgba(122,36,96,0.65),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-amber-300/35"
+                      ? "bg-[#5b1d48] font-semibold text-white ring-1 ring-[#d4a24e]/45"
                       : "font-medium text-stone-300/85 hover:bg-white/[0.06] hover:text-white"
                   }`;
                 }}

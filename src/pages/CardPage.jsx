@@ -15,9 +15,9 @@ import {
   MessageCircle,
   Navigation,
   Package,
+  PackageSearch,
   Phone,
   Share2,
-  Sparkles,
   UserPlus,
 } from "lucide-react";
 import SeoHead from "../components/SeoHead.jsx";
@@ -93,7 +93,7 @@ const CARD_COPY = {
         to: "/sourcing",
         title: "Products on Request",
         meta: "IT & Custom OEM",
-        icon: "sparkles",
+        icon: "sourcing",
       },
       {
         key: "about",
@@ -181,7 +181,7 @@ const CARD_COPY = {
         to: "/ar/sourcing",
         title: "منتجات عند الطلب",
         meta: "IT وقطع OEM",
-        icon: "sparkles",
+        icon: "sourcing",
       },
       {
         key: "about",
@@ -217,8 +217,8 @@ function renderExploreIcon(name) {
       return <Package className={cls} />;
     case "layers":
       return <Layers className={cls} />;
-    case "sparkles":
-      return <Sparkles className={cls} />;
+    case "sourcing":
+      return <PackageSearch className={cls} />;
     case "building":
       return <Building2 className={cls} />;
     case "rfq":
@@ -320,16 +320,8 @@ export function CardPage() {
         hasArabicTranslation={false}
       />
 
-      {/* Ambient luxury-plum + warm gold backdrop */}
+      {/* Architectural dark-plum backdrop */}
       <div className="relative min-h-screen overflow-hidden px-3 py-5 sm:px-6 sm:py-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 75% 45% at 50% 0%, rgba(122, 37, 94, 0.42), transparent 70%), radial-gradient(ellipse 55% 40% at 85% 30%, rgba(196, 146, 62, 0.14), transparent 70%), radial-gradient(ellipse 60% 45% at 15% 85%, rgba(91, 29, 72, 0.30), transparent 70%)",
-          }}
-        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -341,15 +333,9 @@ export function CardPage() {
         />
 
         <main className="relative mx-auto w-full max-w-[480px]">
-          <div className="overflow-hidden rounded-[2rem] border border-[#d4a24e]/25 bg-[#191124]/92 shadow-[0_28px_80px_-20px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+          <div className="overflow-hidden rounded-[2rem] border border-[#d4a24e]/25 bg-[#191124] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]">
             {/* Top accent bar */}
-            <div
-              aria-hidden="true"
-              className="h-1.5 w-full"
-              style={{
-                background: "linear-gradient(90deg, #5b1d48 0%, #c4923e 50%, #5b1d48 100%)",
-              }}
-            />
+            <div aria-hidden="true" className="h-1 w-full bg-[#c4923e]" />
 
             {/* Header section */}
             <div className="relative px-5 pb-6 pt-5 sm:px-7">
@@ -368,7 +354,7 @@ export function CardPage() {
               </div>
 
               <div className="flex flex-col items-center text-center">
-                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-3xl border border-[#d4a24e]/45 bg-white p-2 shadow-[0_12px_36px_-8px_rgba(196,146,62,0.4)]">
+                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-3xl border border-[#d4a24e]/40 bg-white p-2">
                   <img
                     src={LOGO_URL}
                     alt="Plums and Pearls FZE LLC logo"
@@ -379,7 +365,7 @@ export function CardPage() {
                   />
                 </div>
 
-                <h1 className="text-[1.65rem] font-extrabold leading-tight tracking-tight text-white">
+                <h1 className="text-[1.65rem] font-semibold leading-tight tracking-tight text-white">
                   {copy.company}
                 </h1>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#d4a24e]">
@@ -403,7 +389,7 @@ export function CardPage() {
                 <button
                   type="button"
                   onClick={handleSaveVCard}
-                  className="hover-btn-glow inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#c4923e] via-[#d8ad5e] to-[#c4923e] px-4 py-3 text-sm font-extrabold text-[#16101f] shadow-lg shadow-[#c4923e]/20 transition hover:brightness-105 active:scale-[0.98] cursor-pointer"
+                  className="hover-btn-glow inline-flex items-center justify-center gap-2 rounded-2xl bg-[#c4923e] px-4 py-3 text-sm font-semibold text-[#16101f] transition-colors hover:bg-[#d4a24e] active:scale-[0.98] cursor-pointer"
                 >
                   {saved ? <Check className="h-4 w-4 shrink-0" /> : <UserPlus className="h-4 w-4 shrink-0" />}
                   <span>{saved ? copy.savedContact : copy.saveContact}</span>

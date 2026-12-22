@@ -890,7 +890,7 @@ export function resolveProductByIdOrSlug(list, idOrSlug) {
 export const SECTOR_ARCHITECTURE = {
   residential: {
     badge: "RESIDENTIAL & LUXURY VILLAS",
-    title: "Seamless Living & Architectural Control",
+    title: "Residential & Architectural Control",
     summary:
       "Unified lighting scenes, motorized shading, multi-zone climate control, and bespoke glass/metal keypads built on open KNX standards.",
     standards: ["KNX / KNX Secure", "DALI-2 Dimming", "Voice & App Gateway"],

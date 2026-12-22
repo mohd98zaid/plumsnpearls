@@ -146,68 +146,33 @@
 .hover-card-dark {
   position: relative;
   overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.28s ease,
-    box-shadow 0.32s ease,
-    background-color 0.28s ease;
-}
-
-.hover-card-dark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(240px circle at 50% 0%, rgba(252, 211, 77, 0.14), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.32s ease;
-  pointer-events: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease;
 }
 
 .hover-card-dark:hover {
-  transform: translateY(-4px);
-  border-color: rgba(252, 211, 77, 0.45);
-  background-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.55), 0 0 24px -10px rgba(252, 211, 77, 0.25);
-}
-
-.hover-card-dark:hover::after {
-  opacity: 1;
+  transform: translateY(-2px);
+  border-color: rgba(212, 162, 78, 0.45);
+  background-color: rgba(255, 255, 255, 0.07);
 }
 
 .hover-btn-glow {
   position: relative;
-  overflow: hidden;
-  transition: transform 0.22s ease, box-shadow 0.25s ease, background-color 0.22s ease;
-}
-
-.hover-btn-glow::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  transition: left 0.55s ease;
-  pointer-events: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .hover-btn-glow:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px rgba(91, 29, 72, 0.4);
-}
-
-.hover-btn-glow:hover::after {
-  left: 140%;
 }
 
 .marquee-logo {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
 
 .marquee-logo:hover {
-  transform: scale(1.12) translateY(-1px);
+  transform: scale(1.06);
   opacity: 1;
-  filter: drop-shadow(0 6px 10px rgba(91, 29, 72, 0.14));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,7 +245,7 @@ footer :focus-visible,
   bottom: 4px;
   height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #5b1d48, #c4923e);
+  background: #c4923e;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);

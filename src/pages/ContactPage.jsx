@@ -44,8 +44,6 @@ export function ContactPage() {
         jsonLd={contactJsonLd}
       />
       <section className="bg-arch-grid relative overflow-hidden border-b border-stone-200/80 py-7 sm:py-10">
-        <div className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-[#5b1d48]/10 blur-[90px]" />
-        <div className="pointer-events-none absolute right-0 top-0 h-56 w-56 rounded-full bg-[#c4923e]/12 blur-[90px]" />
         <div className="relative mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-2.5 flex items-center gap-2 text-xs font-medium text-stone-500">
             <Link to={lp("/")} className="hover:text-[#5b1d48]">{t("nav.home")}</Link>

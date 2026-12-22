@@ -109,7 +109,7 @@ export const TRANSLATIONS = {
       "swDesc": "Certified MCBs, RCBOs, Type 1+2 surge arresters, contactors, and lever-clamp DIN terminals.",
       "swLink": "Explore Switchgear",
       "resBadge": "RESIDENTIAL & LUXURY VILLAS",
-      "resTitle": "Seamless Living & Architectural Control",
+      "resTitle": "Residential & Architectural Control",
       "resSummary": "Unified lighting scenes, motorized shading, multi-zone climate control, and bespoke glass/metal keypads built on open KNX standards.",
       "resComponents": [
         "Glass touch switches & rotary dimmers",

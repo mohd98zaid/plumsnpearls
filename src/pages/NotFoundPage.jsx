@@ -25,9 +25,6 @@ export function NotFoundPage() {
       />
 
       <section className="bg-arch-grid relative overflow-hidden py-14 sm:py-24">
-        <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#5b1d48]/10 blur-[110px]" />
-        <div className="pointer-events-none absolute right-0 top-10 h-72 w-72 rounded-full bg-[#b9893e]/12 blur-[110px]" />
-
         <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <div className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#5b1d48]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[#5b1d48] shadow-sm">
@@ -35,10 +32,8 @@ export function NotFoundPage() {
               {t("notFound.badge")}
             </div>
 
-            <div className="mt-6 inline-flex items-center justify-center rounded-3xl bg-[#16101f] px-8 py-4 font-display text-5xl font-bold tracking-tight text-white shadow-xl sm:text-7xl">
-              <span className="bg-gradient-to-r from-amber-300 via-white to-amber-200 bg-clip-text text-transparent">
-                404
-              </span>
+            <div className="mt-6 inline-flex items-center justify-center rounded-3xl border border-[#d4a24e]/30 bg-[#16101f] px-8 py-4 font-display text-5xl font-bold tracking-tight text-amber-300 shadow-lg sm:text-7xl">
+              404
             </div>
           </div>
 
