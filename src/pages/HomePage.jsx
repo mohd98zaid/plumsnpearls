@@ -252,7 +252,7 @@ export function HomePage() {
                   />
                   <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-[#120d19]/80 px-4 py-3 text-white backdrop-blur-xl">
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300">
+                      <p className="text-[11px] font-semibold tracking-wide text-amber-300">
                         KNX · DALI-2 · BACnet · IEC 61131
                       </p>
                       <p className="text-xs text-stone-200">
@@ -361,7 +361,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2.5 sm:mb-9 sm:gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48] sm:text-xs">
+              <span className="text-[11px] font-semibold text-[#5b1d48] sm:text-xs">
                 {t("sectors.eyebrow")}
               </span>
               <h2 className="mt-1 text-lg font-bold text-[#16121d] sm:mt-2 sm:text-4xl">
@@ -399,7 +399,7 @@ export function HomePage() {
               className="flex min-w-0 flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-3.5 shadow-sm sm:rounded-3xl sm:p-7 lg:col-span-5"
             >
               <div className="min-w-0">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#b9893e] sm:text-[11px]">
+                <span className="text-[11px] font-semibold text-[#b9893e]">
                   {t(
                     sector === "commercial"
                       ? "sectors.comBadge"
@@ -504,11 +504,11 @@ export function HomePage() {
                         height={440}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover"
                       />
                     </div>
                     <div className="flex min-w-0 flex-col justify-center gap-1 p-3 sm:gap-2.5 sm:p-6">
-                      <span className="truncate text-[10px] font-bold uppercase tracking-widest text-[#5b1d48] sm:text-[11px]">
+                      <span className="truncate text-[11px] font-semibold text-[#5b1d48]">
                         {t(card.tagKey)}
                       </span>
                       <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#16121d] sm:text-xl">{titleText}</h3>
@@ -536,7 +536,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-xs font-semibold text-[#5b1d48]">
                 {t("catalog.eyebrow", { count: products.length })}
               </span>
               <h2 className="mt-1.5 text-xl font-bold text-[#16121d] sm:mt-2 sm:text-4xl">
@@ -638,7 +638,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-xs font-semibold text-[#5b1d48]">
                 {t("brands.eyebrow")}
               </span>
               <h2 className="mt-1.5 text-xl font-bold text-[#16121d] sm:mt-2 sm:text-4xl">
@@ -705,7 +705,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
             <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-xs font-semibold text-[#5b1d48]">
                 {t("why.eyebrow")}
               </span>
               <h2 className="mt-1.5 text-xl font-bold text-[#16121d] sm:mt-2 sm:text-4xl">
@@ -776,7 +776,7 @@ export function HomePage() {
 
           <div id="process" className="mt-9 border-t border-stone-200 pt-8 sm:mt-14 sm:pt-12">
             <div className="mb-5 text-center sm:mb-8">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-xs font-semibold text-[#5b1d48]">
                 {t("why.workflowEyebrow")}
               </span>
               <h2 className="mt-1.5 text-xl font-bold text-[#16121d] sm:mt-2 sm:text-3xl">

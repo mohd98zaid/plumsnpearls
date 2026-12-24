@@ -368,7 +368,7 @@ export function CardPage() {
                 <h1 className="text-[1.65rem] font-semibold leading-tight tracking-tight text-white">
                   {copy.company}
                 </h1>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#d4a24e]">
+                <p className="mt-1 text-xs font-semibold tracking-wide text-[#d4a24e]">
                   {copy.legal}
                 </p>
 
@@ -477,11 +477,11 @@ export function CardPage() {
               </div>
             </div>
 
-            <div className="mx-5 h-px bg-gradient-to-r from-transparent via-[#d4a24e]/25 to-transparent sm:mx-7" />
+            <div className="mx-5 h-px bg-[#d4a24e]/20 sm:mx-7" />
 
             {/* Core supply lines */}
             <section className="px-5 py-5 sm:px-7">
-              <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#d4a24e]">
+              <h2 className="mb-3 text-xs font-semibold text-[#d4a24e]">
                 {copy.supplyHeading}
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -496,12 +496,12 @@ export function CardPage() {
               </div>
             </section>
 
-            <div className="mx-5 h-px bg-gradient-to-r from-transparent via-[#d4a24e]/25 to-transparent sm:mx-7" />
+            <div className="mx-5 h-px bg-[#d4a24e]/20 sm:mx-7" />
 
             {/* Office & Google Maps embed */}
             <section className="px-5 py-5 sm:px-7">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#d4a24e]">
+                <h2 className="text-xs font-semibold text-[#d4a24e]">
                   {copy.locationHeading}
                 </h2>
                 <a
@@ -554,12 +554,12 @@ export function CardPage() {
               </div>
             </section>
 
-            <div className="mx-5 h-px bg-gradient-to-r from-transparent via-[#d4a24e]/25 to-transparent sm:mx-7" />
+            <div className="mx-5 h-px bg-[#d4a24e]/20 sm:mx-7" />
 
             {/* Explore links hub */}
             <section className="px-5 py-5 sm:px-7">
               <div className="mb-3">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#d4a24e]">
+                <h2 className="text-xs font-semibold text-[#d4a24e]">
                   {copy.exploreHeading}
                 </h2>
                 <p className="mt-0.5 text-[12px] text-stone-400">{copy.exploreSub}</p>
@@ -590,7 +590,7 @@ export function CardPage() {
 
             {/* Footer */}
             <footer className="border-t border-white/10 bg-[#130d1c] px-5 py-4 text-center sm:px-7">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#d4a24e]/90">
+              <p className="text-[11px] font-semibold text-[#d4a24e]/90">
                 {copy.regionsHeading}
               </p>
               <p className="mt-1 text-[11.5px] leading-relaxed text-stone-400">{copy.regions}</p>

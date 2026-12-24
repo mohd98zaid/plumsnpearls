@@ -36,7 +36,7 @@ export function ProductCard({ product, compact = false, mobileRow = false }) {
         <img
           src={resolveProductImg(product.image_path)}
           alt={`${displayName} · ${product.brandRefs || "Plums and Pearls"}`}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover"
           width={480}
           height={330}
           loading="lazy"
@@ -118,7 +118,7 @@ export function BrandVisual({ brand }) {
         height={48}
         loading="lazy"
         decoding="async"
-        className="h-auto max-h-12 w-auto max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-105"
+        className="h-auto max-h-12 w-auto max-w-full object-contain"
       />
     );
   }
@@ -130,7 +130,7 @@ export function BrandVisual({ brand }) {
       <span className="font-display text-sm font-bold tracking-wider">
         {brand.monogram || brand.name.slice(0, 5).toUpperCase()}
       </span>
-      <span className="text-[9px] font-medium uppercase tracking-widest text-stone-400">
+      <span className="text-[11px] font-medium text-stone-400">
         {t("brands.oemPartner")}
       </span>
     </div>
@@ -187,7 +187,7 @@ export function BrandDirectoryCard({ brand }) {
         </Link>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="truncate text-[10px] font-bold uppercase tracking-wider text-[#5b1d48]">
+            <span className="truncate text-[11px] font-semibold text-[#5b1d48]">
               {brand.domain ? tDomain(brand.domain) : t("brands.oemPartner")}
             </span>
           </div>
@@ -197,7 +197,7 @@ export function BrandDirectoryCard({ brand }) {
             </Link>
           </h3>
           {brand.origin && (
-            <span className="mt-1 inline-block rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-medium text-stone-600">
+            <span className="mt-1 inline-block rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600">
               {tOrigin(brand.origin)}
             </span>
           )}

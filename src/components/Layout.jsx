@@ -357,7 +357,7 @@ function QuickViewModal() {
         </div>
 
         <div className="flex flex-col gap-3 p-7">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#5b1d48]">
+          <span className="text-xs font-semibold text-[#5b1d48]">
             {tCat(p.category)}
           </span>
           <h3 className="text-2xl font-bold text-[#16121d]">{displayName}</h3>
@@ -473,10 +473,10 @@ function QuickSearchModal() {
     <div className="fixed inset-0 z-[1260] flex items-start justify-center bg-[#120d19]/65 p-3 pt-12 backdrop-blur-md sm:p-4 sm:pt-16">
       <div className="absolute inset-0" onClick={() => setSearchOpen(false)} />
       <div className="relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/60 bg-white text-[#16121d] shadow-[0_32px_90px_-16px_rgba(22,16,31,0.55),0_0_0_1px_rgba(91,29,72,0.1)]">
-        {/* Top gradient hairline */}
+        {/* Top accent hairline */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#5b1d48] to-amber-400/70"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#5b1d48]"
         />
 
         {/* Sleek borderless search bar with subtle plum wrapper focus */}
@@ -545,7 +545,7 @@ function QuickSearchModal() {
           {showProducts && (
             <div>
               <div className="mb-2 flex items-center justify-between px-1">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#5b1d48]">
+                <p className="text-[11px] font-semibold text-[#5b1d48]">
                   {t("searchModal.hardwareSkus", { count: allProductMatches.length })}
                 </p>
                 {allProductMatches.length > productMatches.length && (
@@ -573,7 +573,7 @@ function QuickSearchModal() {
                       width={40}
                       height={40}
                       loading="lazy"
-                      className="h-10 w-10 shrink-0 rounded-xl border border-stone-200/80 bg-stone-100 object-cover transition-transform duration-200 group-hover:scale-105"
+                      className="h-10 w-10 shrink-0 rounded-xl border border-stone-200/80 bg-stone-100 object-cover"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-bold text-[#16121d] transition-colors group-hover:text-[#5b1d48] sm:text-sm">
@@ -601,7 +601,7 @@ function QuickSearchModal() {
           {showBrands && (
             <div>
               <div className="mb-2 flex items-center justify-between px-1">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
+                <p className="text-[11px] font-semibold text-stone-500">
                   {t("searchModal.oemPartners")}
                 </p>
                 {allBrandMatches.length > brandMatches.length && (
@@ -840,7 +840,7 @@ export function SiteLayout({ children }) {
             </div>
 
             <div className="lg:col-span-3">
-              <h4 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-white">{t("footer.explore")}</h4>
+              <h4 className="mb-2.5 font-display text-xs font-semibold text-white">{t("footer.explore")}</h4>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
                 <li><Link to={lp("/")} className="footer-link">{t("nav.home")}</Link></li>
                 <li><Link to={lp("/about")} className="footer-link">{t("nav.about")}</Link></li>
@@ -853,7 +853,7 @@ export function SiteLayout({ children }) {
             </div>
 
             <div className="lg:col-span-3">
-              <h4 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-white">{t("footer.categories")}</h4>
+              <h4 className="mb-2.5 font-display text-xs font-semibold text-white">{t("footer.categories")}</h4>
               <ul className="space-y-1.5 text-xs">
                 <li><Link to={lp("/categories/knx-automation")} className="footer-link">{t("footer.catAutomation")}</Link></li>
                 <li><Link to={lp("/categories/industrial-plc")} className="footer-link">{t("footer.catControl")}</Link></li>
@@ -864,7 +864,7 @@ export function SiteLayout({ children }) {
             </div>
 
             <div className="lg:col-span-2">
-              <h4 className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-white">{t("footer.office")}</h4>
+              <h4 className="mb-2.5 font-display text-xs font-semibold text-white">{t("footer.office")}</h4>
               <ul className="space-y-1.5 text-xs">
                 <li className="text-stone-300">{t("footer.addressLine1")}</li>
                 <li>{t("footer.addressLine2")}</li>
@@ -903,7 +903,7 @@ export function SiteLayout({ children }) {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/45 to-transparent"
+            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-[#d4a24e]/35"
           />
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -940,7 +940,7 @@ export function SiteLayout({ children }) {
                       {active && (
                         <span
                           aria-hidden="true"
-                          className="h-[2.5px] w-4 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.85)]"
+                          className="h-[2.5px] w-4 rounded-full bg-amber-300"
                         />
                       )}
                     </>

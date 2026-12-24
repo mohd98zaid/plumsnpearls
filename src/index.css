@@ -40,6 +40,11 @@
   html[lang="ar"] select {
     unicode-bidi: plaintext;
   }
+
+  /* Arabic glyphs must never have letter-spacing applied */
+  html[lang="ar"] * {
+    letter-spacing: 0 !important;
+  }
 }
 
 .bg-arch-grid {
@@ -125,7 +130,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #5b1d48, #c4923e, transparent);
+  background: #c4923e;
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);

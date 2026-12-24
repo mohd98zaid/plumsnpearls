@@ -77,7 +77,7 @@ export function TopicLandingPage({ group }) {
                 to={lp(`/${group}/${item.slug}`)}
                 className="group rounded-3xl border border-stone-200 bg-[#faf9f6] p-6 transition hover:border-[#5b1d48]/40 hover:bg-white hover:shadow-md"
               >
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
+                <span className="text-[11px] font-semibold text-[#5b1d48]">
                   {item.eyebrow}
                 </span>
                 <h2 className="mt-2 text-lg font-bold text-[#16121d] group-hover:text-[#5b1d48]">
@@ -135,7 +135,7 @@ export function TopicLandingPage({ group }) {
                 : [{ label: groupLabel, to: `/${group}` }, { label: heading }]
             }
           />
-          <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+          <span className="text-xs font-semibold text-[#5b1d48]">
             {item.eyebrow}
           </span>
           <h1 className="mt-2 max-w-3xl text-2xl font-bold text-[#16121d] sm:text-4xl">{heading}</h1>

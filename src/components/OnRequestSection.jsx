@@ -121,7 +121,7 @@ export function OnRequestSection({ compact = false }) {
                   className="group hover-card-dark flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md sm:p-5"
                 >
                   <div className="relative z-10 mb-2 flex items-center justify-between gap-1.5 sm:mb-3">
-                    <span className="truncate text-[9px] font-bold uppercase tracking-wider text-amber-300 sm:text-[10px]">
+                    <span className="truncate text-[11px] font-semibold text-amber-300">
                       {lane.tag}
                     </span>
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber-200 transition-colors duration-200 group-hover:bg-amber-300/20 sm:h-9 sm:w-9 sm:rounded-xl">

@@ -126,7 +126,7 @@ export function AboutPage() {
                 />
 
                 <div className="relative flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 text-[11px] font-semibold text-amber-200">
                     <Building2 className="h-3 w-3 shrink-0" />
                     Deira, Dubai · Trade Desk
                   </span>
@@ -148,7 +148,7 @@ export function AboutPage() {
                         key={item.title}
                         className="group hover-card-dark min-w-0 rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 backdrop-blur-sm sm:p-3.5"
                       >
-                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200 transition group-hover:scale-105 group-hover:bg-amber-300/25">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200 transition-colors group-hover:bg-amber-300/25">
                           <Icon className="h-4 w-4" />
                         </div>
                         <p className="mt-2 text-xs font-bold leading-snug text-white sm:mt-2.5 sm:text-sm">{item.title}</p>
@@ -164,7 +164,7 @@ export function AboutPage() {
                       <img src={logoImg} alt="Plums and Pearls Emblem" width={32} height={32} className="h-full w-full object-contain" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+                      <p className="text-[11px] font-semibold text-amber-300">
                         {t("about.hqLabel")}
                       </p>
                       <p className="truncate text-xs font-bold text-white sm:text-sm">
@@ -193,7 +193,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
+              <span className="text-xs font-semibold text-amber-300">
                 {t("about.visionEyebrow")}
               </span>
               <h2 className="mt-1.5 text-2xl font-bold text-white sm:text-4xl">
@@ -227,7 +227,7 @@ export function AboutPage() {
 
             <div className="grid gap-3 sm:grid-cols-2 lg:col-span-6">
               <article className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-md sm:rounded-3xl sm:p-6">
-                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-300 to-[#b9893e]" />
+                <span className="absolute inset-x-0 top-0 h-1 bg-[#c4923e]" />
                 <span className="font-mono text-[11px] font-bold text-amber-300">{t("about.visionTag")}</span>
                 <h3 className="mt-1.5 text-lg font-bold text-white">{t("about.visionTitle")}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-stone-300 sm:text-sm">
@@ -236,7 +236,7 @@ export function AboutPage() {
               </article>
 
               <article className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-md sm:rounded-3xl sm:p-6">
-                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a83882] to-[#5b1d48]" />
+                <span className="absolute inset-x-0 top-0 h-1 bg-[#5b1d48]" />
                 <span className="font-mono text-[11px] font-bold text-amber-200">{t("about.missionTag")}</span>
                 <h3 className="mt-1.5 text-lg font-bold text-white">{t("about.missionTitle")}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-stone-300 sm:text-sm">
@@ -253,7 +253,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-xs font-semibold text-[#5b1d48]">
                 {t("about.capEyebrow")}
               </span>
               <h2 className="mt-1.5 text-xl font-bold text-[#16121d] sm:text-4xl">

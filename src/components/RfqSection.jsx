@@ -104,7 +104,7 @@ export function RfqSection({ id = "contact", showMap = false, hideHeader = false
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         {!hideHeader && (
           <div className="mb-5 max-w-2xl sm:mb-9">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+            <span className="text-xs font-semibold text-[#5b1d48]">
               {t("rfq.eyebrow")}
             </span>
             <h2 className="mt-1.5 text-xl font-bold tracking-tight text-[#16121d] sm:mt-2 sm:text-4xl">

@@ -266,10 +266,10 @@ export function BrandsPage() {
           <div className="bg-dark-grid relative flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-[24px] border border-white/10 bg-[#16101f] p-6 text-white sm:p-8">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/50 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#d4a24e]/40"
             />
             <div className="relative">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-amber-300">
+              <span className="text-[11px] font-semibold text-amber-300">
                 {t("brands.ctaEyebrow")}
               </span>
               <h2 className="mt-1 text-xl font-bold sm:text-2xl">{t("brands.ctaTitle")}</h2>

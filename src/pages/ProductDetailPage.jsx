@@ -210,12 +210,12 @@ export function ProductDetailPage() {
               {matchingCategoryHub ? (
                 <Link
                   to={lp(`/categories/${matchingCategoryHub.slug}`)}
-                  className="text-xs font-bold uppercase tracking-widest text-[#5b1d48] hover:underline"
+                  className="text-xs font-semibold text-[#5b1d48] hover:underline"
                 >
                   {tCategoryHub(matchingCategoryHub.slug, matchingCategoryHub.name)}
                 </Link>
               ) : (
-                <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+                <span className="text-xs font-semibold text-[#5b1d48]">
                   {tCat(product.category)}
                 </span>
               )}
@@ -329,7 +329,7 @@ export function ProductDetailPage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#5b1d48]">
+              <span className="text-xs font-semibold text-[#5b1d48]">
                 {t("productDetail.relatedEyebrow")}
               </span>
               <h2 className="mt-1 text-xl font-bold text-[#16121d] sm:text-2xl">{t("productDetail.relatedTitle")}</h2>

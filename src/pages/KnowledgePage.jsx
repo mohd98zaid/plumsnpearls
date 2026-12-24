@@ -137,7 +137,7 @@ export function KnowledgePage() {
           </h1>
 
           <div className="mt-6 rounded-3xl border border-[#5b1d48]/20 bg-[#faf9f6] p-5 sm:p-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#5b1d48]">
+            <p className="text-[11px] font-semibold text-[#5b1d48]">
               {t("knowledge.summaryTitle")}
             </p>
             <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#16121d] sm:text-base">
@@ -193,7 +193,7 @@ export function KnowledgePage() {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#16101f] p-6 text-white">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-300">{t("knowledge.procurementEyebrow")}</p>
+              <p className="text-xs font-semibold text-amber-300">{t("knowledge.procurementEyebrow")}</p>
               <p className="mt-1 text-base font-bold">{t("knowledge.procurementHeading")}</p>
             </div>
             <div className="flex flex-wrap gap-2">
