@@ -9,6 +9,7 @@ import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 const AboutPage = lazy(() => import("./pages/AboutPage.jsx").then((m) => ({ default: m.AboutPage })));
 const BrandsPage = lazy(() => import("./pages/BrandsPage.jsx").then((m) => ({ default: m.BrandsPage })));
 const BrandDetailPage = lazy(() => import("./pages/BrandDetailPage.jsx").then((m) => ({ default: m.BrandDetailPage })));
+const BrandCategoryPage = lazy(() => import("./pages/BrandCategoryPage.jsx").then((m) => ({ default: m.BrandCategoryPage })));
 const CategoryDetailPage = lazy(() => import("./pages/CategoryDetailPage.jsx").then((m) => ({ default: m.CategoryDetailPage })));
 const TopicLandingPage = lazy(() => import("./pages/TopicLandingPage.jsx").then((m) => ({ default: m.TopicLandingPage })));
 const KnowledgePage = lazy(() => import("./pages/KnowledgePage.jsx").then((m) => ({ default: m.KnowledgePage })));
@@ -23,6 +24,7 @@ const ROUTE_DEFS = [
   ["/about", <AboutPage />],
   ["/brands", <BrandsPage />],
   ["/brands/:slug", <BrandDetailPage />],
+  ["/brands/:slug/:catSlug", <BrandCategoryPage />],
   ["/categories", <CategoryDetailPage />],
   ["/categories/:slug", <CategoryDetailPage />],
   ["/products", <ProductsPage />],

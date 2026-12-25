@@ -8,6 +8,7 @@ import { PRODUCT_TRANSLATIONS } from "../src/data/productTranslations.js";
 import { SITE_CONFIG } from "../src/seo/config/site.config.js";
 import { SEO_LANGUAGES } from "../src/seo/config/languages.config.js";
 import { CATEGORY_TAXONOMY, matchProductsToTaxonomy } from "../src/seo/config/taxonomy.config.js";
+import { buildBrandCategoryCombos } from "../src/seo/core/brandCategoryCombos.js";
 import { INDUSTRY_PAGES, SOLUTION_PAGES, SOURCING_PAGES } from "../src/seo/data/pillars.js";
 import { KNOWLEDGE_ARTICLES } from "../src/seo/data/knowledge.js";
 
@@ -75,6 +76,10 @@ const taxonomyLastMod = {
   solutions: getLastModifiedDate("src/seo/data/pillars.js"),
   sourcing: getLastModifiedDate("src/seo/data/pillars.js"),
   knowledge: getLastModifiedDate("src/seo/data/knowledge.js"),
+  brandCategories: maxDate(
+    getLastModifiedDate("src/seo/config/taxonomy.config.js"),
+    getLastModifiedDate("src/data/products100.js")
+  ),
 };
 
 const catalogManifest = {
@@ -148,6 +153,7 @@ const seoConfigManifest = {
   solutions: SOLUTION_PAGES,
   sourcing: SOURCING_PAGES,
   knowledge: KNOWLEDGE_ARTICLES,
+  brandCategories: buildBrandCategoryCombos(STATIC_BRANDS, STATIC_PRODUCTS, CATEGORY_TAXONOMY),
 };
 
 fs.writeFileSync(
@@ -162,5 +168,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Generated public/catalog.manifest.json (${catalogManifest.products.length} products, ${catalogManifest.brands.length} brands) and public/seo.config.json (${seoConfigManifest.categories.length} categories, ${KNOWLEDGE_ARTICLES.length} guides).`
+  `Generated public/catalog.manifest.json (${catalogManifest.products.length} products, ${catalogManifest.brands.length} brands) and public/seo.config.json (${seoConfigManifest.categories.length} categories, ${seoConfigManifest.brandCategories.length} brand-category combos, ${KNOWLEDGE_ARTICLES.length} guides).`
 );

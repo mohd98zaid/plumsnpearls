@@ -143,6 +143,12 @@ class SitemapService
             foreach ($cfg['knowledge'] ?? [] as $art) {
                 $out .= self::urlEntry(self::BASE . '/knowledge/' . rawurlencode((string)$art['slug']), self::fmtDate($art['updatedAt'] ?? $knwDate));
             }
+            $bcDate = self::fmtDate($taxLastMod['brandCategories'] ?? $catDate);
+            foreach ($cfg['brandCategories'] ?? [] as $bc) {
+                if (!empty($bc['path'])) {
+                    $out .= self::urlEntry(self::BASE . $bc['path'], $bcDate);
+                }
+            }
             $out .= "</urlset>\n";
             return $out;
         }
@@ -163,6 +169,12 @@ class SitemapService
             }
             foreach ($cfg['solutions'] ?? [] as $sol) {
                 $out .= self::urlEntry(self::BASE . '/ar/solutions/' . rawurlencode((string)$sol['slug']), $solDate);
+            }
+            $bcDate = self::fmtDate($taxLastMod['brandCategories'] ?? $catDate);
+            foreach ($cfg['brandCategories'] ?? [] as $bc) {
+                if (!empty($bc['path'])) {
+                    $out .= self::urlEntry(self::BASE . '/ar' . $bc['path'], $bcDate);
+                }
             }
             $out .= "</urlset>\n";
             return $out;

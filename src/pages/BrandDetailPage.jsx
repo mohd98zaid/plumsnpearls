@@ -14,6 +14,7 @@ import SeoHead from "../components/SeoHead.jsx";
 import { Breadcrumbs } from "../seo/components/Breadcrumbs.jsx";
 import { buildLocalizedPath } from "../seo/config/languages.config.js";
 import { CATEGORY_TAXONOMY } from "../seo/config/taxonomy.config.js";
+import { buildBrandCategoryCombos } from "../seo/core/brandCategoryCombos.js";
 import { buildBreadcrumbSchema, buildCollectionSchema, wrapGraph } from "../seo/core/schema.js";
 import { trackSeoEvent } from "../seo/core/analytics.js";
 import { useBoq } from "../context/BoqContext.jsx";
@@ -60,6 +61,8 @@ export function BrandDetailPage() {
   const matchedCategories = CATEGORY_TAXONOMY.filter((cat) =>
     matchedProducts.some((p) => (cat.dbCategories || []).includes(p.category))
   ).slice(0, 6);
+
+  const brandCombos = buildBrandCategoryCombos([brand], products);
 
   const brandPath = `/brands/${brand.slug}`;
   const logoSrc = resolveBrandLogo(brand.logo_path);
@@ -247,6 +250,19 @@ export function BrandDetailPage() {
                   </Link>
                 ))}
               </div>
+              {brandCombos.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {brandCombos.map((bc) => (
+                    <Link
+                      key={bc.path}
+                      to={lp(bc.path)}
+                      className="rounded-full border border-[#5b1d48]/25 bg-[#faf9f6] px-4 py-1.5 text-xs font-semibold text-[#5b1d48] hover:bg-[#5b1d48] hover:text-white"
+                    >
+                      {brand.name} · {tCategoryHub(bc.categorySlug, bc.categoryName)} ({bc.productCount})
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

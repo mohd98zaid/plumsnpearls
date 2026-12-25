@@ -387,6 +387,52 @@ class SeoService
             }
             $meta['bodyHtml'] = self::renderBrandDirectorySection($brands, $lang);
         }
+        // 3b. Auto-generated Brand x Category supplier page /brands/{slug}/{catSlug}
+        elseif (preg_match('#^/brands/([a-z0-9-]+)/([a-z0-9-]+)$#i', $basePath, $m)) {
+            $bSlugReq = strtolower($m[1]);
+            $cSlugReq = strtolower($m[2]);
+            $combo = null;
+            foreach ($cfg['brandCategories'] ?? [] as $bc) {
+                if (($bc['brandSlug'] ?? '') === $bSlugReq && ($bc['categorySlug'] ?? '') === $cSlugReq) {
+                    $combo = $bc;
+                    break;
+                }
+            }
+            if (!$combo) {
+                return self::notFound($meta, $basePath, $lang);
+            }
+            $bName = (string)$combo['brandName'];
+            $cName = $lang === 'ar' ? (string)($combo['categoryArName'] ?? $combo['categoryName']) : (string)$combo['categoryName'];
+            $breadcrumbs[] = ['name' => $lang === 'ar' ? 'العلامات التجارية' : 'Brands', 'path' => $prefix . '/brands'];
+            $breadcrumbs[] = ['name' => $bName, 'path' => $prefix . '/brands/' . $combo['brandSlug']];
+            $breadcrumbs[] = ['name' => $cName, 'path' => $prefix . $combo['path']];
+            $meta['title'] = $lang === 'ar' ? (string)$combo['arTitle'] : (string)$combo['title'];
+            $meta['description'] = $lang === 'ar' ? (string)$combo['arDescription'] : (string)$combo['description'];
+            $meta['h1'] = $lang === 'ar' ? "{$bName} · {$cName}" : "{$bName} {$cName}";
+            $idMap = array_flip($combo['productIds'] ?? []);
+            $matchedProducts = array_values(array_filter($products, fn($p) => isset($idMap[(string)($p['static_id'] ?: $p['id'])])));
+            $itemsHtml = implode('', array_map(function ($p) use ($prefix, $lang) {
+                $pid = (string)($p['static_id'] ?: $p['id']);
+                $nm = $lang === 'ar' ? ($p['ar_name'] ?? $p['name']) : $p['name'];
+                $ds = $lang === 'ar' ? ($p['ar_description'] ?? $p['description'] ?? '') : ($p['description'] ?? '');
+                return '<li><a href="' . self::esc($prefix . '/product/' . $pid) . '"><strong>' . self::esc((string)$nm) . '</strong></a>: ' . self::esc((string)$ds) . '</li>';
+            }, $matchedProducts));
+            $intro = $lang === 'ar'
+                ? "<p>توريد مكونات {$bName} الأصلية ضمن فئة {$cName} من مكتب دبي إلى الإمارات والخليج. مكتب توريد مستقل متعدد العلامات.</p>"
+                : "<p>Independent B2B sourcing and wholesale BOQ supply for {$bName} " . self::esc((string)$combo['categoryName']) . " components from Deira, Dubai across UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p>";
+            $meta['bodyHtml'] = '<section>' . $intro . '<h2>Supplied ' . self::esc($bName) . ' ' . self::esc($cName) . ' Items (' . count($matchedProducts) . ')</h2><ul>' . $itemsHtml . '</ul>'
+                . '<p><a href="' . self::esc($prefix . '/brands/' . $combo['brandSlug']) . '">All ' . self::esc($bName) . ' Products</a> · '
+                . '<a href="' . self::esc($prefix . '/categories/' . $combo['categorySlug']) . '">All ' . self::esc($cName) . '</a> · '
+                . '<a href="' . self::esc($prefix . '/sourcing') . '">Request Unlisted ' . self::esc($bName) . ' Part</a></p></section>';
+            $meta['graph'][] = [
+                '@type'    => 'CollectionPage',
+                '@id'      => self::SITE_URL . $meta['routePath'] . '#webpage',
+                'url'      => self::SITE_URL . $meta['routePath'],
+                'name'     => $meta['title'],
+                'about'    => ['@type' => 'Brand', 'name' => $bName],
+                'isPartOf' => ['@id' => self::SITE_URL . '/#website'],
+            ];
+        }
         // 4. Individual Brand page /brands/{slug}
         elseif (preg_match('#^/brands/([a-z0-9-]+)$#i', $basePath, $m)) {
             $brand = CatalogService::findBrandBySlug($db, $m[1]);
