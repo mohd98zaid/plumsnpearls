@@ -11,6 +11,8 @@ Plums and Pearls FZE LLC operates as a B2B Engineering Hardware Distributor and 
 - [OEM Brand Partners](https://plumsnpearls.com/brands): Global OEM brands across KNX, switchgear, sensors, power supplies, and industrial PLCs.
 - [Product Catalog](https://plumsnpearls.com/products): Searchable catalog of 122+ automation, KNX, lighting, switchgear, AC motors, bearings, and electrical hardware lines.
 - [Component Categories](https://plumsnpearls.com/categories): Dedicated category landing pages by protocol and hardware family.
+- [Home Automation Equipment Supply](https://plumsnpearls.com/solutions/home-automation-equipment): Smart home and villa KNX switches, touch panels, dimmers, curtain motors, thermostats, and sensors supplied from Dubai.
+- [Office IT, Printers & Laptops on Request](https://plumsnpearls.com/sourcing/office-it-and-printers): Independent B2B RFQ sourcing for business printers, copiers, plotters, laptops, desktops, monitors, and scanners across UAE & GCC.
 - [Products on Request & IT Sourcing](https://plumsnpearls.com/sourcing): Enterprise PoE+ switches, Wi-Fi, cabling, servers, UPS, CCTV, AC induction motors, industrial bearings, and unlisted component sourcing.
 - [Technical Knowledge Center](https://plumsnpearls.com/knowledge): Factual engineering guides on KNX, BACnet vs Modbus, DALI-2, GRMS, PLC sizing, and BOQ preparation.
 - [Contact & RFQ](https://plumsnpearls.com/contact): Direct trade desk, WhatsApp/Email RFQ composer, and Deira Dubai office map.

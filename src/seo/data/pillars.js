@@ -115,6 +115,34 @@ export const INDUSTRY_PAGES = [
 
 export const SOLUTION_PAGES = [
   {
+    slug: "home-automation-equipment",
+    type: "solution",
+    name: "Home Automation & Smart Home Equipment Supply",
+    arName: "توريد معدات أتمتة المنازل والبيوت الذكية",
+    title: "Home Automation Equipment Supplier Dubai | Plums & Pearls",
+    arTitle: "مورد معدات أتمتة المنازل والبيوت الذكية دبي | Plums & Pearls",
+    description:
+      "Wholesale supply of smart home and home automation equipment in Dubai & UAE: KNX switches, touch panels, lighting dimmers, curtain motors, thermostats, and sensors.",
+    arDescription:
+      "توريد معدات أتمتة المنازل والبيوت الذكية في دبي والإمارات: مفاتيح KNX، شاشات تحكم، تعتيم الإضاءة، محركات الستائر، منظمات الحرارة والحساسات.",
+    eyebrow: "Component Solution · Home Automation Equipment",
+    scopeNote:
+      "Plums and Pearls FZE LLC supplies genuine home automation hardware and components from Deira, Dubai on RFQ/BOQ. Installation and ETS programming are performed by the buyer's chosen contractor or system integrator.",
+    summary:
+      "Source complete home automation equipment for apartments, villas, and residential developments in Dubai and across the UAE: architectural wall keypads, touch screens, KNX switching and dimming actuators, DALI-2 lighting controllers, presence detectors, smart thermostats, motorized curtain tracks, and bus power supplies.",
+    arSummary:
+      "توريد متكامل لمعدات أتمتة المنازل والفلل في دبي والإمارات من المفاتيح المعمارية وشاشات اللمس ومشغلات الإضاءة والستائر والحساسات ومزودات الطاقة.",
+    standards: ["KNX / KNX Secure", "DALI-2 Dimming", "Zigbee / IP Gateways", "BS1363 / Schuko"],
+    categorySlugs: ["knx-automation", "knx-actuators", "switches-sockets", "hmi-touch-panels", "lighting-control", "curtain-motors", "presence-sensors"],
+    brandNames: ["JUNG", "Gira", "Zennio", "MDT Technologies", "ABB", "Schneider Electric", "Somfy", "STEINEL", "Theben"],
+    highlights: [
+      "Complete villa and apartment smart home equipment schedules quoted from one Dubai desk",
+      "Compatible with open-standard KNX wiring, DALI-2 drivers, and building BMS gateways",
+      "Multi-brand sourcing across European architectural finishes (glass, brass, matte black)",
+      "Looking for an unlisted smart home device or brand? Submit it via our custom request form below",
+    ],
+  },
+  {
     slug: "knx-building-automation",
     type: "solution",
     name: "KNX Building Automation Components",
@@ -357,18 +385,47 @@ export const SOURCING_PAGES = [
     title: "Enterprise IT Hardware Supplier Dubai (On Request) | Plums & Pearls",
     arTitle: "توريد أجهزة تقنية المعلومات والشبكات في دبي | Plums & Pearls",
     description:
-      "Request quotations for workstations, rack hardware, network infrastructure, UPS backup units, and physical security hardware bundled with automation projects.",
-    arDescription: "طلب تسعير لأجهزة تقنية المعلومات ومعدات المكاتب والخوادم والشبكات في دبي.",
+      "Request quotations for laptops, desktops, printers, workstations, rack hardware, network infrastructure, UPS backup units, and CCTV sourced on request in Dubai.",
+    arDescription: "طلب تسعير لأجهزة الكمبيوتر المحمولة والطابعات ومعدات المكاتب والخوادم والشبكات في دبي.",
     eyebrow: "Custom Sourcing · IT Hardware Desk",
-    scopeNote: "Commercial B2B hardware procurement for enterprises, contractors, and hotels.",
-    summary: "Streamlined IT equipment sourcing on request so ELV and project procurement managers do not need separate vendors for auxiliary IT hardware.",
-    arSummary: "تبسيط المشتريات بجمع طلبات الأتمتة وأجهزة تقنية المعلومات في عرض سعر واحد.",
-    standards: ["Enterprise Commercial Spec", "UAE Warranty Support"],
+    scopeNote: "Independent multi-brand B2B hardware procurement for enterprises, contractors, hotels, and offices (not an authorized manufacturer distributor).",
+    summary: "Streamlined IT equipment sourcing on request so ELV and project procurement managers can quote laptops, printers, monitors, networking, servers, and UPS hardware alongside automation schedules.",
+    arSummary: "تبسيط المشتريات بجمع طلبات الأتمتة وأجهزة تقنية المعلومات والطابعات والحواسيب في عرض سعر واحد.",
+    standards: ["Enterprise Commercial Spec", "UAE Warranty Options"],
     categorySlugs: ["cables-connectors", "din-rail-power-supplies"],
     brandNames: ["Legrand", "Phoenix Contact", "Eaton", "Schneider Electric"],
     highlights: [
       "Single commercial invoice and consolidated delivery logistics from Dubai",
-      "Supports multi-category project tenders combining KNX/BMS and IT cabinets",
+      "Source laptops, workstations, printers, scanners, monitors, racks, and networking on RFQ",
+      "Any unlisted model or part number can be submitted directly in the request desk below",
+    ],
+  },
+  {
+    slug: "office-it-and-printers",
+    type: "sourcing",
+    name: "Office IT, Printers, Laptops & Peripherals on Request",
+    arName: "توريد الطابعات والحواسيب ومعدات المكاتب حسب الطلب",
+    title: "Printers, Laptops & Office IT Sourcing Dubai | Plums & Pearls",
+    arTitle: "توريد الطابعات والحواسيب ومعدات المكاتب في دبي | Plums & Pearls",
+    description:
+      "Source business printers, multifunction copiers, plotters, laptops, desktops, monitors, scanners, and IT accessories on RFQ from Dubai across UAE & GCC.",
+    arDescription:
+      "توريد طابعات الأعمال، أجهزة النسخ، الحواسيب المحمولة والمكتبية، الشاشات، والماسحات الضوئية حسب الطلب من دبي.",
+    eyebrow: "Custom Sourcing · Office IT & Printing Equipment",
+    scopeNote:
+      "Independent B2B sourcing desk fulfilling exact buyer model numbers and specifications upon quotation (non-authorized multi-brand procurement).",
+    summary:
+      "Need a specific business laser printer, wide-format plotter, multifunction copier, corporate laptop batch, monitor, scanner, or peripheral not shown in our automation catalog? Share the exact model number or specification and our Dubai procurement desk will quote availability and lead time.",
+    arSummary:
+      "هل تبحث عن طابعة مكتبية محددة أو حواسيب للشركات أو شاشات أو ملحقات تقنية غير مدرجة في الكتالوج؟ أرسل الموديل أو المواصفة وسنوفر لك عرض سعر وتوقيت التسليم من دبي.",
+    standards: ["Exact Model Matching", "Commercial B2B RFQ", "UAE & GCC Dispatch"],
+    categorySlugs: ["cables-connectors", "din-rail-power-supplies"],
+    brandNames: ["Legrand", "Eaton", "Schneider Electric"],
+    highlights: [
+      "Business laser printers, multifunction printers, plotters, scanners, and print supplies quoted on request",
+      "Corporate laptops, desktops, workstations, docking stations, and monitors for project offices",
+      "Consolidated invoicing alongside building automation, switchgear, or electrical BOQs",
+      "If a model is unlisted, enter it directly in the Products on Request form below",
     ],
   },
   {

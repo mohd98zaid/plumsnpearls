@@ -166,12 +166,12 @@ export function HomePage() {
         title={
           effectiveLang === "ar"
             ? "بلومز آند بيرلز دبي الإمارات | أتمتة المباني KNX والتحكم"
-            : "Plums & Pearls Dubai UAE | KNX Automation & Control"
+            : "Plums & Pearls Dubai | Home Automation & Control Equipment"
         }
         description={
           effectiveLang === "ar"
             ? `مورد معتمد في دبي والإمارات لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع وتقنية المعلومات حسب الطلب (${products.length}+ منتج، ${brands.length}+ علامة).`
-            : `Dubai UAE supplier of ${products.length}+ KNX automation, industrial PLC control, switchgear & sensors across ${brands.length}+ OEM brands + IT hardware on request.`
+            : `Dubai UAE supplier of home automation equipment, KNX/PLC control, switchgear & sensors (${products.length}+ items, ${brands.length}+ brands) + any IT hardware on request.`
         }
         path="/"
         lang={effectiveLang}

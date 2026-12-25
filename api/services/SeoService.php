@@ -302,8 +302,8 @@ class SeoService
             'lang'        => $lang,
             'basePath'    => $basePath,
             'routePath'   => $lang === 'ar' ? ($basePath === '/' ? '/ar' : '/ar' . $basePath) : $basePath,
-            'title'       => "Plums & Pearls Dubai UAE | KNX Automation & Control",
-            'description' => "Dubai UAE supplier of KNX automation, industrial PLC control, switchgear & sensors across global OEM brands + IT hardware on request.",
+            'title'       => "Plums & Pearls Dubai | Home Automation & Control Equipment",
+            'description' => "Dubai UAE supplier of home automation equipment, KNX/PLC control, switchgear & sensors + any IT hardware, printers & custom parts on request.",
             'robots'      => self::INDEX_ROBOTS,
             'ogType'      => 'website',
             'image'       => self::DEFAULT_IMG,
@@ -321,8 +321,8 @@ class SeoService
                 $meta['description'] = "مورد معتمد في دبي والإمارات لأنظمة أتمتة المباني KNX، وحدات PLC الصناعية، القواطع وتقنية المعلومات حسب الطلب ({$pCount}+ منتج، {$bCount}+ علامة).";
                 $meta['h1'] = 'معدات دقيقة للمباني الذكية والأتمتة الصناعية في دبي والإمارات';
             } else {
-                $meta['title'] = 'Plums & Pearls Dubai UAE | KNX Automation & Control';
-                $meta['description'] = "Dubai UAE supplier of {$pCount}+ KNX automation, industrial PLC control, switchgear & sensors across {$bCount}+ OEM brands + IT hardware on request.";
+                $meta['title'] = 'Plums & Pearls Dubai | Home Automation & Control Equipment';
+                $meta['description'] = "Dubai UAE supplier of home automation equipment, KNX/PLC control, switchgear & sensors ({$pCount}+ items, {$bCount}+ brands) + any IT hardware on request.";
                 $meta['h1'] = 'Precision Hardware for Intelligent Buildings & Industry - Dubai, UAE';
             }
             $meta['graph'][] = self::localBusinessNode($site);
@@ -789,7 +789,7 @@ class SeoService
         }
 
         return '<section>' . $heroImgTag . '<p>Plums and Pearls FZE LLC is an engineering hardware distributor and B2B procurement desk in Deira, Dubai, United Arab Emirates. We supply '
-            . $pCount . '+ KNX smart building automation, industrial PLC control, modular switchgear, DALI-2 lighting control, presence detectors, DIN-rail power supplies, and IT infrastructure hardware across '
+            . $pCount . '+ home automation equipment lines, KNX smart building automation, industrial PLC control, modular switchgear, DALI-2 lighting control, presence detectors, DIN-rail power supplies, and IT infrastructure hardware across '
             . $bCount . '+ OEM brands to contractors, panel builders, system integrators, hotels, and facility teams throughout the UAE (Dubai, Abu Dhabi, Sharjah), Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p></section>'
             . '<section><h2>Engineering Sectors: Residential, Commercial &amp; Industrial Control</h2>'
             . '<h3>Residential &amp; Luxury Villas</h3><p>Architectural glass and brass KNX switches, capacitive room panels, DALI-2 dimming control, blind and curtain actuators, multi-room climate control, corridor presence lighting, and weather stations across JUNG, Gira, Zennio, MDT Technologies, and Somfy.</p>'
@@ -798,12 +798,12 @@ class SeoService
             . '<section><h2>Component Categories (' . count($categories) . ' Hardware Families)</h2><ul>' . $topCats . '</ul></section>'
             . '<section><h2>Featured Automation, Control &amp; Switchgear Lines (' . $pCount . '+ SKUs)</h2><ul>' . $topProds . '</ul><p><a href="' . self::esc($prefix . '/products') . '">Explore All ' . $pCount . '+ Catalog Products</a></p></section>'
             . '<section><h2>Products Available on Request &amp; Enterprise IT Hardware Sourcing</h2>'
-            . '<p>Beyond our stocked automation range, our Dubai trade desk sources enterprise IT networking switches (Cisco, HPE Aruba, Ubiquiti, MikroTik), Wi-Fi 6E/7 access points, next-gen firewalls, enterprise servers and SAN/NAS storage, Cat6A/fiber structured cabling, online UPS systems (APC, Vertiv), IP CCTV cameras, access control hardware, and unlisted or legacy industrial OEM part numbers on request.</p>'
-            . '<ul><li><a href="' . self::esc($prefix . '/sourcing') . '">Products on Request &amp; IT Sourcing Desk</a></li><li><a href="' . self::esc($prefix . '/knowledge') . '">Technical Automation Knowledge Center</a></li><li><a href="' . self::esc($prefix . '/contact') . '">Direct RFQ &amp; BOQ Trade Desk</a></li></ul></section>'
+            . '<p>Beyond our stocked automation range, our Dubai trade desk sources office IT hardware (business laptops, desktops, monitors, laser printers, multifunction copiers, plotters, scanners), enterprise networking switches, Wi-Fi access points, firewalls, servers and SAN/NAS storage, Cat6A/fiber cabling, online UPS systems, IP CCTV cameras, access control hardware, and unlisted or legacy industrial OEM part numbers on request.</p>'
+            . '<ul><li><a href="' . self::esc($prefix . '/solutions/home-automation-equipment') . '">Home Automation &amp; Smart Home Equipment Supply</a></li><li><a href="' . self::esc($prefix . '/sourcing/office-it-and-printers') . '">Office IT, Printers, Laptops &amp; Peripherals on Request</a></li><li><a href="' . self::esc($prefix . '/sourcing') . '">Products on Request &amp; IT Sourcing Desk</a></li><li><a href="' . self::esc($prefix . '/knowledge') . '">Technical Automation Knowledge Center</a></li><li><a href="' . self::esc($prefix . '/contact') . '">Direct RFQ &amp; BOQ Trade Desk</a></li></ul></section>'
             . '<section><h2>' . $bCount . '+ Global OEM Brands Supplied From Dubai, UAE</h2>' . $brandGroupsHtml . '</section>'
             . '<section><h2>Procurement Frequently Asked Questions</h2>'
             . '<h3>Do you supply complete KNX &amp; DALI-2 building automation ecosystems?</h3><p>Yes. We supply bus power supplies, IP Secure routers, switching and dimming actuators, touch panels, push buttons, presence detectors, weather stations, and certified LSZH bus cables.</p>'
-            . '<h3>Can you source IT hardware or unlisted OEM part numbers on request?</h3><p>Yes. Share part numbers or your BOQ schedule via WhatsApp (+971 55 865 2898) or email (sales@plumsnpearls.com) for commercial quotations from Dubai.</p>'
+            . '<h3>Can you source IT hardware, printers, or unlisted OEM part numbers on request?</h3><p>Yes. Whether you need a specific business printer, laptop, server, automation module, or discontinued industrial part not listed in our catalog, share the model number or BOQ schedule via WhatsApp (+971 55 865 2898) or email (sales@plumsnpearls.com) for a commercial quotation from Dubai.</p>'
             . '<h3>Which UAE and GCC regions do you supply?</h3><p>We serve Dubai, Abu Dhabi, Sharjah, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, and Jordan.</p></section>';
     }
 

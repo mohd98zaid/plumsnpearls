@@ -1,6 +1,6 @@
-import React from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Info, MessageCircle } from "lucide-react";
+import React, { useEffect } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { ArrowRight, CheckCircle2, Info, MessageCircle, PackageSearch } from "lucide-react";
 import { CONTACT } from "../catalog.js";
 import { OnRequestSection } from "../components/OnRequestSection.jsx";
 import SeoHead from "../components/SeoHead.jsx";
@@ -14,14 +14,24 @@ import {
   getPillarByRoute,
 } from "../seo/data/pillars.js";
 import { buildBreadcrumbSchema, wrapGraph } from "../seo/core/schema.js";
+import { useBoq } from "../context/BoqContext.jsx";
 import { useLang } from "../context/LanguageContext.jsx";
 import { NotFoundPage } from "./NotFoundPage.jsx";
 
 export function TopicLandingPage({ group }) {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
+  const { requestProduct } = useBoq();
   const { t, lang } = useLang();
   const effectiveLang = lang === "ar" ? "ar" : "en";
   const lp = (p) => buildLocalizedPath(p, effectiveLang);
+
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    if (qParam && qParam.trim()) {
+      requestProduct(qParam.trim());
+    }
+  }, [searchParams, requestProduct]);
 
   const pool =
     group === "industries"
@@ -205,6 +215,13 @@ export function TopicLandingPage({ group }) {
                 >
                   {t("topicLanding.openRfq")}
                 </Link>
+                <a
+                  href="#on-request"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#5b1d48]/30 bg-white px-5 py-2.5 text-xs font-bold text-[#5b1d48] hover:border-[#5b1d48] hover:bg-[#5b1d48] hover:text-white"
+                >
+                  <PackageSearch className="h-4 w-4" />
+                  {effectiveLang === "ar" ? "اطلب منتجاً غير مدرج" : "Raise a Custom Request"}
+                </a>
               </div>
             </div>
           </div>
